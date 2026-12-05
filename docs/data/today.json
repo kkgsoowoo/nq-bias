@@ -1,35 +1,35 @@
 {
- "generated_at_utc": "2026-12-05T04:46:08+00:00",
+ "generated_at_utc": "2026-12-05T07:48:27+00:00",
  "for_date": "2026-12-07",
  "demo": false,
- "score": -0.58,
- "label": "Short bias",
+ "score": -0.44,
+ "label": "Neutral",
  "agree": 2,
  "layers_scored": 5,
  "divergence": null,
- "summary": "Short bias (-0.58). Best layer for NQ: Inflation inputs (+0.55). Worst: Rotation (-1.66). 2 of 5 layers agree.",
+ "summary": "Neutral (-0.44). Best layer for NQ: Rates (+1.03). Worst: Rotation (-1.66). 2 of 5 layers agree.",
  "layers": [
   {
    "key": "rates",
    "name": "Rates",
    "question": "How hard are rates pulling on growth?",
    "weight": 1,
-   "score": 0.22,
+   "score": 1.03,
    "inputs": [
     {
      "name": "10Y note futures",
      "good": "rising (yields falling)",
-     "change": 0.22,
+     "change": 0.35,
      "unit": "%",
-     "z": 0.7,
+     "z": 1.0,
      "as_of": "2026-12-04"
     },
     {
      "name": "2Y note futures",
      "good": "rising (yields falling)",
-     "change": -0.04,
+     "change": 0.1,
      "unit": "%",
-     "z": -0.2,
+     "z": 1.0,
      "as_of": "2026-12-04"
     }
    ]
@@ -39,22 +39,22 @@
    "name": "Inflation inputs",
    "question": "What's feeding inflation?",
    "weight": 1,
-   "score": 0.55,
+   "score": 0.6,
    "inputs": [
     {
      "name": "Crude oil",
      "good": "falling",
-     "change": -1.53,
+     "change": -1.43,
      "unit": "%",
-     "z": 0.5,
+     "z": 0.4,
      "as_of": "2026-12-04"
     },
     {
      "name": "US dollar index",
      "good": "falling",
-     "change": -0.09,
+     "change": -0.13,
      "unit": "%",
-     "z": 0.6,
+     "z": 0.8,
      "as_of": "2026-12-04"
     }
    ]
@@ -285,6 +285,551 @@
   "overnight_high": 27737.0,
   "overnight_low": 26931.25
  },
+ "factors": [
+  {
+   "symbol": "IWD",
+   "name": "Value",
+   "as_of": "2026-12-04",
+   "1D": 1.3,
+   "1W": -0.23,
+   "1M": 2.02,
+   "3M": 5.46,
+   "1Y": 16.61
+  },
+  {
+   "symbol": "IWF",
+   "name": "Growth",
+   "as_of": "2026-12-04",
+   "1D": -1.3,
+   "1W": 0.68,
+   "1M": -1.63,
+   "3M": -5.54,
+   "1Y": -14.91
+  },
+  {
+   "symbol": "MTUM",
+   "name": "Momentum",
+   "as_of": "2026-12-04",
+   "1D": 0.37,
+   "1W": 5.95,
+   "1M": 3.46,
+   "3M": -6.51,
+   "1Y": 0.61
+  },
+  {
+   "symbol": "QUAL",
+   "name": "Quality",
+   "as_of": "2026-12-04",
+   "1D": 0.57,
+   "1W": -0.9,
+   "1M": 0.48,
+   "3M": 2.77,
+   "1Y": 2.19
+  },
+  {
+   "symbol": "USMV",
+   "name": "Low volatility",
+   "as_of": "2026-12-04",
+   "1D": 1.69,
+   "1W": 0.9,
+   "1M": 4.03,
+   "3M": 8.18,
+   "1Y": 3.35
+  },
+  {
+   "symbol": "VYM",
+   "name": "High dividend",
+   "as_of": "2026-12-04",
+   "1D": 0.95,
+   "1W": 0.68,
+   "1M": 2.72,
+   "3M": 4.06,
+   "1Y": 6.37
+  },
+  {
+   "symbol": "IJR",
+   "name": "Small caps",
+   "as_of": "2026-12-04",
+   "1D": 1.29,
+   "1W": 0.11,
+   "1M": 2.03,
+   "3M": 0.95,
+   "1Y": 7.53
+  },
+  {
+   "symbol": "PKW",
+   "name": "Buybacks",
+   "as_of": "2026-12-04",
+   "1D": 1.76,
+   "1W": -1.0,
+   "1M": 0.4,
+   "3M": 0.4,
+   "1Y": 2.61
+  },
+  {
+   "symbol": "CSD",
+   "name": "Spin-offs",
+   "as_of": "2026-12-04",
+   "1D": 0.82,
+   "1W": 4.16,
+   "1M": 6.89,
+   "3M": 4.73,
+   "1Y": 25.04
+  },
+  {
+   "symbol": "IPO",
+   "name": "IPOs",
+   "as_of": "2026-12-04",
+   "1D": -0.89,
+   "1W": 3.59,
+   "1M": 3.43,
+   "3M": -9.1,
+   "1Y": -6.85
+  },
+  {
+   "symbol": "PSP",
+   "name": "Private equity",
+   "as_of": "2026-12-04",
+   "1D": 0.8,
+   "1W": -0.45,
+   "1M": 1.23,
+   "3M": 1.38,
+   "1Y": -12.83
+  },
+  {
+   "symbol": "GURU",
+   "name": "Hedge fund picks",
+   "as_of": "2026-12-04",
+   "1D": -0.04,
+   "1W": 2.47,
+   "1M": 4.75,
+   "3M": -1.07,
+   "1Y": -3.13
+  }
+ ],
+ "sectors": [
+  {
+   "symbol": "XLK",
+   "name": "Technology",
+   "as_of": "2026-12-04",
+   "1D": -2.26,
+   "1W": 0.45,
+   "1M": -3.84,
+   "3M": -8.8,
+   "1Y": 3.87
+  },
+  {
+   "symbol": "XLC",
+   "name": "Communication",
+   "as_of": "2026-12-04",
+   "1D": 0.95,
+   "1W": 0.54,
+   "1M": 7.98,
+   "3M": 1.98,
+   "1Y": -12.62
+  },
+  {
+   "symbol": "XLY",
+   "name": "Consumer discretionary",
+   "as_of": "2026-12-04",
+   "1D": 0.82,
+   "1W": 0.02,
+   "1M": 3.11,
+   "3M": 9.85,
+   "1Y": -6.41
+  },
+  {
+   "symbol": "XLP",
+   "name": "Consumer staples",
+   "as_of": "2026-12-04",
+   "1D": 2.5,
+   "1W": -0.03,
+   "1M": 5.79,
+   "3M": 15.46,
+   "1Y": 13.11
+  },
+  {
+   "symbol": "XLE",
+   "name": "Energy",
+   "as_of": "2026-12-04",
+   "1D": 1.63,
+   "1W": 2.04,
+   "1M": 4.09,
+   "3M": 4.02,
+   "1Y": 33.31
+  },
+  {
+   "symbol": "XLF",
+   "name": "Financials",
+   "as_of": "2026-12-04",
+   "1D": 1.24,
+   "1W": -1.21,
+   "1M": 0.41,
+   "3M": 2.74,
+   "1Y": -0.53
+  },
+  {
+   "symbol": "XLV",
+   "name": "Health care",
+   "as_of": "2026-12-04",
+   "1D": 3.07,
+   "1W": 0.67,
+   "1M": 2.79,
+   "3M": 13.77,
+   "1Y": 13.93
+  },
+  {
+   "symbol": "XLI",
+   "name": "Industrials",
+   "as_of": "2026-12-04",
+   "1D": 0.54,
+   "1W": 3.11,
+   "1M": 5.75,
+   "3M": 2.86,
+   "1Y": 4.32
+  },
+  {
+   "symbol": "XLB",
+   "name": "Materials",
+   "as_of": "2026-12-04",
+   "1D": 2.25,
+   "1W": 0.88,
+   "1M": 2.62,
+   "3M": 5.98,
+   "1Y": 12.72
+  },
+  {
+   "symbol": "XLRE",
+   "name": "Real estate",
+   "as_of": "2026-12-04",
+   "1D": 2.57,
+   "1W": 0.53,
+   "1M": 3.37,
+   "3M": 7.06,
+   "1Y": 4.21
+  },
+  {
+   "symbol": "XLU",
+   "name": "Utilities",
+   "as_of": "2026-12-04",
+   "1D": 0.96,
+   "1W": 1.59,
+   "1M": 6.89,
+   "3M": 9.08,
+   "1Y": -3.33
+  }
+ ],
+ "yield_curve": [
+  {
+   "tenor": "1M",
+   "id": "DGS1MO",
+   "value": 4.29,
+   "month_ago": 4.05,
+   "as_of": "2026-12-03"
+  },
+  {
+   "tenor": "3M",
+   "id": "DGS3MO",
+   "value": 4.34,
+   "month_ago": 4.21,
+   "as_of": "2026-12-03"
+  },
+  {
+   "tenor": "6M",
+   "id": "DGS6MO",
+   "value": 4.52,
+   "month_ago": 4.25,
+   "as_of": "2026-12-03"
+  },
+  {
+   "tenor": "1Y",
+   "id": "DGS1",
+   "value": 4.71,
+   "month_ago": 4.38,
+   "as_of": "2026-12-03"
+  },
+  {
+   "tenor": "2Y",
+   "id": "DGS2",
+   "value": 4.86,
+   "month_ago": 4.59,
+   "as_of": "2026-12-03"
+  },
+  {
+   "tenor": "3Y",
+   "id": "DGS3",
+   "value": 4.89,
+   "month_ago": 4.65,
+   "as_of": "2026-12-03"
+  },
+  {
+   "tenor": "5Y",
+   "id": "DGS5",
+   "value": 4.92,
+   "month_ago": 4.7,
+   "as_of": "2026-12-03"
+  },
+  {
+   "tenor": "7Y",
+   "id": "DGS7",
+   "value": 4.99,
+   "month_ago": 4.79,
+   "as_of": "2026-12-03"
+  },
+  {
+   "tenor": "10Y",
+   "id": "DGS10",
+   "value": 5.08,
+   "month_ago": 4.91,
+   "as_of": "2026-12-03"
+  },
+  {
+   "tenor": "20Y",
+   "id": "DGS20",
+   "value": 5.47,
+   "month_ago": 5.31,
+   "as_of": "2026-12-03"
+  },
+  {
+   "tenor": "30Y",
+   "id": "DGS30",
+   "value": 5.42,
+   "month_ago": 5.28,
+   "as_of": "2026-12-03"
+  }
+ ],
+ "volume": {
+  "semis": [
+   {
+    "symbol": "NVDA",
+    "rvol": 0.9,
+    "change": -7.81
+   },
+   {
+    "symbol": "AVGO",
+    "rvol": 0.87,
+    "change": -7.82
+   },
+   {
+    "symbol": "AMD",
+    "rvol": 0.77,
+    "change": -8.01
+   },
+   {
+    "symbol": "MU",
+    "rvol": 0.93,
+    "change": -4.47
+   },
+   {
+    "symbol": "TSM",
+    "rvol": 0.74,
+    "change": -4.69
+   },
+   {
+    "symbol": "ASML",
+    "rvol": 1.03,
+    "change": -3.28
+   },
+   {
+    "symbol": "AMAT",
+    "rvol": 0.76,
+    "change": -6.53
+   },
+   {
+    "symbol": "LRCX",
+    "rvol": 0.75,
+    "change": -6.85
+   },
+   {
+    "symbol": "KLAC",
+    "rvol": 0.99,
+    "change": -5.6
+   },
+   {
+    "symbol": "INTC",
+    "rvol": 0.85,
+    "change": -7.22
+   },
+   {
+    "symbol": "ARM",
+    "rvol": 1.36,
+    "change": -10.15
+   },
+   {
+    "symbol": "QCOM",
+    "rvol": 0.75,
+    "change": -4.18
+   },
+   {
+    "symbol": "SMH",
+    "rvol": 0.82,
+    "change": -6.05
+   },
+   {
+    "symbol": "SOXX",
+    "rvol": 0.96,
+    "change": -6.59
+   }
+  ],
+  "ndx_heavy_down": 1,
+  "ndx_heavy_up": 1,
+  "ndx_top": [
+   {
+    "symbol": "MSTR",
+    "rvol": 2.38,
+    "change": -9.24
+   },
+   {
+    "symbol": "FTNT",
+    "rvol": 1.8,
+    "change": 8.31
+   },
+   {
+    "symbol": "BIIB",
+    "rvol": 1.49,
+    "change": -2.18
+   },
+   {
+    "symbol": "DXCM",
+    "rvol": 1.46,
+    "change": 1.37
+   },
+   {
+    "symbol": "SNPS",
+    "rvol": 1.41,
+    "change": -4.58
+   },
+   {
+    "symbol": "INTU",
+    "rvol": 1.4,
+    "change": 1.52
+   },
+   {
+    "symbol": "ARM",
+    "rvol": 1.36,
+    "change": -10.15
+   },
+   {
+    "symbol": "GILD",
+    "rvol": 1.25,
+    "change": 1.82
+   },
+   {
+    "symbol": "CMCSA",
+    "rvol": 1.24,
+    "change": -1.85
+   },
+   {
+    "symbol": "DDOG",
+    "rvol": 1.21,
+    "change": -2.09
+   },
+   {
+    "symbol": "CTSH",
+    "rvol": 1.21,
+    "change": 2.04
+   },
+   {
+    "symbol": "ADBE",
+    "rvol": 1.18,
+    "change": 0.36
+   }
+  ],
+  "read": "Volume is mostly normal: no sign of forced buying or selling",
+  "threshold": 1.5
+ },
+ "valuations": [
+  {
+   "symbol": "NVDA",
+   "name": null,
+   "forward_pe": null,
+   "ev_sales": null
+  },
+  {
+   "symbol": "AVGO",
+   "name": null,
+   "forward_pe": null,
+   "ev_sales": null
+  },
+  {
+   "symbol": "AMD",
+   "name": null,
+   "forward_pe": null,
+   "ev_sales": null
+  },
+  {
+   "symbol": "MU",
+   "name": null,
+   "forward_pe": null,
+   "ev_sales": null
+  },
+  {
+   "symbol": "TSM",
+   "name": null,
+   "forward_pe": null,
+   "ev_sales": null
+  },
+  {
+   "symbol": "ASML",
+   "name": null,
+   "forward_pe": null,
+   "ev_sales": null
+  },
+  {
+   "symbol": "AMAT",
+   "name": null,
+   "forward_pe": null,
+   "ev_sales": null
+  },
+  {
+   "symbol": "LRCX",
+   "name": null,
+   "forward_pe": null,
+   "ev_sales": null
+  },
+  {
+   "symbol": "KLAC",
+   "name": null,
+   "forward_pe": null,
+   "ev_sales": null
+  },
+  {
+   "symbol": "INTC",
+   "name": null,
+   "forward_pe": null,
+   "ev_sales": null
+  },
+  {
+   "symbol": "ARM",
+   "name": null,
+   "forward_pe": null,
+   "ev_sales": null
+  },
+  {
+   "symbol": "QCOM",
+   "name": null,
+   "forward_pe": null,
+   "ev_sales": null
+  },
+  {
+   "symbol": "MRVL",
+   "name": null,
+   "forward_pe": null,
+   "ev_sales": null
+  },
+  {
+   "symbol": "TXN",
+   "name": null,
+   "forward_pe": null,
+   "ev_sales": null
+  },
+  {
+   "symbol": "ADI",
+   "name": null,
+   "forward_pe": null,
+   "ev_sales": null
+  }
+ ],
  "warnings": [
   "Breadth uses a partial Nasdaq-100 list (Wikipedia was unreachable)"
  ]
