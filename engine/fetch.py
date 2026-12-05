@@ -23,7 +23,7 @@ import config
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "raw"
-HEADERS = {"User-Agent": "Mozilla/5.0 (nq-bias personal dashboard)"}
+HEADERS = {"User-Agent": "nq-bias/1.0 (personal market dashboard; https://github.com) python-requests"}
 
 
 def load_env():
@@ -42,7 +42,9 @@ def load_env():
 def get_ndx_tickers():
     """Current Nasdaq-100 members from Wikipedia, or the fallback list in config.py."""
     try:
-        html = requests.get(config.NDX_WIKI_URL, headers=HEADERS, timeout=20).text
+        resp = requests.get(config.NDX_WIKI_URL, headers=HEADERS, timeout=20)
+        resp.raise_for_status()
+        html = resp.text
         for table in pd.read_html(io.StringIO(html)):
             cols = {str(c).strip().lower(): c for c in table.columns}
             col = cols.get("ticker") or cols.get("symbol")
@@ -55,7 +57,8 @@ def get_ndx_tickers():
 
 
 def all_symbols(ndx):
-    symbols = set(ndx) | set(config.SEMIS_WATCH) | {config.NQ_SYMBOL, config.OUTCOME_SYMBOL}
+    symbols = (set(ndx) | set(config.SEMIS_WATCH) | {config.NQ_SYMBOL, config.OUTCOME_SYMBOL, config.BENCHMARK}
+               | set(config.FACTORS) | set(config.SECTORS) | set(config.VALUATION_SYMBOLS))
     for layer in config.LAYERS:
         for inp in layer["inputs"]:
             for key in ("symbol", "vs"):
@@ -66,13 +69,13 @@ def all_symbols(ndx):
 
 
 def download_daily(symbols):
-    """Daily Open/High/Low/Close for every symbol, saved as one CSV per field."""
+    """Daily Open/High/Low/Close/Volume for every symbol, saved as one CSV per field."""
     df = yf.download(symbols, period=config.HISTORY_PERIOD, interval="1d", auto_adjust=True,
                      group_by="column", multi_level_index=True, progress=False, threads=True)
     if df is None or df.empty:
         raise RuntimeError("Yahoo Finance returned no daily data. Check your internet connection.")
     got = []
-    for field in ("Open", "High", "Low", "Close"):
+    for field in ("Open", "High", "Low", "Close", "Volume"):
         table = df[field] if isinstance(df.columns, pd.MultiIndex) else df[[field]]
         table = table.dropna(axis=1, how="all")
         table.index = pd.to_datetime(table.index).strftime("%Y-%m-%d")
@@ -108,7 +111,7 @@ def fetch_fred():
         return False
     start = (date.today() - timedelta(days=400)).isoformat()
     frames = []
-    for series_id in config.FRED_SERIES:
+    for series_id in list(config.FRED_SERIES) + [k for k in config.YIELD_CURVE if k not in config.FRED_SERIES]:
         resp = requests.get(
             "https://api.stlouisfed.org/fred/series/observations",
             params={"series_id": series_id, "api_key": key, "file_type": "json",
@@ -130,6 +133,24 @@ def fetch_fred():
     return True
 
 
+def fetch_valuations():
+    """Forward P/E and EV/Sales for the semis list. Yahoo's numbers here can be patchy."""
+    out = {}
+    for sym in config.VALUATION_SYMBOLS:
+        try:
+            info = yf.Ticker(sym).info or {}
+            out[sym] = {
+                "name": info.get("shortName"),
+                "forward_pe": info.get("forwardPE"),
+                "ev_sales": info.get("enterpriseToRevenue"),
+                "market_cap": info.get("marketCap"),
+            }
+        except Exception as exc:  # noqa: BLE001
+            print(f"  ! Valuation for {sym} failed ({exc})")
+    (RAW / "valuations.json").write_text(json.dumps(out, indent=1))
+    return len(out)
+
+
 def main():
     load_env()
     RAW.mkdir(exist_ok=True)
@@ -143,6 +164,8 @@ def main():
         print(f"  ! Missing: {', '.join(missing)}")
     intraday_ok = download_nq_intraday()
     fred_ok = fetch_fred()
+    n_val = fetch_valuations()
+    print(f"  Valuations: {n_val} of {len(config.VALUATION_SYMBOLS)}")
     meta = {
         "fetched_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "ndx_tickers": ndx,

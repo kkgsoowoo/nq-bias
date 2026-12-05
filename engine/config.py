@@ -11,7 +11,7 @@ MIN_HISTORY = 20         # skip an input if it has fewer days of history than th
 Z_CLIP = 3.0             # cap every z-score at +/- 3 so one wild move can't dominate
 LONG_THRESHOLD = 0.5     # composite score above this = long bias
 SHORT_THRESHOLD = -0.5   # composite score below this = short bias
-HISTORY_PERIOD = "9mo"   # how much daily history to download
+HISTORY_PERIOD = "2y"    # how much daily history to download (1-year returns need more than a year)
 STALE_DAYS = 4           # warn if an input's latest data point is older than this
 
 # ---------------------------------------------------------------------------
@@ -107,3 +107,41 @@ NDX_FALLBACK = [
     "FAST", "ODFL", "EA", "DDOG", "EXC", "XEL", "CTSH", "KHC", "IDXX", "TTWO",
     "ON", "DXCM", "ZS", "BIIB", "MCHP", "ARM", "PLTR", "APP", "DASH", "MSTR",
 ]
+
+
+# ---------------------------------------------------------------------------
+# Context panels (shown on the site, saved daily for research, not scored yet)
+# ---------------------------------------------------------------------------
+BENCHMARK = "SPY"
+
+# UNPRICED's factor dashboard: each ETF measured against SPY
+FACTORS = {
+    "IWD": "Value", "IWF": "Growth", "MTUM": "Momentum", "QUAL": "Quality",
+    "USMV": "Low volatility", "VYM": "High dividend", "IJR": "Small caps",
+    "PKW": "Buybacks", "CSD": "Spin-offs", "IPO": "IPOs", "PSP": "Private equity",
+    "GURU": "Hedge fund picks",
+}
+
+# Sector ETFs, measured against SPY
+SECTORS = {
+    "XLK": "Technology", "XLC": "Communication", "XLY": "Consumer discretionary",
+    "XLP": "Consumer staples", "XLE": "Energy", "XLF": "Financials", "XLV": "Health care",
+    "XLI": "Industrials", "XLB": "Materials", "XLRE": "Real estate", "XLU": "Utilities",
+}
+
+# Return windows in trading days
+WINDOWS = {"1D": 1, "1W": 5, "1M": 21, "3M": 63, "1Y": 252}
+
+# Full Treasury yield curve from FRED
+YIELD_CURVE = {
+    "DGS1MO": "1M", "DGS3MO": "3M", "DGS6MO": "6M", "DGS1": "1Y", "DGS2": "2Y", "DGS3": "3Y",
+    "DGS5": "5Y", "DGS7": "7Y", "DGS10": "10Y", "DGS20": "20Y", "DGS30": "30Y",
+}
+
+# Relative volume: today's volume / average of the previous 20 days
+RVOL_DAYS = 20
+HEAVY_RVOL = 1.5     # flag a stock as trading on heavy volume above this
+
+# Semis valuations (from Yahoo; can be patchy)
+VALUATION_SYMBOLS = ["NVDA", "AVGO", "AMD", "MU", "TSM", "ASML", "AMAT", "LRCX", "KLAC",
+                     "INTC", "ARM", "QCOM", "MRVL", "TXN", "ADI"]

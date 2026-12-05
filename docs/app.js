@@ -158,6 +158,55 @@ function renderToday(t) {
   $("warnings").innerHTML = w.map((x) => `<li>${esc(x)}</li>`).join("");
 }
 
+function relTable(rows) {
+  if (!rows || !rows.length) return `<tr><td class="muted">No data yet.</td></tr>`;
+  const wins = ["1D", "1W", "1M", "3M", "1Y"];
+  const sorted = rows.slice().sort((a, b) => (b["1M"] ?? -1e9) - (a["1M"] ?? -1e9));
+  return `<thead><tr><th>vs SPY</th>${wins.map((w) => `<th class="num">${w}</th>`).join("")}</tr></thead>` +
+    sorted.map((x) => `<tr><td>${esc(x.name)} <span class="muted small">${esc(x.symbol)}</span></td>${
+      wins.map((w) => `<td class="num ${cls(x[w])}">${x[w] === null || x[w] === undefined ? "—" : sign(x[w], 1)}</td>`).join("")}</tr>`).join("");
+}
+
+function curveSVG(points) {
+  if (!points || points.length < 2) return `<p class="muted">Add your FRED key to see the curve.</p>`;
+  const W = 520, H = 200, L = 40, R = 12, T = 14, B = 30;
+  const vals = points.flatMap((p) => [p.value, p.month_ago]).filter((v) => v !== null && v !== undefined);
+  const lo = Math.floor((Math.min(...vals) - 0.1) * 4) / 4, hi = Math.ceil((Math.max(...vals) + 0.1) * 4) / 4;
+  const x = (i) => L + (i / (points.length - 1)) * (W - L - R);
+  const y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  const line = (key) => points.map((p, i) => (p[key] === null || p[key] === undefined ? null : `${x(i)},${y(p[key])}`)).filter(Boolean).join(" ");
+  const ticks = [];
+  for (let v = lo; v <= hi + 1e-9; v += 0.25) ticks.push(v);
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Treasury yield curve today vs one month ago">
+    ${ticks.map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${v.toFixed(2)}</text>`).join("")}
+    ${points.map((p, i) => `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="var(--muted)">${p.tenor}</text>`).join("")}
+    <polyline points="${line("month_ago")}" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <polyline points="${line("value")}" fill="none" stroke="var(--blue)" stroke-width="2.5"/>
+    ${points.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.value)}" r="3" fill="var(--blue)"><title>${p.tenor}: ${p.value}%</title></circle>`).join("")}
+  </svg>
+  <div class="muted small"><span style="color:var(--blue)">━</span> today (${esc(points[0].as_of)}) &nbsp; <span>┅</span> one month ago</div>`;
+}
+
+function renderContext(t) {
+  $("curve").innerHTML = curveSVG(t.yield_curve);
+  $("factors").innerHTML = relTable(t.factors);
+  $("sectors").innerHTML = relTable(t.sectors);
+  const v = t.volume;
+  if (v) {
+    $("volume-read").textContent = v.read;
+    $("volume-counts").textContent = `Nasdaq-100 stocks on heavy volume (over ${v.threshold}x normal): ${v.ndx_heavy_down} down, ${v.ndx_heavy_up} up`;
+    $("volume-semis").innerHTML = (v.semis || []).map((s) =>
+      `<span class="chip"><strong>${esc(s.symbol)}</strong>${s.rvol.toFixed(1)}x <span class="${cls(s.change)}">${sign(s.change)}%</span></span>`).join("");
+    $("ndx-volume").innerHTML = `<thead><tr><th>Stock</th><th class="num">Rel. volume</th><th class="num">Move</th></tr></thead>` +
+      (v.ndx_top || []).map((m) => `<tr><td>${esc(m.symbol)}</td><td class="num">${m.rvol.toFixed(1)}x</td><td class="num ${cls(m.change)}">${sign(m.change)}%</td></tr>`).join("");
+  }
+  const val = t.valuations || [];
+  $("valuations").innerHTML = val.length
+    ? `<thead><tr><th>Stock</th><th class="num">Forward P/E</th><th class="num">EV/Sales</th></tr></thead>` +
+      val.map((x) => `<tr><td>${esc(x.symbol)}</td><td class="num">${x.forward_pe ?? "—"}</td><td class="num">${x.ev_sales ?? "—"}</td></tr>`).join("")
+    : `<tr><td class="muted">No valuation data this run.</td></tr>`;
+}
+
 function renderEvents(ev) {
   const fed = ev.fed;
   $("fed").innerHTML = fed
@@ -198,7 +247,9 @@ function renderHistory(rows) {
 
 async function main() {
   try {
-    renderToday(await loadJSON("data/today.json"));
+    const t = await loadJSON("data/today.json");
+    renderToday(t);
+    renderContext(t);
   } catch (e) {
     $("updated").textContent = "Could not load data/today.json. Run the engine, then refresh.";
     console.error(e);

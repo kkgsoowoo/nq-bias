@@ -72,6 +72,43 @@
       <div id="semis" class="chips"></div>
     </section>
 
+    <h2>Context (UNPRICED's screens)</h2>
+    <section class="grid">
+      <div class="card">
+        <h3>Yield curve <span class="muted small">(FRED)</span></h3>
+        <div id="curve"></div>
+      </div>
+      <div class="card">
+        <h3>Volume: selling or capitulation?</h3>
+        <p id="volume-read"></p>
+        <div id="volume-counts" class="muted small"></div>
+        <div class="muted small" style="margin-top:10px">Semis relative volume (1.0 = normal)</div>
+        <div id="volume-semis" class="chips"></div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Factors vs S&amp;P 500 <span class="muted small">(pts)</span></h3>
+        <div class="scroll"><table id="factors" class="list"></table></div>
+      </div>
+      <div class="card">
+        <h3>Sectors vs S&amp;P 500 <span class="muted small">(pts)</span></h3>
+        <div class="scroll"><table id="sectors" class="list"></table></div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Heaviest volume in the Nasdaq-100</h3>
+        <table id="ndx-volume" class="list"></table>
+      </div>
+      <div class="card">
+        <h3>Semis valuations <span class="muted small">(Yahoo, can be patchy)</span></h3>
+        <table id="valuations" class="list"></table>
+      </div>
+    </section>
+
     <section id="warnings-card" class="card" hidden>
       <h3>Data checks</h3>
       <ul id="warnings"></ul>

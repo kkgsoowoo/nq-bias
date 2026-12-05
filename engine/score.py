@@ -244,6 +244,124 @@ def semis_panel(close):
     return rows
 
 
+def relative_panel(close, symbols):
+    """Each ETF's return minus SPY's return over 1D/1W/1M/3M/1Y, in percentage points."""
+    bench = close[config.BENCHMARK].dropna() if config.BENCHMARK in close.columns else None
+    rows = []
+    for sym, name in symbols.items():
+        if sym not in close.columns or bench is None:
+            continue
+        s = close[sym].dropna()
+        row = {"symbol": sym, "name": name, "as_of": str(s.index[-1]) if len(s) else None}
+        for label, n in config.WINDOWS.items():
+            if len(s) > n and len(bench) > n:
+                rx = s.iloc[-1] / s.iloc[-1 - n] - 1
+                rb = bench.iloc[-1] / bench.iloc[-1 - n] - 1
+                row[label] = r((rx - rb) * 100)
+            else:
+                row[label] = None
+        rows.append(row)
+    return rows
+
+
+def yield_curve_panel():
+    path = RAW / "fred.csv"
+    if not path.exists():
+        return None
+    fred = pd.read_csv(path, index_col="date")
+    points = []
+    for sid, label in config.YIELD_CURVE.items():
+        if sid not in fred.columns:
+            continue
+        s = fred[sid].dropna()
+        if s.empty:
+            continue
+        month_ago = s.iloc[-22] if len(s) > 21 else None
+        points.append({"tenor": label, "id": sid, "value": r(s.iloc[-1]), "month_ago": r(month_ago),
+                       "as_of": str(s.index[-1])})
+    return points or None
+
+
+def rvol_panel(close, volume, ndx):
+    """Relative volume = last day's volume / average of the previous RVOL_DAYS days."""
+    def rvol(sym):
+        if volume is None or sym not in volume.columns:
+            return None
+        v = volume[sym].dropna()
+        v = v[v > 0]
+        if len(v) < config.RVOL_DAYS + 1:
+            return None
+        avg = v.iloc[-(config.RVOL_DAYS + 1):-1].mean()
+        return float(v.iloc[-1] / avg) if avg else None
+
+    def last_change(sym):
+        s = change_series(close, sym)
+        return float(s.iloc[-1]) if s is not None and len(s) else None
+
+    semis = []
+    for sym in config.SEMIS_WATCH:
+        rv, ch = rvol(sym), last_change(sym)
+        if rv is not None:
+            semis.append({"symbol": sym, "rvol": r(rv), "change": r(ch)})
+    heavy_down, heavy_up, movers = 0, 0, []
+    for sym in ndx:
+        rv, ch = rvol(sym), last_change(sym)
+        if rv is None or ch is None:
+            continue
+        if rv >= config.HEAVY_RVOL:
+            heavy_down += ch < 0
+            heavy_up += ch > 0
+        movers.append({"symbol": sym, "rvol": r(rv), "change": r(ch)})
+    movers.sort(key=lambda m: m["rvol"], reverse=True)
+    if heavy_down > 2 * max(heavy_up, 1) and heavy_down >= 10:
+        read = "Heavy-volume selling across many Nasdaq-100 stocks: closer to broad liquidation"
+    elif heavy_down > heavy_up and heavy_down >= 5:
+        read = "Some heavy-volume selling, but concentrated: selective, not capitulation"
+    elif heavy_up > heavy_down and heavy_up >= 5:
+        read = "Heavy volume is mostly on up moves: buyers are in control"
+    else:
+        read = "Volume is mostly normal: no sign of forced buying or selling"
+    return {"semis": semis, "ndx_heavy_down": int(heavy_down), "ndx_heavy_up": int(heavy_up),
+            "ndx_top": movers[:12], "read": read, "threshold": config.HEAVY_RVOL}
+
+
+def valuations_panel():
+    path = RAW / "valuations.json"
+    if not path.exists():
+        return None
+    data = json.loads(path.read_text())
+    rows = [{"symbol": k, "name": v.get("name"), "forward_pe": r(v.get("forward_pe"), 1),
+             "ev_sales": r(v.get("ev_sales"), 1)} for k, v in data.items()]
+    return rows or None
+
+
+def feature_snapshot(layers, factors, sectors, curve, volume_panel, breadth):
+    """Every number we track today, saved to history so we can later test which ones predicted NQ."""
+    f = {}
+    for l in layers:
+        for i in l["inputs"]:
+            f[f"{l['key']}:{i['name']}:move"] = i["change"]
+            f[f"{l['key']}:{i['name']}:z"] = i["z"]
+        f[f"layer:{l['key']}"] = l["score"]
+    for row in (factors or []):
+        f[f"factor:{row['symbol']}:1D"] = row.get("1D")
+        f[f"factor:{row['symbol']}:1M"] = row.get("1M")
+    for row in (sectors or []):
+        f[f"sector:{row['symbol']}:1D"] = row.get("1D")
+        f[f"sector:{row['symbol']}:1M"] = row.get("1M")
+    pts = {p["tenor"]: p["value"] for p in (curve or [])}
+    if pts.get("10Y") is not None and pts.get("2Y") is not None:
+        f["curve:2s10s"] = r(pts["10Y"] - pts["2Y"])
+    if pts.get("10Y") is not None and pts.get("3M") is not None:
+        f["curve:3m10y"] = r(pts["10Y"] - pts["3M"])
+    if volume_panel:
+        f["volume:ndx_heavy_down"] = volume_panel["ndx_heavy_down"]
+        f["volume:ndx_heavy_up"] = volume_panel["ndx_heavy_up"]
+    if breadth and breadth.get("total"):
+        f["breadth:up_share"] = r(breadth["up"] / breadth["total"] * 100, 1)
+    return {k: v for k, v in f.items() if v is not None}
+
+
 # ---------------------------------------------------------------------------
 # History: the bias each day, and what QQQ did that session
 # ---------------------------------------------------------------------------
@@ -291,6 +409,10 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     meta = load_meta()
     close, opens = load_daily("close"), load_daily("open")
+    try:
+        volume = load_daily("volume")
+    except FileNotFoundError:
+        volume = None
     now_et = datetime.now(ET)
     warnings = []
     ndx = meta.get("ndx_tickers") or config.NDX_FALLBACK
@@ -305,6 +427,10 @@ def main():
     score, agree, n, divergence = composite(layers)
     label = label_for(score)
     _, breadth_latest = breadth_series(close, ndx)
+    factors = relative_panel(close, config.FACTORS)
+    sectors = relative_panel(close, config.SECTORS)
+    curve = yield_curve_panel()
+    vol_panel = rvol_panel(close, volume, ndx)
 
     today = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -321,11 +447,17 @@ def main():
         "semis": semis_panel(close),
         "rates": fred_panel(),
         "nq": nq_levels(),
+        "factors": factors,
+        "sectors": sectors,
+        "yield_curve": curve,
+        "volume": vol_panel,
+        "valuations": valuations_panel(),
         "warnings": warnings,
     }
     (OUT / "today.json").write_text(json.dumps(today, indent=1))
     entry = {"date": today["for_date"], "score": today["score"], "label": label,
-             "layers": {l["key"]: l["score"] for l in layers}}
+             "layers": {l["key"]: l["score"] for l in layers},
+             "features": feature_snapshot(layers, factors, sectors, curve, vol_panel, breadth_latest)}
     update_history(entry, opens, close, now_et)
     print(f"Bias for {today['for_date']}: {label} ({today['score']})")
     print(f"  {today['summary']}")
