@@ -1,4 +1,4 @@
-/* NQ Bias: black, white and signal red. Red only ever means risk, short or negative. */
+/* NQ Bias: black and white, green for positive, red for negative. */
 :root {
   --black: #000000;
   --white: #ffffff;
@@ -8,6 +8,7 @@
   --rule: #262626;
   --red: #e5170f;
   --red-wash: rgba(229, 23, 15, 0.12);
+  --green: #22c55e;
   --white-wash: rgba(255, 255, 255, 0.08);
   --condensed: "Archivo", "Arial Narrow", sans-serif;
 }
@@ -33,10 +34,7 @@ p { margin: 0 0 10px; }
   display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 24px;
   padding: 18px 0 14px; border-bottom: 1px solid var(--rule);
 }
-.brand {
-  font-family: var(--condensed); font-variation-settings: "wdth" 70; font-weight: 800;
-  font-size: 22px; letter-spacing: 0.01em; color: var(--white);
-}
+.brand { font-weight: 700; font-size: 18px; letter-spacing: -0.01em; color: var(--white); }
 .brand::before { content: ""; display: inline-block; width: 14px; height: 4px; background: var(--red); margin-right: 10px; vertical-align: middle; }
 .updated { color: var(--dim); font-size: 13px; }
 .clocks { display: flex; gap: 22px; font-size: 13px; }
@@ -47,26 +45,24 @@ p { margin: 0 0 10px; }
 .banner.alert { border-left-color: var(--red); background: var(--red-wash); color: var(--white); }
 
 /* ---------- verdict (the one loud element) ---------- */
-.verdict { padding: 34px 0 30px; border-bottom: 1px solid var(--rule); }
+.verdict { padding: 28px 0 24px; border-bottom: 1px solid var(--rule); }
 .verdict-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
 .verdict-word {
-  margin: 0; font-family: var(--condensed); font-variation-settings: "wdth" 62; font-weight: 900;
-  font-size: clamp(84px, 15vw, 188px); line-height: 0.82; letter-spacing: -0.01em; color: var(--dim);
+  margin: 0; font-weight: 700; font-variation-settings: "wdth" 100;
+  font-size: clamp(40px, 6vw, 64px); line-height: 1.05; letter-spacing: -0.02em; color: var(--dim);
 }
-.verdict-word small { font-size: 0.32em; font-weight: 600; font-variation-settings: "wdth" 80; color: var(--dim); margin-left: 0.25em; letter-spacing: 0; }
+.verdict-word small { font-size: 0.55em; font-weight: 500; color: var(--dim); margin-left: 0.3em; letter-spacing: 0; }
 .verdict-word.short { color: var(--red); }
-.verdict-word.long { color: var(--white); }
+.verdict-word.long { color: var(--green); }
 .verdict-side { text-align: right; padding-bottom: 6px; }
-.score-num {
-  font-family: var(--condensed); font-variation-settings: "wdth" 70; font-weight: 800;
-  font-size: clamp(44px, 6vw, 72px); line-height: 1; color: var(--white);
-}
+.score-num { font-weight: 600; font-size: clamp(32px, 4vw, 44px); line-height: 1; color: var(--green); letter-spacing: -0.01em; }
 .score-num.neg { color: var(--red); }
+.score-num.zero { color: var(--dim); }
 
-.ruler { margin: 30px 0 22px; }
+.ruler { margin: 22px 0 18px; }
 .ruler-track { position: relative; height: 14px; border-top: 1px solid var(--faint); border-bottom: 1px solid var(--faint); }
 .ruler-neutral { position: absolute; top: 0; bottom: 0; left: calc(2.5 / 6 * 100%); width: calc(1 / 6 * 100%); background: var(--white-wash); }
-.ruler-fill { position: absolute; top: 3px; bottom: 3px; left: 50%; width: 0; background: var(--white); transition: left .7s cubic-bezier(.2,.7,.2,1), width .7s cubic-bezier(.2,.7,.2,1); }
+.ruler-fill { position: absolute; top: 3px; bottom: 3px; left: 50%; width: 0; background: var(--green); transition: left .7s cubic-bezier(.2,.7,.2,1), width .7s cubic-bezier(.2,.7,.2,1); }
 .ruler-fill.neg { background: var(--red); }
 .ruler-zero { position: absolute; top: -6px; bottom: -6px; left: 50%; width: 1px; background: var(--dim); }
 .ruler-marker { position: absolute; top: -9px; bottom: -9px; left: 50%; width: 3px; margin-left: -1px; background: var(--white); transition: left .7s cubic-bezier(.2,.7,.2,1); }
@@ -75,36 +71,34 @@ p { margin: 0 0 10px; }
 .ruler-ticks span:first-child { text-align: left; }
 .ruler-ticks span:last-child { text-align: right; }
 
-.summary { font-size: 18px; line-height: 1.5; color: var(--white); max-width: 72ch; }
+.summary { font-size: 16px; line-height: 1.5; color: var(--white); max-width: 72ch; }
 .warn { color: var(--red); font-weight: 600; }
 .next-event { color: var(--dim); }
 
 /* ---------- sections ---------- */
 .block { padding: 30px 0 4px; }
-h2 {
-  margin: 0 0 18px; font-family: var(--condensed); font-variation-settings: "wdth" 75; font-weight: 800;
-  font-size: 28px; color: var(--white); letter-spacing: 0.005em;
-}
+h2 { margin: 0 0 16px; font-weight: 700; font-size: 20px; color: var(--white); letter-spacing: -0.01em; }
 h3 { margin: 0 0 12px; font-size: 15px; font-weight: 700; color: var(--white); }
 h3 .note, .note { font-weight: 400; color: var(--dim); font-size: 12px; margin-left: 6px; }
-.panel { border-top: 1px solid var(--rule); padding-top: 14px; min-width: 0; }
-.panel-alert { border-top: 2px solid var(--red); }
-.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 32px; }
-.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
+.panel { background: #0c0c0c; border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; min-width: 0; }
+.panel-alert { border-color: var(--red); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
 .lead { color: var(--white); font-size: 16px; }
 
 /* ---------- layer columns ---------- */
-.layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 32px 32px; }
-.layer { border-top: 2px solid var(--faint); padding-top: 12px; min-width: 0; }
-.layer.tone-pos { border-top-color: var(--white); }
+.layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; }
+.layer { background: #0c0c0c; border: 1px solid var(--rule); border-top: 3px solid var(--faint); border-radius: 10px; padding: 16px 18px; min-width: 0; }
+.layer.tone-pos { border-top-color: var(--green); }
 .layer.tone-neg { border-top-color: var(--red); }
 .layer-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .layer-head h3 { margin: 0; font-size: 17px; }
 .layer-head h3 .weight { color: var(--red); font-weight: 700; margin-left: 6px; font-size: 13px; }
-.layer-score { font-family: var(--condensed); font-variation-settings: "wdth" 70; font-weight: 800; font-size: 34px; line-height: 1; color: var(--dim); }
-.layer.tone-pos .layer-score { color: var(--white); }
+.layer-score { font-weight: 600; font-size: 24px; line-height: 1; color: var(--dim); }
+.layer.tone-pos .layer-score { color: var(--green); }
 .layer.tone-neg .layer-score { color: var(--red); }
 .layer-q { color: var(--dim); font-size: 13px; margin: 4px 0 10px; }
+@media (min-width: 1100px) { .layers { grid-template-columns: repeat(3, 1fr); } .layer.wide { grid-column: span 2; } }
 
 /* ---------- tables ---------- */
 table { width: 100%; border-collapse: collapse; }
@@ -116,14 +110,14 @@ tr:last-child td { border-bottom: none; }
 td .sub { display: block; color: var(--dim); font-size: 12px; margin-top: 2px; }
 .kv td:last-child { text-align: right; color: var(--white); }
 .stale { color: var(--faint); }
-.pos { color: var(--white); }
+.pos { color: var(--green); }
 .neg { color: var(--red); }
 .flat { color: var(--dim); }
 .scroll { overflow-x: auto; }
 
 /* ---------- ticker tape ---------- */
-.tape { display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); margin-top: 6px; }
-.tick { flex: 1 0 118px; padding: 9px 12px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.tape { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin-top: 8px; }
+.tick { padding: 9px 12px; border: 1px solid var(--rule); border-radius: 8px; background: #000; }
 .tick b { display: block; color: var(--white); font-weight: 700; font-size: 14px; }
 .tick span { font-size: 15px; }
 .tick em { font-style: normal; color: var(--dim); font-size: 12px; margin-right: 6px; }

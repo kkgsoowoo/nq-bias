@@ -1,15 +1,33 @@
 {
-  "_how_to": "Every Sunday: add this week's releases. date = YYYY-MM-DD, time_et = 24-hour New York time (8:30 AM = 08:30, 2 PM = 14:00). impact = high, medium or low. The site converts to your local time.",
-  "updated": "2026-12-04",
+  "_how_to": "date = YYYY-MM-DD, time_et = 24-hour New York time (8:30 AM = 08:30, 2 PM = 14:00). impact = high, medium or low. The site converts to your local time. Sources: BLS, BEA and Census release calendars; FOMC dates from the Fed calendar.",
+  "updated": "2026-12-05",
   "stand_aside_minutes": { "before": 5, "after": 15 },
   "fed": {
     "next_meeting": "2026-12-09",
     "expectation": "25 bp hike",
-    "odds_pct": 94,
-    "source": "Kalshi",
-    "as_of": "2026-11-29"
+    "odds_pct": 95,
+    "source": "prediction markets, reported by Walter Bloomberg on X",
+    "as_of": "2026-12-04"
   },
   "events": [
-    { "date": "2026-12-09", "time_et": "14:00", "name": "FOMC rate decision", "impact": "high" }
+    { "date": "2026-12-08", "time_et": "08:30", "name": "Productivity and costs, Q3 revised", "impact": "low" },
+    { "date": "2026-12-09", "time_et": "14:00", "name": "FOMC rate decision", "impact": "high" },
+    { "date": "2026-12-09", "time_et": "14:30", "name": "Fed chair press conference", "impact": "high" },
+    { "date": "2026-12-10", "time_et": "08:30", "name": "CPI, November", "impact": "high" },
+    { "date": "2026-12-15", "time_et": "08:30", "name": "PPI, November", "impact": "medium" },
+    { "date": "2026-12-16", "time_et": "08:30", "name": "Retail sales, November", "impact": "high" },
+    { "date": "2026-12-17", "time_et": "08:30", "name": "Import and export prices, November", "impact": "low" },
+    { "date": "2026-12-18", "time_et": "09:30", "name": "Quarterly options expiration (triple witching)", "impact": "medium" },
+    { "date": "2026-12-23", "time_et": "08:30", "name": "GDP Q3 third estimate and PCE inflation, November", "impact": "high" },
+    { "date": "2027-01-08", "time_et": "08:30", "name": "Jobs report, December", "impact": "high" },
+    { "date": "2027-01-13", "time_et": "08:30", "name": "CPI, December", "impact": "high" },
+    { "date": "2027-01-14", "time_et": "08:30", "name": "PPI, December", "impact": "medium" },
+    { "date": "2027-01-15", "time_et": "08:30", "name": "Retail sales, December", "impact": "high" },
+    { "date": "2027-01-15", "time_et": "09:30", "name": "Monthly options expiration", "impact": "medium" },
+    { "date": "2027-01-27", "time_et": "08:30", "name": "Durable goods orders, December", "impact": "medium" },
+    { "date": "2027-01-27", "time_et": "14:00", "name": "FOMC rate decision", "impact": "high" },
+    { "date": "2027-01-27", "time_et": "14:30", "name": "Fed chair press conference", "impact": "high" },
+    { "date": "2027-01-28", "time_et": "08:30", "name": "GDP Q4 advance and PCE inflation, December", "impact": "high" },
+    { "date": "2027-01-29", "time_et": "08:30", "name": "Employment cost index, Q4", "impact": "medium" }
   ]
 }

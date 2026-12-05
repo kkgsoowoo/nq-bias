@@ -97,7 +97,7 @@ function renderToday(t) {
   label.innerHTML = kind === "neutral" ? esc(t.label) : `${kind === "long" ? "Long" : "Short"}<small>bias</small>`;
   label.className = "verdict-word " + kind;
   $("score").textContent = sign(t.score);
-  $("score").className = "score-num " + ((t.score ?? 0) < 0 ? "neg" : "");
+  $("score").className = "score-num " + (cls(t.score) === "neg" ? "neg" : cls(t.score) === "pos" ? "" : "zero");
   const pos = Math.max(-3, Math.min(3, t.score ?? 0));
   const pct = ((pos + 3) / 6) * 100;
   requestAnimationFrame(() => {
@@ -117,12 +117,12 @@ function renderToday(t) {
     const tone = s === null ? "" : s > 0.3 ? "tone-pos" : s < -0.3 ? "tone-neg" : "";
     const rows = l.inputs.map((i) => `
       <tr>
-        <td>${esc(i.name)}<span class="sub">Good for NQ when ${esc(i.good)}${i.as_of ? `, as of ${i.as_of}` : ""}</span></td>
+        <td>${esc(i.name)}<span class="sub">Good when ${esc(i.good)}</span></td>
         <td class="num">${i.change === null ? "—" : sign(i.change) + (i.unit === "%" ? "%" : " pts")}</td>
         <td class="num ${cls(i.z, 1)}">${i.z === null ? "—" : sign(i.z, 1) + "σ"}</td>
       </tr>`).join("");
     return `
-      <article class="layer ${tone}">
+      <article class="layer ${tone}${l.key === "semis" ? " wide" : ""}">
         <div class="layer-head">
           <h3>${esc(l.name)}${l.weight > 1 ? `<span class="weight">counts ×${l.weight}</span>` : ""}</h3>
           <span class="layer-score">${sign(s)}</span>
@@ -235,7 +235,7 @@ function renderEvents(ev) {
   $("events-table").innerHTML = upcoming.length
     ? `<thead><tr><th>When (your time)</th><th>Event</th></tr></thead>` + upcoming.map((e) =>
         `<tr><td>${fmtDay(e.at)} ${fmtTime(e.at)}<span class="sub">${e.time_et} New York</span></td>
-         <td>${esc(e.name)}${e.impact === "high" ? ' <span class="neg small">high impact</span>' : ""}</td></tr>`).join("")
+         <td>${esc(e.name)}${e.impact === "high" ? '<span class="sub neg">High impact</span>' : ""}</td></tr>`).join("")
     : `<tr><td class="dim">No upcoming events. Fill in data/events.json.</td></tr>`;
 }
 
