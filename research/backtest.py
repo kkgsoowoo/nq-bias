@@ -566,6 +566,63 @@ def range_model(F, start="2012-01-01", step=63):
     }
 
 
+WEEKLY_FEATS = ["nfci_chg", "real10_chg5", "term_premium_chg5", "tnx_chg5", "dxy_r5", "claims_4wk_chg",
+                 "baa_spread_chg5", "oil_r5", "copper_gold_chg5", "qqq_r5"]
+
+
+def weekly_model(F, W, start="2012-01-01", step=13, min_train=150, alpha=20.0):
+    """A small weekly-regime model on a few economic inputs (raw values, standardized with training data)."""
+    X = F[WEEKLY_FEATS].reindex(W.index)
+    y = W["w1"]
+    idx = X.index
+    pred = pd.Series(np.nan, index=idx)
+    starts = [i for i in range(len(idx)) if idx[i] >= pd.Timestamp(start)][::step]
+    for s in starts:
+        tr = X.iloc[:s]
+        ok = tr.notna().all(axis=1) & y.iloc[:s].notna()
+        if ok.sum() < min_train:
+            continue
+        mu, sd = tr[ok].mean(), tr[ok].std().replace(0, 1)
+        beta = ridge_fit(((tr[ok] - mu) / sd).values, y.iloc[:s][ok].values, alpha)
+        te = slice(s, min(s + step, len(idx)))
+        pred.iloc[te] = ridge_pred(beta, ((X.iloc[te] - mu) / sd).fillna(0.0).values)
+    m = direction_metrics(pred, y)
+    mm = pred.notna() & y.notna()
+    bull, bear = y[mm & (pred > 0)], y[mm & (pred <= 0)]
+    lo, hi = pred[mm].quantile(1 / 3), pred[mm].quantile(2 / 3)
+    m.update({
+        "mean_week_when_model_up_pct": float(bull.mean() * 100), "up_share_when_model_up": float((bull > 0).mean()),
+        "n_model_up": int(len(bull)),
+        "mean_week_when_model_down_pct": float(bear.mean() * 100), "up_share_when_model_down": float((bear > 0).mean()),
+        "n_model_down": int(len(bear)),
+        "terciles": [{"name": n, "mean_week_pct": float(g.mean() * 100), "up_share": float((g > 0).mean()), "n": int(len(g))}
+                     for n, g in (("weakest third", y[mm & (pred <= lo)]), ("middle third", y[mm & (pred > lo) & (pred <= hi)]),
+                                  ("strongest third", y[mm & (pred > hi)]))],
+        "cutoffs": [float(lo), float(hi)],
+    })
+    ok = X.notna().all(axis=1) & y.notna()
+    mu, sd = X[ok].mean(), X[ok].std().replace(0, 1)
+    beta = ridge_fit(((X[ok] - mu) / sd).values, y[ok].values, alpha)
+    full_pred = pd.Series(ridge_pred(beta, ((X[ok] - mu) / sd).values), index=X[ok].index)
+    m["production"] = {"features": WEEKLY_FEATS, "mean": {k: float(v) for k, v in mu.items()},
+                       "std": {k: float(v) for k, v in sd.items()},
+                       "coef": dict(zip(["intercept"] + WEEKLY_FEATS, map(float, beta))),
+                       "cutoffs": [float(full_pred.quantile(1 / 3)), float(full_pred.quantile(2 / 3))]}
+    return m
+
+
+def tercile_table(x, y):
+    m = x.notna() & y.notna()
+    xs, ys = x[m], y[m]
+    if len(xs) < 90:
+        return None
+    lo, hi = xs.quantile(1 / 3), xs.quantile(2 / 3)
+    rows = []
+    for n, g in (("low", ys[xs <= lo]), ("middle", ys[(xs > lo) & (xs <= hi)]), ("high", ys[xs > hi])):
+        rows.append({"bucket": n, "mean_pct": float(g.mean() * 100), "up_share": float((g > 0).mean()), "n": int(len(g))})
+    return {"cutoffs": [float(lo), float(hi)], "rows": rows}
+
+
 def hypotheses(F, W):
     """UNPRICED's rules of thumb, checked as simple conditional averages."""
     def cond(mask, tgt="d1"):
@@ -634,6 +691,15 @@ def analyze(yh, fred, cftc, fg, sources):
             "daily_direction_engine_composite": direction_metrics(F["composite"], F["d1"]),
             "weekly_direction_all_features": direction_metrics(wk_all, W["w1"]),
             "movement_risk_range": range_model(F),
+            "weekly_regime_model": weekly_model(F, W),
+        },
+        "tables": {
+            "weekly_by_nfci_change": tercile_table(F["nfci_chg"].reindex(W.index), W["w1"]),
+            "weekly_by_real_yield_change": tercile_table(F["real10_chg5"].reindex(W.index), W["w1"]),
+            "weekly_by_term_premium_change": tercile_table(F["term_premium_chg5"].reindex(W.index), W["w1"]),
+            "range_by_vix_term_structure": tercile_table(F["vix_ts"], F["rng"]),
+            "daily_by_fear_greed": tercile_table(F["fear_greed"], F["d1"]) if "fear_greed" in F else None,
+            "range_daily_pct_quantiles": {str(q): float(F["rng"].quantile(q)) for q in (0.25, 0.5, 0.75, 0.9)},
         },
         "selected_feature_log": chosen[-8:],
         "hypotheses": hypotheses(F, W),
@@ -665,6 +731,7 @@ def report(res):
     for f in rows[:20]:
         lines.append(f"| {f['feature']} | {f['w1_ic']:+.3f} | {f['w1_t']:+.1f} |")
     lines += ["", "## Out-of-sample models", "", "```", json.dumps(res["models"], indent=1), "```", "",
+              "## Tables", "", "```", json.dumps(res["tables"], indent=1), "```", "",
               "## UNPRICED's rules of thumb", "", "```", json.dumps(res["hypotheses"], indent=1), "```"]
     return "\n".join(lines)
 
