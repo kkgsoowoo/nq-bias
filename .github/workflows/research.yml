@@ -1,0 +1,40 @@
+name: Research backtest
+
+on:
+  workflow_dispatch: {}   # run by hand from the Actions tab (or by Claude)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-bias
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install packages
+        run: pip install -r requirements.txt
+
+      - name: Run the backtest
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python research/backtest.py
+
+      - name: Save the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/results.json research/REPORT.md
+          git diff --staged --quiet || git commit -m "Research backtest $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase
+          git push
