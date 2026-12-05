@@ -129,21 +129,22 @@ def load_cftc():
 
 def load_fear_greed():
     import requests
-    try:
-        r = requests.get("https://production.dataviz.cnn.io/index/fearandgreed/graphdata/2018-01-01",
-                         headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-                                  "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36",
-                                  "Accept": "application/json", "Referer": "https://www.cnn.com/"},
-                         timeout=30)
-        r.raise_for_status()
-        pts = r.json()["fear_and_greed_historical"]["data"]
-        s = pd.Series({pd.Timestamp(datetime.fromtimestamp(p["x"] / 1000, tz=timezone.utc).date()): float(p["y"])
-                       for p in pts}).sort_index()
-        print(f"Fear & Greed: {len(s)} days from {s.index[0].date()}")
-        return s
-    except Exception as exc:  # noqa: BLE001
-        print(f"Fear & Greed failed: {exc}")
-        return None
+    headers = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+               "(KHTML, like Gecko) Chrome/124 Safari/537.36",
+               "Accept": "application/json, text/plain, */*"}
+    base = "https://production.dataviz.cnn.io/index/fearandgreed/graphdata"
+    for url in (f"{base}/2021-01-01", f"{base}/2023-01-01", base):
+        try:
+            r = requests.get(url, headers=headers, timeout=30)
+            r.raise_for_status()
+            pts = r.json()["fear_and_greed_historical"]["data"]
+            s = pd.Series({pd.Timestamp(datetime.fromtimestamp(p["x"] / 1000, tz=timezone.utc).date()): float(p["y"])
+                           for p in pts}).sort_index()
+            print(f"Fear & Greed: {len(s)} days from {s.index[0].date()} ({url})")
+            return s
+        except Exception as exc:  # noqa: BLE001
+            print(f"Fear & Greed failed for {url}: {exc}")
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -154,9 +155,9 @@ def asof(series, days, lag_bdays, tolerance=None):
     s = series.dropna()
     if s.empty:
         return pd.Series(np.nan, index=days)
-    left = pd.DataFrame({"t": days})
+    left = pd.DataFrame({"t": pd.DatetimeIndex(days).astype("datetime64[ns]")})
     avail = s.index if lag_bdays == 0 else pd.DatetimeIndex([d + pd.offsets.BDay(lag_bdays) for d in s.index])
-    right = pd.DataFrame({"t": avail, "v": s.values}).sort_values("t")
+    right = pd.DataFrame({"t": pd.DatetimeIndex(avail).astype("datetime64[ns]"), "v": s.values}).sort_values("t")
     kw = {"tolerance": pd.Timedelta(days=tolerance)} if tolerance is not None else {}
     m = pd.merge_asof(left, right, on="t", direction="backward", **kw)
     return pd.Series(m["v"].values, index=days)
