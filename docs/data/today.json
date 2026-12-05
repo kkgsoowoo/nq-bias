@@ -1,13 +1,13 @@
 {
- "generated_at_utc": "2026-12-05T04:33:10+00:00",
+ "generated_at_utc": "2026-12-05T04:46:08+00:00",
  "for_date": "2026-12-07",
  "demo": false,
- "score": -0.57,
+ "score": -0.58,
  "label": "Short bias",
  "agree": 2,
  "layers_scored": 5,
  "divergence": null,
- "summary": "Short bias (-0.57). Best layer for NQ: Inflation inputs (+0.61). Worst: Rotation (-1.66). 2 of 5 layers agree.",
+ "summary": "Short bias (-0.58). Best layer for NQ: Inflation inputs (+0.55). Worst: Rotation (-1.66). 2 of 5 layers agree.",
  "layers": [
   {
    "key": "rates",
@@ -39,22 +39,22 @@
    "name": "Inflation inputs",
    "question": "What's feeding inflation?",
    "weight": 1,
-   "score": 0.61,
+   "score": 0.55,
    "inputs": [
     {
      "name": "Crude oil",
      "good": "falling",
-     "change": -1.43,
+     "change": -1.53,
      "unit": "%",
-     "z": 0.4,
+     "z": 0.5,
      "as_of": "2026-12-04"
     },
     {
      "name": "US dollar index",
      "good": "falling",
-     "change": -0.14,
+     "change": -0.09,
      "unit": "%",
-     "z": 0.8,
+     "z": 0.6,
      "as_of": "2026-12-04"
     }
    ]
