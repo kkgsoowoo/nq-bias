@@ -95,7 +95,7 @@
    "breadth:up_share": 40.0
   },
   "models": {
-   "expected_range_pct": 1.62,
+   "expected_range_pct": 1.61,
    "movement_risk": "normal",
    "weekly_regime": "Mixed",
    "weekly_score": -0.11

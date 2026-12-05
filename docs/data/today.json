@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-05T09:03:52+00:00",
+ "generated_at_utc": "2026-12-05T09:05:48+00:00",
  "for_date": "2026-12-07",
  "demo": false,
  "score": -0.42,
@@ -274,10 +274,10 @@
   {
    "id": "BAMLH0A0HYM2",
    "name": "High-yield credit spread",
-   "value": 2.74,
-   "as_of": "2026-05-31",
-   "change_bp": -38.0,
-   "stale": true
+   "value": 3.48,
+   "as_of": "2026-12-03",
+   "change_bp": 0.0,
+   "stale": false
   }
  ],
  "nq": {
@@ -286,7 +286,7 @@
   "prior_rth_date": "2026-12-04",
   "prior_rth_high": 27306.75,
   "prior_rth_low": 26818.75,
-  "prior_rth_close": 26924.25
+  "prior_rth_close": 26924.5
  },
  "factors": [
   {
@@ -849,18 +849,17 @@
   }
  ],
  "warnings": [
-  "No data downloaded for MAR",
-  "FRED's High-yield credit spread stopped updating on 2026-05-31; shown greyed out"
+  "No data downloaded for BKR"
  ],
  "range_forecast": {
   "session_date": "2026-12-07",
   "label": "normal",
-  "pct": 1.62,
+  "pct": 1.61,
   "pct_low": 1.03,
-  "pct_high": 2.68,
-  "points": 435.0,
-  "points_low": 278.0,
-  "points_high": 720.0,
+  "pct_high": 2.67,
+  "points": 434.0,
+  "points_low": 277.0,
+  "points_high": 718.0,
   "ref_price": 26925.0,
   "inputs": {
    "VIX": 21.67,
@@ -1245,7 +1244,7 @@
    "symbol": "BTC-USD",
    "name": "Bitcoin",
    "group": "Crypto",
-   "last": 45015.23,
+   "last": 45012.88,
    "change": -0.76,
    "as_of": "2026-12-05",
    "today": false
