@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-05T09:13:48+00:00",
+ "generated_at_utc": "2026-12-05T09:27:29+00:00",
  "for_date": "2026-12-07",
  "demo": false,
  "score": -0.43,
@@ -510,6 +510,16 @@
    "1M": 3.37,
    "3M": 7.06,
    "1Y": 4.21
+  },
+  {
+   "symbol": "XLU",
+   "name": "Utilities",
+   "as_of": "2026-12-04",
+   "1D": 0.96,
+   "1W": 1.59,
+   "1M": 6.89,
+   "3M": 9.08,
+   "1Y": -3.33
   }
  ],
  "yield_curve": [
@@ -838,9 +848,7 @@
    "peg": 0.82
   }
  ],
- "warnings": [
-  "No data downloaded for XLU"
- ],
+ "warnings": [],
  "range_forecast": {
   "session_date": "2026-12-07",
   "label": "normal",
@@ -1234,8 +1242,8 @@
    "symbol": "BTC-USD",
    "name": "Bitcoin",
    "group": "Crypto",
-   "last": 45032.84,
-   "change": -0.72,
+   "last": 44619.98,
+   "change": -1.63,
    "as_of": "2026-12-05",
    "today": false
   }
