@@ -202,8 +202,8 @@ function renderContext(t) {
   }
   const val = t.valuations || [];
   $("valuations").innerHTML = val.length
-    ? `<thead><tr><th>Stock</th><th class="num">Forward P/E</th><th class="num">EV/Sales</th></tr></thead>` +
-      val.map((x) => `<tr><td>${esc(x.symbol)}</td><td class="num">${x.forward_pe ?? "—"}</td><td class="num">${x.ev_sales ?? "—"}</td></tr>`).join("")
+    ? `<thead><tr><th>Stock</th><th class="num">Trailing P/E</th><th class="num">Forward P/E</th><th class="num">PEG</th></tr></thead>` +
+      val.map((x) => `<tr><td>${esc(x.symbol)}</td><td class="num">${x.trailing_pe ?? "—"}</td><td class="num">${x.forward_pe ?? "—"}</td><td class="num">${x.peg ?? "—"}</td></tr>`).join("")
     : `<tr><td class="muted">No valuation data this run.</td></tr>`;
 }
 

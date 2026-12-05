@@ -24,6 +24,11 @@ import config
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "raw"
 HEADERS = {"User-Agent": "nq-bias/1.0 (personal market dashboard; https://github.com) python-requests"}
+NASDAQ_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+                  "(KHTML, like Gecko) Chrome/120 Safari/537.36",
+    "Accept": "application/json",
+}
 
 
 def load_env():
@@ -40,7 +45,18 @@ def load_env():
 
 
 def get_ndx_tickers():
-    """Current Nasdaq-100 members from Wikipedia, or the fallback list in config.py."""
+    """Current Nasdaq-100 members: Nasdaq's own list first, then Wikipedia, then the fallback list."""
+    try:
+        resp = requests.get("https://api.nasdaq.com/api/quote/list-type/nasdaq100",
+                            headers=NASDAQ_HEADERS, timeout=20)
+        resp.raise_for_status()
+        rows = resp.json()["data"]["data"]["rows"]
+        tickers = [r["symbol"].strip().replace(".", "-") for r in rows if r.get("symbol")]
+        if 90 <= len(tickers) <= 110:
+            return tickers, "nasdaq"
+        print(f"  ! Nasdaq list had {len(tickers)} tickers; trying Wikipedia")
+    except Exception as exc:  # noqa: BLE001
+        print(f"  ! Could not read Nasdaq-100 list from Nasdaq ({exc}); trying Wikipedia")
     try:
         resp = requests.get(config.NDX_WIKI_URL, headers=HEADERS, timeout=20)
         resp.raise_for_status()
@@ -52,7 +68,8 @@ def get_ndx_tickers():
                 tickers = [str(t).strip().replace(".", "-") for t in table[col].dropna()]
                 return tickers, "wikipedia"
     except Exception as exc:  # noqa: BLE001 - any failure falls back
-        print(f"  ! Could not read Nasdaq-100 list from Wikipedia ({exc}); using fallback list")
+        print(f"  ! Could not read Nasdaq-100 list from Wikipedia ({exc})")
+    print("  ! No Nasdaq-100 list found online; using fallback list")
     return list(config.NDX_FALLBACK), "fallback"
 
 
@@ -134,21 +151,27 @@ def fetch_fred():
 
 
 def fetch_valuations():
-    """Forward P/E and EV/Sales for the semis list. Yahoo's numbers here can be patchy."""
+    """Forward P/E (next year's analyst estimate) and PEG ratio for the semis list, from Nasdaq."""
     out = {}
     for sym in config.VALUATION_SYMBOLS:
         try:
-            info = yf.Ticker(sym).info or {}
+            resp = requests.get(f"https://api.nasdaq.com/api/analyst/{sym}/peg-ratio",
+                                headers=NASDAQ_HEADERS, timeout=20)
+            resp.raise_for_status()
+            data = resp.json().get("data") or {}
+            chart = ((data.get("per") or {}).get("peRatioChart")) or []
+            estimates = [p for p in chart if "Estimate" in str(p.get("x"))]
+            actual = [p for p in chart if "Actual" in str(p.get("x"))]
             out[sym] = {
-                "name": info.get("shortName"),
-                "forward_pe": info.get("forwardPE"),
-                "ev_sales": info.get("enterpriseToRevenue"),
-                "market_cap": info.get("marketCap"),
+                "forward_pe": estimates[0]["y"] if estimates else None,
+                "forward_label": estimates[0]["x"] if estimates else None,
+                "trailing_pe": actual[-1]["y"] if actual else None,
+                "peg": (data.get("pegr") or {}).get("pegValue"),
             }
         except Exception as exc:  # noqa: BLE001
             print(f"  ! Valuation for {sym} failed ({exc})")
     (RAW / "valuations.json").write_text(json.dumps(out, indent=1))
-    return len(out)
+    return sum(1 for v in out.values() if v.get("forward_pe") is not None)
 
 
 def main():

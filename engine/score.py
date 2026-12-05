@@ -330,8 +330,9 @@ def valuations_panel():
     if not path.exists():
         return None
     data = json.loads(path.read_text())
-    rows = [{"symbol": k, "name": v.get("name"), "forward_pe": r(v.get("forward_pe"), 1),
-             "ev_sales": r(v.get("ev_sales"), 1)} for k, v in data.items()]
+    rows = [{"symbol": k, "forward_pe": r(v.get("forward_pe"), 1), "forward_label": v.get("forward_label"),
+             "trailing_pe": r(v.get("trailing_pe"), 1), "peg": r(v.get("peg"), 2)}
+            for k, v in data.items() if v.get("forward_pe") is not None or v.get("peg") is not None]
     return rows or None
 
 
@@ -417,7 +418,7 @@ def main():
     warnings = []
     ndx = meta.get("ndx_tickers") or config.NDX_FALLBACK
     if meta.get("ndx_source") == "fallback":
-        warnings.append("Breadth uses a partial Nasdaq-100 list (Wikipedia was unreachable)")
+        warnings.append("Breadth uses a partial Nasdaq-100 list (the online member list was unreachable)")
     for sym in meta.get("missing_symbols", []):
         warnings.append(f"No data downloaded for {sym}")
     if not meta.get("fred"):
