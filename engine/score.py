@@ -231,7 +231,7 @@ def fred_panel():
     path = RAW / "fred.csv"
     if not path.exists():
         return None
-    fred = pd.read_csv(path, index_col="date")
+    fred = pd.read_csv(path, index_col="date").sort_index()
     rows = []
     for sid, name in config.FRED_SERIES.items():
         if sid not in fred.columns:
@@ -279,7 +279,7 @@ def yield_curve_panel():
     path = RAW / "fred.csv"
     if not path.exists():
         return None
-    fred = pd.read_csv(path, index_col="date")
+    fred = pd.read_csv(path, index_col="date").sort_index()
     points = []
     for sid, label in config.YIELD_CURVE.items():
         if sid not in fred.columns:

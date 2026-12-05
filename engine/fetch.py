@@ -147,7 +147,7 @@ def fetch_fred():
         frames.append(s)
     if not frames:
         return False
-    fred = pd.concat(frames, axis=1)
+    fred = pd.concat(frames, axis=1).sort_index()
     fred.index.name = "date"
     fred.to_csv(RAW / "fred.csv")
     return True
