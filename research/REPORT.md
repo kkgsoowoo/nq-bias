@@ -1,6 +1,6 @@
 # What helps an NQ read? Backtest results
 
-Sample 2008-01-02 to 2026-12-04: 4762 trading days, 988 weeks. Generated 2026-12-05T08:51:50+00:00.
+Sample 2008-01-02 to 2026-12-04: 4762 trading days, 988 weeks. Generated 2026-12-05T08:54:09+00:00.
 
 IC = rank correlation with the target. |t| above about 3, the same sign in at least 3 of 4 periods, and a sensible story are needed before trusting an indicator (about 60 indicators were tested, so a few will look good by luck).
 
@@ -48,7 +48,7 @@ IC = rank correlation with the target. |t| above about 3, the same sign in at le
 | nfci_lvl | +0.370 | +25.2 | 4 | +0.511, +0.321, +0.278, +0.502 |
 | stress_lvl | +0.285 | +19.4 | 4 | +0.436, +0.318, +0.136, +0.293 |
 | qqq_r5 | -0.270 | -18.4 | 4 | -0.214, -0.339, -0.325, -0.255 |
-| abs_gap | +0.277 | +17.3 | 4 | +0.354, +0.231, +0.355, +0.227 |
+| abs_gap | +0.277 | +17.3 | 4 | +0.354, +0.232, +0.355, +0.227 |
 | move_lvl | +0.232 | +15.8 | 4 | +0.323, +0.169, +0.077, +0.471 |
 | qqq_r1 | -0.180 | -12.2 | 4 | -0.178, -0.227, -0.188, -0.150 |
 | lqd_ief_rel5 | -0.170 | -11.6 | 4 | -0.143, -0.123, -0.250, -0.217 |
@@ -97,7 +97,7 @@ IC = rank correlation with the target. |t| above about 3, the same sign in at le
   "n": 3753,
   "hit_rate": 0.51052,
   "ic": 0.03862,
-  "ic_t": 2.36606,
+  "ic_t": 2.36593,
   "always_long_hit": 0.53877,
   "strategy_sharpe": 0.48618,
   "buy_hold_sharpe": 0.38296,
@@ -123,12 +123,12 @@ IC = rank correlation with the target. |t| above about 3, the same sign in at le
  "daily_direction_selected_features": {
   "n": 3753,
   "hit_rate": 0.52651,
-  "ic": 0.03454,
-  "ic_t": 2.11573,
+  "ic": 0.03451,
+  "ic_t": 2.11426,
   "always_long_hit": 0.53877,
-  "strategy_sharpe": 0.59086,
+  "strategy_sharpe": 0.61354,
   "buy_hold_sharpe": 0.38296,
-  "hit_rate_top30pct_confidence": 0.52753,
+  "hit_rate_top30pct_confidence": 0.52664,
   "hit_by_year": {
    "2012": 0.512,
    "2013": 0.46032,
@@ -150,9 +150,9 @@ IC = rank correlation with the target. |t| above about 3, the same sign in at le
  "daily_direction_engine_composite": {
   "n": 4762,
   "hit_rate": 0.50924,
-  "ic": 0.00859,
-  "ic_t": 0.59254,
-  "always_long_hit": 0.53465,
+  "ic": 0.00858,
+  "ic_t": 0.59222,
+  "always_long_hit": 0.53486,
   "strategy_sharpe": 0.12661,
   "buy_hold_sharpe": 0.29816,
   "hit_rate_top30pct_confidence": 0.50035,
@@ -180,11 +180,11 @@ IC = rank correlation with the target. |t| above about 3, the same sign in at le
  },
  "weekly_direction_all_features": {
   "n": 779,
-  "hit_rate": 0.56611,
-  "ic": 0.1594,
-  "ic_t": 4.449,
-  "always_long_hit": 0.59307,
-  "strategy_sharpe": 2.30821,
+  "hit_rate": 0.56739,
+  "ic": 0.15938,
+  "ic_t": 4.44849,
+  "always_long_hit": 0.59435,
+  "strategy_sharpe": 2.30823,
   "buy_hold_sharpe": 2.16444,
   "hit_rate_top30pct_confidence": 0.6453,
   "hit_by_year": {
@@ -193,15 +193,15 @@ IC = rank correlation with the target. |t| above about 3, the same sign in at le
    "2014": 0.57692,
    "2015": 0.69231,
    "2016": 0.53846,
-   "2017": 0.63462,
-   "2018": 0.62264,
+   "2017": 0.65385,
+   "2018": 0.64151,
    "2019": 0.65385,
    "2020": 0.55769,
    "2021": 0.59615,
    "2022": 0.5,
    "2023": 0.55769,
    "2024": 0.5283,
-   "2025": 0.59615,
+   "2025": 0.57692,
    "2026": 0.5
   }
  },
@@ -227,20 +227,20 @@ IC = rank correlation with the target. |t| above about 3, the same sign in at le
   "oos_corr_range": 0.70598,
   "oos_share_inside_10_90_band": 0.77351,
   "coef": {
-   "intercept": -6.91009,
-   "vix_lvl": 0.60144,
+   "intercept": -6.91011,
+   "vix_lvl": 0.60145,
    "rng_prev": 0.08482,
    "rng_avg5": 0.20936,
    "rng_avg20": -0.01512,
    "abs_gap": 0.04234,
-   "vix_ts": 1.20376,
+   "vix_ts": 1.20377,
    "move_lvl": 0.07705,
    "vxn_vix": 0.70896,
    "monday": -0.02625,
    "friday": -0.01614,
    "opex_day": -0.03574,
    "month_end": -0.01016,
-   "asia_abs": 1.69279
+   "asia_abs": 1.69287
   },
   "feature_means": {
    "vix_lvl": 2.93042,
@@ -257,9 +257,264 @@ IC = rank correlation with the target. |t| above about 3, the same sign in at le
    "month_end": 0.09921,
    "asia_abs": 0.00728
   },
-  "resid_q10": -0.46114,
-  "resid_q50": -0.01313,
-  "resid_q90": 0.49086
+  "resid_q10": -0.46113,
+  "resid_q50": -0.01314,
+  "resid_q90": 0.49085
+ },
+ "weekly_regime_model": {
+  "n": 779,
+  "hit_rate": 0.58922,
+  "ic": 0.17417,
+  "ic_t": 4.86131,
+  "always_long_hit": 0.59435,
+  "strategy_sharpe": 3.03109,
+  "buy_hold_sharpe": 2.16444,
+  "hit_rate_top30pct_confidence": 0.6453,
+  "hit_by_year": {
+   "2012": 0.62264,
+   "2013": 0.61538,
+   "2014": 0.51923,
+   "2015": 0.48077,
+   "2016": 0.63462,
+   "2017": 0.59615,
+   "2018": 0.58491,
+   "2019": 0.67308,
+   "2020": 0.65385,
+   "2021": 0.61538,
+   "2022": 0.51923,
+   "2023": 0.63462,
+   "2024": 0.56604,
+   "2025": 0.63462,
+   "2026": 0.47917
+  },
+  "mean_week_when_model_up_pct": 0.55637,
+  "up_share_when_model_up": 0.62435,
+  "n_model_up": 575,
+  "mean_week_when_model_down_pct": -0.25494,
+  "up_share_when_model_down": 0.5098,
+  "n_model_down": 204,
+  "terciles": [
+   {
+    "name": "weakest third",
+    "mean_week_pct": -0.11733,
+    "up_share": 0.51154,
+    "n": 260
+   },
+   {
+    "name": "middle third",
+    "mean_week_pct": 0.2914,
+    "up_share": 0.61004,
+    "n": 259
+   },
+   {
+    "name": "strongest third",
+    "mean_week_pct": 0.85745,
+    "up_share": 0.66154,
+    "n": 260
+   }
+  ],
+  "cutoffs": [
+   0.00068,
+   0.0039
+  ],
+  "production": {
+   "features": [
+    "nfci_chg",
+    "real10_chg5",
+    "term_premium_chg5",
+    "tnx_chg5",
+    "dxy_r5",
+    "claims_4wk_chg",
+    "baa_spread_chg5",
+    "oil_r5",
+    "copper_gold_chg5",
+    "qqq_r5"
+   ],
+   "mean": {
+    "nfci_chg": -0.00096,
+    "real10_chg5": 0.07404,
+    "term_premium_chg5": -0.00728,
+    "tnx_chg5": 0.11866,
+    "dxy_r5": 0.00045,
+    "claims_4wk_chg": 0.04545,
+    "baa_spread_chg5": -0.04665,
+    "oil_r5": 0.00213,
+    "copper_gold_chg5": -0.00083,
+    "qqq_r5": 0.0033
+   },
+   "std": {
+    "nfci_chg": 0.03541,
+    "real10_chg5": 11.84998,
+    "term_premium_chg5": 6.33678,
+    "tnx_chg5": 12.36557,
+    "dxy_r5": 0.01055,
+    "claims_4wk_chg": 0.93263,
+    "baa_spread_chg5": 8.86434,
+    "oil_r5": 0.05804,
+    "copper_gold_chg5": 0.0389,
+    "qqq_r5": 0.02893
+   },
+   "coef": {
+    "intercept": 0.00297,
+    "nfci_chg": -0.00739,
+    "real10_chg5": -0.0002,
+    "term_premium_chg5": -0.00158,
+    "tnx_chg5": 0.00018,
+    "dxy_r5": -0.00029,
+    "claims_4wk_chg": 0.00233,
+    "baa_spread_chg5": 0.00094,
+    "oil_r5": -0.00136,
+    "copper_gold_chg5": -0.00245,
+    "qqq_r5": -0.00259
+   },
+   "cutoffs": [
+    0.00086,
+    0.00506
+   ]
+  }
+ }
+}
+```
+
+## Tables
+
+```
+{
+ "weekly_by_nfci_change": {
+  "cutoffs": [
+   -0.007,
+   0.003
+  ],
+  "rows": [
+   {
+    "bucket": "low",
+    "mean_pct": 0.78063,
+    "up_share": 0.66967,
+    "n": 333
+   },
+   {
+    "bucket": "middle",
+    "mean_pct": 0.33942,
+    "up_share": 0.58721,
+    "n": 344
+   },
+   {
+    "bucket": "high",
+    "mean_pct": -0.27165,
+    "up_share": 0.47896,
+    "n": 309
+   }
+  ]
+ },
+ "weekly_by_real_yield_change": {
+  "cutoffs": [
+   -4.0,
+   4.0
+  ],
+  "rows": [
+   {
+    "bucket": "low",
+    "mean_pct": 0.61012,
+    "up_share": 0.61988,
+    "n": 342
+   },
+   {
+    "bucket": "middle",
+    "mean_pct": 0.36064,
+    "up_share": 0.57233,
+    "n": 318
+   },
+   {
+    "bucket": "high",
+    "mean_pct": -0.09379,
+    "up_share": 0.54908,
+    "n": 326
+   }
+  ]
+ },
+ "weekly_by_term_premium_change": {
+  "cutoffs": [
+   -2.58667,
+   2.31667
+  ],
+  "rows": [
+   {
+    "bucket": "low",
+    "mean_pct": 0.6023,
+    "up_share": 0.61398,
+    "n": 329
+   },
+   {
+    "bucket": "middle",
+    "mean_pct": 0.20308,
+    "up_share": 0.57012,
+    "n": 328
+   },
+   {
+    "bucket": "high",
+    "mean_pct": 0.08511,
+    "up_share": 0.55927,
+    "n": 329
+   }
+  ]
+ },
+ "range_by_vix_term_structure": {
+  "cutoffs": [
+   0.8626,
+   0.92637
+  ],
+  "rows": [
+   {
+    "bucket": "low",
+    "mean_pct": 1.04449,
+    "up_share": 1.0,
+    "n": 1588
+   },
+   {
+    "bucket": "middle",
+    "mean_pct": 1.333,
+    "up_share": 1.0,
+    "n": 1587
+   },
+   {
+    "bucket": "high",
+    "mean_pct": 2.24341,
+    "up_share": 1.0,
+    "n": 1587
+   }
+  ]
+ },
+ "daily_by_fear_greed": {
+  "cutoffs": [
+   38.11429,
+   57.09524
+  ],
+  "rows": [
+   {
+    "bucket": "low",
+    "mean_pct": 0.07358,
+    "up_share": 0.56137,
+    "n": 497
+   },
+   {
+    "bucket": "middle",
+    "mean_pct": -0.00981,
+    "up_share": 0.52227,
+    "n": 494
+   },
+   {
+    "bucket": "high",
+    "mean_pct": -1e-05,
+    "up_share": 0.52016,
+    "n": 496
+   }
+  ]
+ },
+ "range_daily_pct_quantiles": {
+  "0.25": 0.0086,
+  "0.5": 0.01263,
+  "0.75": 0.01883,
+  "0.9": 0.02709
  }
 }
 ```
@@ -287,7 +542,7 @@ IC = rank correlation with the target. |t| above about 3, the same sign in at le
   "mean_bp": 0.31383,
   "others_bp": 2.79427,
   "diff_t": -0.60897,
-  "up_share": 0.52955
+  "up_share": 0.53035
  },
  "fear_greed_25_or_below": {
   "n": 203,
@@ -353,11 +608,11 @@ IC = rank correlation with the target. |t| above about 3, the same sign in at le
   "up_share": 1.0
  },
  "gap_up_over_0_5pct": {
-  "n": 838,
-  "mean_bp": 4.49144,
-  "others_bp": 1.64041,
-  "diff_t": 0.56814,
-  "up_share": 0.54535
+  "n": 839,
+  "mean_bp": 4.48362,
+  "others_bp": 1.64136,
+  "diff_t": 0.56697,
+  "up_share": 0.5447
  },
  "gap_down_over_0_5pct": {
   "n": 684,
@@ -371,7 +626,7 @@ IC = rank correlation with the target. |t| above about 3, the same sign in at le
   "mean_bp": 0.52152,
   "others_bp": 8.66216,
   "diff_t": -1.32117,
-  "up_share": 0.53592
+  "up_share": 0.53618
  },
  "netliq_falling_20d": {
   "n": 2030,
