@@ -3,6 +3,34 @@
 
 const $ = (id) => document.getElementById(id);
 let EVENTS = null;
+let CAL = [];
+let CAL_RANGE = "week";
+const KIND_LABEL = { data: "Data", fed: "Fed", bonds: "Bonds", earnings: "Earnings", flows: "Flows", market: "Market" };
+
+function renderCalendar() {
+  const now = Date.now();
+  const rows = CAL_RANGE === "week" ? CAL.filter((e) => e.at.getTime() < now + 7 * 86400000) : CAL;
+  let lastDay = "";
+  $("calendar").innerHTML = rows.length
+    ? rows.map((e) => {
+        const day = fmtDay(e.at);
+        const head = day !== lastDay ? `<tr class="day"><th colspan="3">${day}</th></tr>` : "";
+        lastDay = day;
+        return head + `<tr class="imp-${esc(e.impact || "low")}">
+          <td class="t">${fmtTime(e.at)}<span class="sub">${esc(e.time_et)} NY</span></td>
+          <td>${esc(e.name)}${e.impact === "high" ? ' <span class="tag neg">High</span>' : ""}${e.why ? `<span class="sub">${esc(e.why)}</span>` : ""}</td>
+          <td class="k">${esc(KIND_LABEL[e.kind] || "")}</td></tr>`;
+      }).join("")
+    : `<tr><td class="dim">Nothing in the next 7 days.</td></tr>`;
+}
+
+document.addEventListener("click", (ev) => {
+  const btn = ev.target.closest(".seg button");
+  if (!btn) return;
+  CAL_RANGE = btn.dataset.range;
+  document.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+  renderCalendar();
+});
 
 async function loadJSON(path) {
   const res = await fetch(`${path}?t=${Date.now()}`); // ?t= stops the browser using an old copy
@@ -70,7 +98,8 @@ function tick() {
     .map((e) => ({ ...e, at: etToDate(e.date, e.time_et) }))
     .sort((a, b) => a.at - b.at);
 
-  const active = list.find((e) => e.impact !== "low" && now >= e.at - before && now <= e.at.getTime() + after);
+  const STAND_KINDS = ["data", "fed", "bonds", undefined];
+  const active = list.find((e) => (e.impact === "high" || e.impact === "medium") && STAND_KINDS.includes(e.kind) && now >= e.at - before && now <= e.at.getTime() + after);
   const banner = $("event-banner");
   if (active) {
     banner.hidden = false;
@@ -227,16 +256,18 @@ function renderEvents(ev) {
        <p class="dim small">Odds from ${esc(fed.source || "the events file")}${fed.as_of ? `, as of ${esc(fed.as_of)}` : ""}.</p>`
     : "";
   const now = new Date();
-  const upcoming = (ev.events || [])
+  const all = (ev.events || [])
+    .filter((e) => e.date && e.time_et)
     .map((e) => ({ ...e, at: etToDate(e.date, e.time_et) }))
     .filter((e) => e.at.getTime() > now.getTime() - 6 * 3600000)
-    .sort((a, b) => a.at - b.at)
-    .slice(0, 10);
-  $("events-table").innerHTML = upcoming.length
-    ? `<thead><tr><th>When (your time)</th><th>Event</th></tr></thead>` + upcoming.map((e) =>
-        `<tr><td>${fmtDay(e.at)} ${fmtTime(e.at)}<span class="sub">${e.time_et} New York</span></td>
-         <td>${esc(e.name)}${e.impact === "high" ? '<span class="sub neg">High impact</span>' : ""}</td></tr>`).join("")
+    .sort((a, b) => a.at - b.at);
+  const key = all.filter((e) => e.impact === "high" || e.impact === "medium").slice(0, 4);
+  $("events-table").innerHTML = key.length
+    ? key.map((e) => `<tr><td>${fmtDay(e.at)}<span class="sub">${fmtTime(e.at)}</span></td>
+         <td>${esc(e.name)}${e.impact === "high" ? ' <span class="tag neg">High</span>' : ""}</td></tr>`).join("")
     : `<tr><td class="dim">No upcoming events. Fill in data/events.json.</td></tr>`;
+  CAL = all;
+  renderCalendar();
 }
 
 function renderHistory(rows) {

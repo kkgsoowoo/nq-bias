@@ -68,9 +68,22 @@
         <table id="rates-table" class="kv"></table>
       </div>
       <div class="panel">
-        <h3>Fed and events</h3>
+        <h3>Fed and next events</h3>
         <div id="fed"></div>
         <table id="events-table" class="list"></table>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Calendar <span class="note">times in your time zone</span></h3>
+          <div class="seg" role="group" aria-label="Calendar range">
+            <button type="button" data-range="week" aria-pressed="true">Next 7 days</button>
+            <button type="button" data-range="all" aria-pressed="false">Through January</button>
+          </div>
+        </div>
+        <table id="calendar" class="cal"></table>
       </div>
     </section>
 
