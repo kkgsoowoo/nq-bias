@@ -568,6 +568,10 @@ def range_model(F, start="2012-01-01", step=63):
 
 WEEKLY_FEATS = ["nfci_chg", "real10_chg5", "term_premium_chg5", "tnx_chg5", "dxy_r5", "claims_4wk_chg",
                  "baa_spread_chg5", "oil_r5", "copper_gold_chg5", "qqq_r5"]
+# The regime score: directions fixed in advance from economics and UNPRICED's framework, not fitted.
+# -1 = a rise is bad for NQ over the coming week.
+REGIME_SIGNS = {"nfci_chg": -1, "real10_chg5": -1, "term_premium_chg5": -1, "dxy_r5": -1,
+                "baa_spread_chg5": -1, "claims_4wk_chg": -1, "oil_r5": -1}
 
 
 def weekly_model(F, W, start="2012-01-01", step=13, min_train=150, alpha=20.0):
@@ -608,6 +612,43 @@ def weekly_model(F, W, start="2012-01-01", step=13, min_train=150, alpha=20.0):
                        "std": {k: float(v) for k, v in sd.items()},
                        "coef": dict(zip(["intercept"] + WEEKLY_FEATS, map(float, beta))),
                        "cutoffs": [float(full_pred.quantile(1 / 3)), float(full_pred.quantile(2 / 3))]}
+    return m
+
+
+def regime_score(F, W, start="2012-01-01", min_train=150):
+    """Equal-weight score: average of sign * z, with z from data before each week only."""
+    feats = list(REGIME_SIGNS)
+    X = F[feats].reindex(W.index)
+    y = W["w1"]
+    pred = pd.Series(np.nan, index=X.index)
+    for i in range(len(X)):
+        if X.index[i] < pd.Timestamp(start):
+            continue
+        hist = X.iloc[:i].dropna(how="all")
+        if len(hist) < min_train:
+            continue
+        mu, sd = hist.mean(), hist.std().replace(0, np.nan)
+        z = ((X.iloc[i] - mu) / sd).clip(-3, 3)
+        vals = [REGIME_SIGNS[f] * z[f] for f in feats if not np.isnan(z[f])]
+        if len(vals) >= 4:
+            pred.iloc[i] = float(np.mean(vals))
+    m = direction_metrics(pred, y)
+    mm = pred.notna() & y.notna()
+    lo, hi = pred[mm].quantile(1 / 3), pred[mm].quantile(2 / 3)
+    m["terciles"] = [{"name": n, "mean_week_pct": float(g.mean() * 100), "up_share": float((g > 0).mean()), "n": int(len(g))}
+                     for n, g in (("weakest third", y[mm & (pred <= lo)]), ("middle third", y[mm & (pred > lo) & (pred <= hi)]),
+                                  ("strongest third", y[mm & (pred > hi)]))]
+    m["cutoffs"] = [float(lo), float(hi)]
+    per_feature = {}
+    for f in feats:
+        ic, n = spearman(REGIME_SIGNS[f] * X[f], y)
+        per_feature[f] = {"ic_signed": ic, "n": n}
+    m["per_feature"] = per_feature
+    ok = X.notna().sum(axis=1) >= 4
+    mu, sd = X[ok].mean(), X[ok].std()
+    m["production"] = {"features": feats, "signs": REGIME_SIGNS,
+                       "mean": {k: float(v) for k, v in mu.items()}, "std": {k: float(v) for k, v in sd.items()},
+                       "cutoffs": [float(lo), float(hi)]}
     return m
 
 
@@ -692,6 +733,7 @@ def analyze(yh, fred, cftc, fg, sources):
             "weekly_direction_all_features": direction_metrics(wk_all, W["w1"]),
             "movement_risk_range": range_model(F),
             "weekly_regime_model": weekly_model(F, W),
+            "weekly_regime_score": regime_score(F, W),
         },
         "tables": {
             "weekly_by_nfci_change": tercile_table(F["nfci_chg"].reindex(W.index), W["w1"]),
