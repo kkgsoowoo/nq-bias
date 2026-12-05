@@ -3,130 +3,146 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
   <title>NQ Bias</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2322c55e'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000'/%3E%3Crect x='3' y='7' width='10' height='2' fill='%23E5170F'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="top">
-    <div>
-      <h1>NQ Bias</h1>
-      <div class="muted" id="updated">Loading…</div>
-    </div>
+  <header class="masthead">
+    <div class="brand">NQ Bias</div>
+    <div class="updated" id="updated">Loading</div>
     <div class="clocks">
-      <div><span class="muted">Your time</span> <strong id="clock-local">--:--</strong></div>
-      <div><span class="muted">New York</span> <strong id="clock-et">--:--</strong></div>
+      <div><span class="dim">Your time</span> <strong id="clock-local">--:--</strong></div>
+      <div><span class="dim">New York</span> <strong id="clock-et">--:--</strong></div>
     </div>
   </header>
 
-  <div id="demo-banner" class="banner info" hidden>
-    Demo data. Run <code>python engine/run.py</code> to load real numbers.
+  <div id="demo-banner" class="banner" hidden>
+    Demo data. The first real run replaces it.
   </div>
-  <div id="event-banner" class="banner danger" hidden></div>
+  <div id="event-banner" class="banner alert" role="status" hidden></div>
 
   <main>
-    <section class="card hero">
-      <div class="hero-row">
-        <div>
-          <div class="muted small">Today's bias</div>
-          <div id="label" class="label">—</div>
-          <div class="muted" id="agree"></div>
-        </div>
-        <div class="score-box">
-          <div class="muted small">Score</div>
-          <div id="score" class="score">—</div>
+    <section class="verdict" aria-labelledby="label">
+      <div class="verdict-top">
+        <h1 id="label" class="verdict-word">&nbsp;</h1>
+        <div class="verdict-side">
+          <div class="score-num" id="score">—</div>
+          <div class="dim" id="agree"></div>
         </div>
       </div>
-      <div class="gauge" aria-label="Bias gauge from -3 to +3">
-        <div class="zone short"></div><div class="zone neutral"></div><div class="zone long"></div>
-        <div id="marker" class="marker"></div>
+
+      <div class="ruler" aria-hidden="true">
+        <div class="ruler-track">
+          <div class="ruler-neutral"></div>
+          <div class="ruler-fill" id="fill"></div>
+          <div class="ruler-zero"></div>
+          <div class="ruler-marker" id="marker"></div>
+        </div>
+        <div class="ruler-ticks">
+          <span>−3</span><span>−2</span><span>−1</span><span>0</span><span>+1</span><span>+2</span><span>+3</span>
+        </div>
       </div>
-      <div class="gauge-labels muted small"><span>-3 short</span><span>neutral</span><span>+3 long</span></div>
-      <p id="summary"></p>
-      <p id="divergence" class="warn-text" hidden></p>
-      <p id="next-event" class="muted"></p>
+
+      <p id="summary" class="summary"></p>
+      <p id="divergence" class="warn" hidden></p>
+      <p id="next-event" class="next-event"></p>
     </section>
 
-    <h2>The five layers</h2>
-    <section id="layers" class="grid"></section>
+    <section class="block">
+      <h2>The five layers</h2>
+      <div id="layers" class="layers"></div>
+    </section>
 
-    <section class="grid">
-      <div class="card">
+    <section class="block grid3">
+      <div class="panel">
         <h3>NQ levels</h3>
         <table id="nq-table" class="kv"></table>
       </div>
-      <div class="card">
-        <h3>Rates and credit <span class="muted small">(FRED, 1 day behind)</span></h3>
+      <div class="panel">
+        <h3>Rates and credit <span class="note">FRED, one day behind</span></h3>
         <table id="rates-table" class="kv"></table>
       </div>
-      <div class="card">
+      <div class="panel">
         <h3>Fed and events</h3>
         <div id="fed"></div>
         <table id="events-table" class="list"></table>
       </div>
     </section>
 
-    <section class="card">
-      <h3>Semis watch</h3>
-      <div id="breadth" class="muted"></div>
-      <div id="semis" class="chips"></div>
-    </section>
-
-    <h2>Context (UNPRICED's screens)</h2>
-    <section class="grid">
-      <div class="card">
-        <h3>Yield curve <span class="muted small">(FRED)</span></h3>
-        <div id="curve"></div>
-      </div>
-      <div class="card">
-        <h3>Volume: selling or capitulation?</h3>
-        <p id="volume-read"></p>
-        <div id="volume-counts" class="muted small"></div>
-        <div class="muted small" style="margin-top:10px">Semis relative volume (1.0 = normal)</div>
-        <div id="volume-semis" class="chips"></div>
+    <section class="block">
+      <div class="panel">
+        <h3>Semis</h3>
+        <p id="breadth" class="dim"></p>
+        <div id="semis" class="tape"></div>
       </div>
     </section>
 
-    <section class="grid">
-      <div class="card">
-        <h3>Factors vs S&amp;P 500 <span class="muted small">(pts)</span></h3>
+    <section class="block">
+      <h2>Context from UNPRICED's screens</h2>
+      <div class="grid2">
+        <div class="panel">
+          <h3>Yield curve <span class="note">FRED</span></h3>
+          <div id="curve"></div>
+        </div>
+        <div class="panel">
+          <h3>Volume: selling or capitulation?</h3>
+          <p id="volume-read" class="lead"></p>
+          <p id="volume-counts" class="dim small"></p>
+          <p class="dim small">Semis relative volume, where 1.0x is a normal day</p>
+          <div id="volume-semis" class="tape"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block grid2">
+      <div class="panel">
+        <h3>Factors vs S&amp;P 500 <span class="note">percentage points</span></h3>
         <div class="scroll"><table id="factors" class="list"></table></div>
       </div>
-      <div class="card">
-        <h3>Sectors vs S&amp;P 500 <span class="muted small">(pts)</span></h3>
+      <div class="panel">
+        <h3>Sectors vs S&amp;P 500 <span class="note">percentage points</span></h3>
         <div class="scroll"><table id="sectors" class="list"></table></div>
       </div>
     </section>
 
-    <section class="grid">
-      <div class="card">
+    <section class="block grid2">
+      <div class="panel">
         <h3>Heaviest volume in the Nasdaq-100</h3>
         <table id="ndx-volume" class="list"></table>
       </div>
-      <div class="card">
-        <h3>Semis valuations <span class="muted small">(Nasdaq analyst estimates)</span></h3>
+      <div class="panel">
+        <h3>Semis valuations <span class="note">Nasdaq analyst estimates</span></h3>
         <table id="valuations" class="list"></table>
       </div>
     </section>
 
-    <section id="warnings-card" class="card" hidden>
-      <h3>Data checks</h3>
-      <ul id="warnings"></ul>
+    <section id="warnings-card" class="block" hidden>
+      <div class="panel panel-alert">
+        <h3>Data checks</h3>
+        <ul id="warnings"></ul>
+      </div>
     </section>
 
-    <section class="card">
-      <h3>History</h3>
-      <div id="hit-rate" class="muted"></div>
-      <div class="scroll">
-        <table id="history" class="list">
-          <thead><tr><th>Date</th><th class="num">Score</th><th>Bias</th><th class="num">QQQ open→close</th><th>Call</th></tr></thead>
-          <tbody></tbody>
-        </table>
+    <section class="block">
+      <div class="panel">
+        <h3>History</h3>
+        <p id="hit-rate" class="dim"></p>
+        <div class="scroll">
+          <table id="history" class="list">
+            <thead><tr><th>Date</th><th class="num">Score</th><th>Bias</th><th class="num">QQQ open to close</th><th>Call</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="muted small">
+  <footer>
     Futures (rates, oil, dollar, NQ) include the overnight session. Stocks, ETFs, VIX and breadth use the last close.
     Personal dashboard, not financial advice.
   </footer>

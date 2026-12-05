@@ -230,8 +230,10 @@ def fred_panel():
         s = fred[sid].dropna()
         if len(s) < 2:
             continue
-        rows.append({"id": sid, "name": name, "value": r(s.iloc[-1]), "as_of": str(s.index[-1]),
-                     "change_bp": r((s.iloc[-1] - s.iloc[-2]) * 100, 0)})
+        as_of = str(s.index[-1])
+        age = (datetime.now(ET).date() - datetime.strptime(as_of, "%Y-%m-%d").date()).days
+        rows.append({"id": sid, "name": name, "value": r(s.iloc[-1]), "as_of": as_of,
+                     "change_bp": r((s.iloc[-1] - s.iloc[-2]) * 100, 0), "stale": age > 10})
     return rows
 
 
@@ -433,6 +435,10 @@ def main():
     curve = yield_curve_panel()
     vol_panel = rvol_panel(close, volume, ndx)
 
+    rates_panel = fred_panel()
+    for row in rates_panel or []:
+        if row["stale"]:
+            warnings.append(f"FRED's {row['name']} stopped updating on {row['as_of']}; shown greyed out")
     today = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "for_date": session_date(now_et).isoformat(),
@@ -446,7 +452,7 @@ def main():
         "layers": layers,
         "breadth": dict(breadth_latest or {}, source=meta.get("ndx_source")),
         "semis": semis_panel(close),
-        "rates": fred_panel(),
+        "rates": rates_panel,
         "nq": nq_levels(),
         "factors": factors,
         "sectors": sectors,

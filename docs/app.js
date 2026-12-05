@@ -42,8 +42,14 @@ function fmtDuration(ms) {
 }
 
 // ---------- number helpers ----------
-const sign = (x, d = 2) => (x === null || x === undefined ? "—" : `${x > 0 ? "+" : ""}${Number(x).toFixed(d)}`);
-const cls = (x) => (x === null || x === undefined ? "" : x > 0 ? "pos" : x < 0 ? "neg" : "");
+const tiny = (x, d) => Math.abs(x) < 0.5 * 10 ** -d;
+const sign = (x, d = 2) => {
+  if (x === null || x === undefined) return "—";
+  if (tiny(x, d)) return (0).toFixed(d);
+  return `${x > 0 ? "+" : ""}${Number(x).toFixed(d)}`.replace("-", "\u2212");
+};
+const cls = (x, d = 2) => (x === null || x === undefined || tiny(x, d) ? "" : x > 0 ? "pos" : "neg");
+const ratio = (x) => (x === null || x === undefined || x <= 0 ? "—" : x);
 const fmtNum = (x, d = 2) =>
   x === null || x === undefined ? "—" : Number(x).toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d });
 function esc(s) {
@@ -83,46 +89,50 @@ function tick() {
 function renderToday(t) {
   $("demo-banner").hidden = !t.demo;
   const gen = new Date(t.generated_at_utc);
-  $("updated").textContent = `For ${t.for_date} · updated ${fmtDay(gen)} ${fmtTime(gen)} your time`;
+  const forDay = new Date(`${t.for_date}T12:00:00`);
+  $("updated").textContent = `Bias for ${fmtDay(forDay)}, updated ${fmtDay(gen)} at ${fmtTime(gen)} your time`;
 
   const label = $("label");
-  label.textContent = t.label;
-  label.className = "label " + (t.label === "Long bias" ? "long" : t.label === "Short bias" ? "short" : "");
+  const kind = t.label === "Long bias" ? "long" : t.label === "Short bias" ? "short" : "neutral";
+  label.innerHTML = kind === "neutral" ? esc(t.label) : `${kind === "long" ? "Long" : "Short"}<small>bias</small>`;
+  label.className = "verdict-word " + kind;
   $("score").textContent = sign(t.score);
-  $("score").className = "score " + cls(t.score);
+  $("score").className = "score-num " + ((t.score ?? 0) < 0 ? "neg" : "");
   const pos = Math.max(-3, Math.min(3, t.score ?? 0));
-  $("marker").style.left = `calc(${((pos + 3) / 6) * 100}% - 2px)`;
+  const pct = ((pos + 3) / 6) * 100;
+  requestAnimationFrame(() => {
+    $("fill").style.left = `${Math.min(50, pct)}%`;
+    $("fill").style.width = `${Math.abs(pct - 50)}%`;
+    $("fill").className = "ruler-fill " + (pos < 0 ? "neg" : "");
+    $("marker").style.left = `${pct}%`;
+  });
   $("agree").textContent = `${t.agree} of ${t.layers_scored} layers agree`;
   $("summary").textContent = t.summary;
   $("divergence").hidden = !t.divergence;
   $("divergence").textContent = t.divergence || "";
 
-  // layer cards
+  // layer columns
   $("layers").innerHTML = t.layers.map((l) => {
     const s = l.score;
-    const pill = s === null ? "flat" : s > 0.3 ? "pos" : s < -0.3 ? "neg" : "flat";
-    const width = Math.min(Math.abs(s ?? 0), 3) / 3 * 50;
-    const left = (s ?? 0) >= 0 ? 50 : 50 - width;
-    const color = (s ?? 0) >= 0 ? "var(--green)" : "var(--red)";
+    const tone = s === null ? "" : s > 0.3 ? "tone-pos" : s < -0.3 ? "tone-neg" : "";
     const rows = l.inputs.map((i) => `
       <tr>
-        <td>${esc(i.name)}<div class="muted small">good for NQ: ${esc(i.good)}${i.as_of ? ` · ${i.as_of}` : ""}</div></td>
+        <td>${esc(i.name)}<span class="sub">Good for NQ when ${esc(i.good)}${i.as_of ? `, as of ${i.as_of}` : ""}</span></td>
         <td class="num">${i.change === null ? "—" : sign(i.change) + (i.unit === "%" ? "%" : " pts")}</td>
-        <td class="num ${cls(i.z)}">${i.z === null ? "—" : sign(i.z, 1) + "σ"}</td>
+        <td class="num ${cls(i.z, 1)}">${i.z === null ? "—" : sign(i.z, 1) + "σ"}</td>
       </tr>`).join("");
     return `
-      <div class="card">
+      <article class="layer ${tone}">
         <div class="layer-head">
-          <h3>${esc(l.name)}${l.weight > 1 ? ` <span class="muted small">×${l.weight}</span>` : ""}</h3>
-          <span class="pill ${pill}">${sign(s)}</span>
+          <h3>${esc(l.name)}${l.weight > 1 ? `<span class="weight">counts ×${l.weight}</span>` : ""}</h3>
+          <span class="layer-score">${sign(s)}</span>
         </div>
-        <div class="muted small">${esc(l.question)}</div>
-        <div class="bar"><div class="mid"></div><div class="fill" style="left:${left}%;width:${width}%;background:${color}"></div></div>
+        <p class="layer-q">${esc(l.question)}</p>
         <table>
           <thead><tr><th>Input</th><th class="num">Move</th><th class="num">For NQ</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
-      </div>`;
+      </article>`;
   }).join("");
 
   // NQ levels
@@ -135,14 +145,17 @@ function renderToday(t) {
     ["Prior session low", fmtNum(nq.prior_rth_low)],
     ["Prior session close", fmtNum(nq.prior_rth_close)],
   ].map(([k, v]) => `<tr><td>${k}</td><td class="num">${v}</td></tr>`).join("")
-    : `<tr><td class="muted">No NQ intraday data this run.</td></tr>`;
+    : `<tr><td class="dim">No NQ intraday data this run.</td></tr>`;
 
   // FRED
   $("rates-table").innerHTML = t.rates && t.rates.length
-    ? t.rates.map((x) => `<tr><td>${esc(x.name)}<div class="muted small">${x.as_of}</div></td>
+    ? t.rates.map((x) => x.stale
+        ? `<tr class="stale"><td>${esc(x.name)}<span class="sub">Stale: FRED's last value is from ${x.as_of}</span></td>
+           <td class="num">${fmtNum(x.value)}%</td><td class="num">—</td></tr>`
+        : `<tr><td>${esc(x.name)}<span class="sub">${x.as_of}</span></td>
         <td class="num">${fmtNum(x.value)}%</td>
-        <td class="num ${cls(-(x.change_bp ?? 0))}">${sign(x.change_bp, 0)} bp</td></tr>`).join("")
-    : `<tr><td class="muted">Add your FRED API key to see yields.</td></tr>`;
+        <td class="num ${cls(-(x.change_bp ?? 0), 0)}">${sign(x.change_bp, 0)} bp</td></tr>`).join("")
+    : `<tr><td class="dim">Add your FRED API key to see yields.</td></tr>`;
 
   // semis
   const b = t.breadth || {};
@@ -150,7 +163,7 @@ function renderToday(t) {
     ? `Nasdaq-100 breadth ${b.date}: ${b.up} up, ${b.down} down${b.source === "fallback" ? " (partial list)" : ""}`
     : "";
   $("semis").innerHTML = (t.semis || []).map((s) =>
-    `<span class="chip"><strong>${esc(s.symbol)}</strong><span class="${cls(s.change)}">${sign(s.change)}%</span></span>`).join("");
+    `<div class="tick"><b>${esc(s.symbol)}</b><span class="${cls(s.change)}">${sign(s.change)}%</span></div>`).join("");
 
   // warnings
   const w = t.warnings || [];
@@ -159,16 +172,16 @@ function renderToday(t) {
 }
 
 function relTable(rows) {
-  if (!rows || !rows.length) return `<tr><td class="muted">No data yet.</td></tr>`;
+  if (!rows || !rows.length) return `<tr><td class="dim">No data yet.</td></tr>`;
   const wins = ["1D", "1W", "1M", "3M", "1Y"];
   const sorted = rows.slice().sort((a, b) => (b["1M"] ?? -1e9) - (a["1M"] ?? -1e9));
   return `<thead><tr><th>vs SPY</th>${wins.map((w) => `<th class="num">${w}</th>`).join("")}</tr></thead>` +
-    sorted.map((x) => `<tr><td>${esc(x.name)} <span class="muted small">${esc(x.symbol)}</span></td>${
-      wins.map((w) => `<td class="num ${cls(x[w])}">${x[w] === null || x[w] === undefined ? "—" : sign(x[w], 1)}</td>`).join("")}</tr>`).join("");
+    sorted.map((x) => `<tr><td>${esc(x.name)} <span class="dim small">${esc(x.symbol)}</span></td>${
+      wins.map((w) => `<td class="num ${cls(x[w], 1)}">${x[w] === null || x[w] === undefined ? "—" : sign(x[w], 1)}</td>`).join("")}</tr>`).join("");
 }
 
 function curveSVG(points) {
-  if (!points || points.length < 2) return `<p class="muted">Add your FRED key to see the curve.</p>`;
+  if (!points || points.length < 2) return `<p class="dim">Add your FRED key to see the curve.</p>`;
   const W = 520, H = 200, L = 40, R = 12, T = 14, B = 30;
   const vals = points.flatMap((p) => [p.value, p.month_ago]).filter((v) => v !== null && v !== undefined);
   const lo = Math.floor((Math.min(...vals) - 0.1) * 4) / 4, hi = Math.ceil((Math.max(...vals) + 0.1) * 4) / 4;
@@ -178,13 +191,13 @@ function curveSVG(points) {
   const ticks = [];
   for (let v = lo; v <= hi + 1e-9; v += 0.25) ticks.push(v);
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Treasury yield curve today vs one month ago">
-    ${ticks.map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${v.toFixed(2)}</text>`).join("")}
-    ${points.map((p, i) => `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="var(--muted)">${p.tenor}</text>`).join("")}
-    <polyline points="${line("month_ago")}" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>
-    <polyline points="${line("value")}" fill="none" stroke="var(--blue)" stroke-width="2.5"/>
-    ${points.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.value)}" r="3" fill="var(--blue)"><title>${p.tenor}: ${p.value}%</title></circle>`).join("")}
+    ${ticks.map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--dim)">${v.toFixed(2)}</text>`).join("")}
+    ${points.map((p, i) => `<text x="${x(i)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="var(--dim)">${p.tenor}</text>`).join("")}
+    <polyline points="${line("month_ago")}" fill="none" stroke="var(--dim)" stroke-width="1.25" stroke-dasharray="3 4"/>
+    <polyline points="${line("value")}" fill="none" stroke="var(--white)" stroke-width="2"/>
+    ${points.map((p, i) => `<circle cx="${x(i)}" cy="${y(p.value)}" r="3" fill="var(--black)" stroke="var(--white)" stroke-width="1.5"><title>${p.tenor}: ${p.value}%</title></circle>`).join("")}
   </svg>
-  <div class="muted small"><span style="color:var(--blue)">━</span> today (${esc(points[0].as_of)}) &nbsp; <span>┅</span> one month ago</div>`;
+  <p class="dim small">Solid line: today (${esc(points[0].as_of)}). Dashed line: one month ago.</p>`;
 }
 
 function renderContext(t) {
@@ -196,23 +209,22 @@ function renderContext(t) {
     $("volume-read").textContent = v.read;
     $("volume-counts").textContent = `Nasdaq-100 stocks on heavy volume (over ${v.threshold}x normal): ${v.ndx_heavy_down} down, ${v.ndx_heavy_up} up`;
     $("volume-semis").innerHTML = (v.semis || []).map((s) =>
-      `<span class="chip"><strong>${esc(s.symbol)}</strong>${s.rvol.toFixed(1)}x <span class="${cls(s.change)}">${sign(s.change)}%</span></span>`).join("");
+      `<div class="tick"><b>${esc(s.symbol)}</b><em>${s.rvol.toFixed(1)}x</em><span class="${cls(s.change)}">${sign(s.change)}%</span></div>`).join("");
     $("ndx-volume").innerHTML = `<thead><tr><th>Stock</th><th class="num">Rel. volume</th><th class="num">Move</th></tr></thead>` +
       (v.ndx_top || []).map((m) => `<tr><td>${esc(m.symbol)}</td><td class="num">${m.rvol.toFixed(1)}x</td><td class="num ${cls(m.change)}">${sign(m.change)}%</td></tr>`).join("");
   }
   const val = t.valuations || [];
   $("valuations").innerHTML = val.length
     ? `<thead><tr><th>Stock</th><th class="num">Trailing P/E</th><th class="num">Forward P/E</th><th class="num">PEG</th></tr></thead>` +
-      val.map((x) => `<tr><td>${esc(x.symbol)}</td><td class="num">${x.trailing_pe ?? "—"}</td><td class="num">${x.forward_pe ?? "—"}</td><td class="num">${x.peg ?? "—"}</td></tr>`).join("")
-    : `<tr><td class="muted">No valuation data this run.</td></tr>`;
+      val.map((x) => `<tr><td>${esc(x.symbol)}</td><td class="num">${ratio(x.trailing_pe)}</td><td class="num">${ratio(x.forward_pe)}</td><td class="num">${ratio(x.peg)}</td></tr>`).join("")
+    : `<tr><td class="dim">No valuation data this run.</td></tr>`;
 }
 
 function renderEvents(ev) {
   const fed = ev.fed;
   $("fed").innerHTML = fed
-    ? `<p>Next FOMC: <strong>${esc(fed.next_meeting)}</strong> · market expects <strong>${esc(fed.expectation)}</strong>
-       ${fed.odds_pct !== undefined ? `(${fed.odds_pct}%)` : ""}
-       <span class="muted small">${esc(fed.source || "")}${fed.as_of ? `, as of ${esc(fed.as_of)}` : ""}</span></p>`
+    ? `<p class="lead">Next FOMC ${fmtDay(new Date(`${fed.next_meeting}T12:00:00`))}. Market expects a <strong>${esc(fed.expectation)}</strong>${fed.odds_pct !== undefined ? ` (${fed.odds_pct}%)` : ""}.</p>
+       <p class="dim small">Odds from ${esc(fed.source || "the events file")}${fed.as_of ? `, as of ${esc(fed.as_of)}` : ""}.</p>`
     : "";
   const now = new Date();
   const upcoming = (ev.events || [])
@@ -222,9 +234,9 @@ function renderEvents(ev) {
     .slice(0, 10);
   $("events-table").innerHTML = upcoming.length
     ? `<thead><tr><th>When (your time)</th><th>Event</th></tr></thead>` + upcoming.map((e) =>
-        `<tr><td>${fmtDay(e.at)} ${fmtTime(e.at)}<div class="muted small">${e.time_et} New York</div></td>
+        `<tr><td>${fmtDay(e.at)} ${fmtTime(e.at)}<span class="sub">${e.time_et} New York</span></td>
          <td>${esc(e.name)}${e.impact === "high" ? ' <span class="neg small">high impact</span>' : ""}</td></tr>`).join("")
-    : `<tr><td class="muted">No upcoming events. Fill in data/events.json.</td></tr>`;
+    : `<tr><td class="dim">No upcoming events. Fill in data/events.json.</td></tr>`;
 }
 
 function renderHistory(rows) {
