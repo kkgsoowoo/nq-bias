@@ -320,7 +320,7 @@ function renderModels(t) {
         <td class="num ${cls(x.mean_week_pct)}">${sign(x.mean_week_pct)}%</td>
         <td class="num">${pct1(x.up_share)}</td></tr>`).join("");
     const drivers = (wr.drivers || []).slice(0, 6).map((d) => `
-      <tr><td>${esc(d.name)}</td><td class="num">${d.value === null ? "—" : sign(d.value, Math.abs(d.value) < 1 ? 3 : 1) + esc(d.unit)}</td>
+      <tr><td>${esc(d.name)}</td><td class="num">${d.value === null ? "—" : sign(d.value, d.unit === "%" ? 2 : Math.abs(d.value) < 1 ? 3 : 1) + esc(d.unit)}</td>
       <td class="num ${Math.abs(d.effect) < 0.25 ? "" : cls(d.effect)}">${d.effect >= 0.25 ? "helps" : d.effect <= -0.25 ? "hurts" : "neutral"}</td></tr>`).join("");
     $("weekly-regime").innerHTML = `
       <div class="model-head">
