@@ -161,7 +161,6 @@ function renderToday(t) {
           <h3>${esc(l.name)}${l.weight > 1 ? `<span class="weight">counts ×${l.weight}</span>` : ""}</h3>
           <span class="layer-score">${sign(s)}</span>
         </div>
-        <p class="layer-q">${esc(l.question)}</p>
         <table>
           <thead><tr><th>Input</th><th class="num">Move</th><th class="num">For NQ</th></tr></thead>
           <tbody>${rows}</tbody>
@@ -294,8 +293,7 @@ function renderLens(t) {
   const lean = $("lens-lean");
   lean.textContent = L.lean === "mixed" ? "Mixed read" : `Leans ${L.lean}`;
   lean.className = "chip " + (L.lean === "bearish" ? "neg" : L.lean === "bullish" ? "pos" : "");
-  $("lens-summary").textContent = `${L.tally.bearish} bearish tells, ${L.tally.bullish} bullish, ${L.tally.neutral} neutral, ${L.tally.watch} to watch.
-    This is his reasoning laid out, not a score: he weighs these together, then waits for price, volume and options flow to confirm.`;
+  $("lens-summary").textContent = `${L.tally.bearish} bearish, ${L.tally.bullish} bullish, ${L.tally.neutral} neutral, ${L.tally.watch} to watch`;
   $("lens").innerHTML = L.items.map((i) => `
     <article class="lens-item ${i.state}">
       <div class="lens-top"><span class="tag ${tone[i.state]}">${word[i.state]}</span><h4>${esc(i.title)}</h4></div>
@@ -343,8 +341,7 @@ function renderModels(t) {
       <td class="num ${Math.abs(d.effect) < 0.25 ? "" : cls(d.effect)}">${d.effect >= 0.25 ? "helps" : d.effect <= -0.25 ? "hurts" : "neutral"}</td></tr>`).join("");
     $("weekly-regime").innerHTML = `
       <div class="model-head">
-        <div><div class="model-big ${tone}">${esc(wr.label)}</div>
-        <div class="dim small">Financial conditions, real yields, term premium, the dollar, credit, jobless claims and oil, scored for the week ahead</div></div>
+        <div><div class="model-big ${tone}">${esc(wr.label)}</div></div>
       </div>
       <p class="small">Weeks scoring in the ${esc(wr.bucket)} saw QQQ average <strong class="${cls(h.mean_week_pct)}">${sign(h.mean_week_pct)}%</strong>
         from Monday open to Friday close, up ${pct1(h.up_share)} of the time (${h.n} weeks, out of sample).</p>
