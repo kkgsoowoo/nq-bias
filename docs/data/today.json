@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-05T08:07:06+00:00",
+ "generated_at_utc": "2026-12-05T08:36:51+00:00",
  "for_date": "2026-12-07",
  "demo": false,
  "score": -0.44,
@@ -283,12 +283,10 @@
  "nq": {
   "last": 26925.0,
   "last_time": "2026-12-04T16:45:00-05:00",
-  "prior_rth_date": "2026-12-03",
-  "prior_rth_high": 27792.75,
-  "prior_rth_low": 27295.25,
-  "prior_rth_close": 27652.75,
-  "overnight_high": 27737.0,
-  "overnight_low": 26931.25
+  "prior_rth_date": "2026-12-04",
+  "prior_rth_high": 27306.75,
+  "prior_rth_low": 26818.75,
+  "prior_rth_close": 26924.5
  },
  "factors": [
   {
