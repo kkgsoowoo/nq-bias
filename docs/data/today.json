@@ -1,5 +1,5 @@
 {
- "generated_at_utc": "2026-12-05T09:27:29+00:00",
+ "generated_at_utc": "2026-12-05T20:07:15+00:00",
  "for_date": "2026-12-07",
  "demo": false,
  "score": -0.43,
@@ -281,7 +281,7 @@
   }
  ],
  "nq": {
-  "last": 26925.0,
+  "last": 26937.75,
   "last_time": "2026-12-04T16:45:00-05:00",
   "prior_rth_date": "2026-12-04",
   "prior_rth_high": 27306.75,
@@ -852,13 +852,13 @@
  "range_forecast": {
   "session_date": "2026-12-07",
   "label": "normal",
-  "pct": 1.62,
-  "pct_low": 1.03,
-  "pct_high": 2.68,
-  "points": 435.0,
-  "points_low": 278.0,
-  "points_high": 720.0,
-  "ref_price": 26925.0,
+  "pct": 1.73,
+  "pct_low": 1.1,
+  "pct_high": 2.86,
+  "points": 465.0,
+  "points_low": 297.0,
+  "points_high": 770.0,
+  "ref_price": 26937.75,
   "inputs": {
    "VIX": 21.67,
    "VIX / VIX3M": 0.961,
@@ -866,7 +866,7 @@
    "VXN / VIX": 1.4,
    "Yesterday's QQQ range %": 1.8,
    "5-day average range %": 1.55,
-   "NQ overnight move %": 0.0,
+   "NQ overnight move %": 0.05,
    "Asia average move %": null
   },
   "asia_ready": false,
@@ -1197,8 +1197,8 @@
    "symbol": "CNY=X",
    "name": "USD/CNY",
    "group": "Currencies",
-   "last": 6.6693,
-   "change": 0.14,
+   "last": 6.6548,
+   "change": -0.08,
    "as_of": "2026-12-05",
    "today": false
   },
@@ -1242,8 +1242,8 @@
    "symbol": "BTC-USD",
    "name": "Bitcoin",
    "group": "Crypto",
-   "last": 44619.98,
-   "change": -1.63,
+   "last": 43254.63,
+   "change": -4.64,
    "as_of": "2026-12-05",
    "today": false
   }
