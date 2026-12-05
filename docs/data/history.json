@@ -1,0 +1,14 @@
+[
+ {
+  "date": "2026-12-07",
+  "score": -0.57,
+  "label": "Short bias",
+  "layers": {
+   "rates": 0.22,
+   "inflation": 0.61,
+   "systemic": -0.19,
+   "rotation": -1.66,
+   "semis": -1.21
+  }
+ }
+]

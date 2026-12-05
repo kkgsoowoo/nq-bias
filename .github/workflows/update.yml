@@ -1,0 +1,41 @@
+name: Update bias
+
+on:
+  schedule:
+    # 11:45 UTC on weekdays = 4:45 AM in B.C. (UTC-7 all year), before any 8:30 AM New York release
+    - cron: "45 11 * * 1-5"
+  workflow_dispatch: {}   # adds a "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-bias
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install packages
+        run: pip install -r requirements.txt
+
+      - name: Run the bias engine
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python engine/run.py
+
+      - name: Save the new data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data
+          git diff --staged --quiet || git commit -m "Update bias $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push

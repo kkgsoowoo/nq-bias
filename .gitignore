@@ -1,0 +1,10 @@
+# secrets
+.env
+# downloaded raw data (rebuilt every run)
+raw/
+# Python
+.venv/
+__pycache__/
+*.pyc
+# Mac
+.DS_Store

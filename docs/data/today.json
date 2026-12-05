@@ -1,0 +1,291 @@
+{
+ "generated_at_utc": "2026-12-05T04:33:10+00:00",
+ "for_date": "2026-12-07",
+ "demo": false,
+ "score": -0.57,
+ "label": "Short bias",
+ "agree": 2,
+ "layers_scored": 5,
+ "divergence": null,
+ "summary": "Short bias (-0.57). Best layer for NQ: Inflation inputs (+0.61). Worst: Rotation (-1.66). 2 of 5 layers agree.",
+ "layers": [
+  {
+   "key": "rates",
+   "name": "Rates",
+   "question": "How hard are rates pulling on growth?",
+   "weight": 1,
+   "score": 0.22,
+   "inputs": [
+    {
+     "name": "10Y note futures",
+     "good": "rising (yields falling)",
+     "change": 0.22,
+     "unit": "%",
+     "z": 0.7,
+     "as_of": "2026-12-04"
+    },
+    {
+     "name": "2Y note futures",
+     "good": "rising (yields falling)",
+     "change": -0.04,
+     "unit": "%",
+     "z": -0.2,
+     "as_of": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "key": "inflation",
+   "name": "Inflation inputs",
+   "question": "What's feeding inflation?",
+   "weight": 1,
+   "score": 0.61,
+   "inputs": [
+    {
+     "name": "Crude oil",
+     "good": "falling",
+     "change": -1.43,
+     "unit": "%",
+     "z": 0.4,
+     "as_of": "2026-12-04"
+    },
+    {
+     "name": "US dollar index",
+     "good": "falling",
+     "change": -0.14,
+     "unit": "%",
+     "z": 0.8,
+     "as_of": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "key": "systemic",
+   "name": "Systemic risk",
+   "question": "Is the whole system breaking?",
+   "weight": 1,
+   "score": -0.19,
+   "inputs": [
+    {
+     "name": "VIX",
+     "good": "falling",
+     "change": 17.39,
+     "unit": "%",
+     "z": -1.3,
+     "as_of": "2026-12-04"
+    },
+    {
+     "name": "High-yield bonds (HYG)",
+     "good": "rising",
+     "change": 0.03,
+     "unit": "%",
+     "z": 0.3,
+     "as_of": "2026-12-04"
+    },
+    {
+     "name": "USD/JPY",
+     "good": "steady or rising (no yen spike)",
+     "change": 0.22,
+     "unit": "%",
+     "z": 0.4,
+     "as_of": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "key": "rotation",
+   "name": "Rotation",
+   "question": "Is money leaving stocks, or just tech?",
+   "weight": 1,
+   "score": -1.66,
+   "inputs": [
+    {
+     "name": "QQQ vs equal-weight S&P (RSP)",
+     "good": "QQQ leading",
+     "change": -2.57,
+     "unit": "pts",
+     "z": -1.6,
+     "as_of": "2026-12-04"
+    },
+    {
+     "name": "QQQ vs small caps (IWM)",
+     "good": "QQQ leading",
+     "change": -2.31,
+     "unit": "pts",
+     "z": -1.9,
+     "as_of": "2026-12-04"
+    },
+    {
+     "name": "Growth vs value (IWF vs IWD)",
+     "good": "growth leading",
+     "change": -2.6,
+     "unit": "pts",
+     "z": -1.5,
+     "as_of": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "key": "semis",
+   "name": "Semis",
+   "question": "Is NQ's engine healthy?",
+   "weight": 2,
+   "score": -1.21,
+   "inputs": [
+    {
+     "name": "SMH vs QQQ",
+     "good": "SMH leading",
+     "change": -3.41,
+     "unit": "pts",
+     "z": -1.5,
+     "as_of": "2026-12-04"
+    },
+    {
+     "name": "Chip leaders (NVDA, AVGO, AMD, MU, TSM)",
+     "good": "rising",
+     "change": -6.56,
+     "unit": "%",
+     "z": -1.5,
+     "as_of": "2026-12-04"
+    },
+    {
+     "name": "Nasdaq-100 breadth",
+     "good": "more stocks up than down",
+     "change": -10.76,
+     "unit": "pts",
+     "z": -0.6,
+     "as_of": "2026-12-04"
+    }
+   ]
+  }
+ ],
+ "breadth": {
+  "date": "2026-12-04",
+  "up": 31,
+  "down": 48,
+  "total": 79,
+  "source": "fallback"
+ },
+ "semis": [
+  {
+   "symbol": "NVDA",
+   "change": -7.81,
+   "as_of": "2026-12-04"
+  },
+  {
+   "symbol": "AVGO",
+   "change": -7.82,
+   "as_of": "2026-12-04"
+  },
+  {
+   "symbol": "AMD",
+   "change": -8.01,
+   "as_of": "2026-12-04"
+  },
+  {
+   "symbol": "MU",
+   "change": -4.47,
+   "as_of": "2026-12-04"
+  },
+  {
+   "symbol": "TSM",
+   "change": -4.69,
+   "as_of": "2026-12-04"
+  },
+  {
+   "symbol": "ASML",
+   "change": -3.28,
+   "as_of": "2026-12-04"
+  },
+  {
+   "symbol": "AMAT",
+   "change": -6.53,
+   "as_of": "2026-12-04"
+  },
+  {
+   "symbol": "LRCX",
+   "change": -6.85,
+   "as_of": "2026-12-04"
+  },
+  {
+   "symbol": "KLAC",
+   "change": -5.6,
+   "as_of": "2026-12-04"
+  },
+  {
+   "symbol": "INTC",
+   "change": -7.22,
+   "as_of": "2026-12-04"
+  },
+  {
+   "symbol": "ARM",
+   "change": -10.15,
+   "as_of": "2026-12-04"
+  },
+  {
+   "symbol": "QCOM",
+   "change": -4.18,
+   "as_of": "2026-12-04"
+  },
+  {
+   "symbol": "SMH",
+   "change": -6.05,
+   "as_of": "2026-12-04"
+  },
+  {
+   "symbol": "SOXX",
+   "change": -6.59,
+   "as_of": "2026-12-04"
+  }
+ ],
+ "rates": [
+  {
+   "id": "DGS2",
+   "name": "2-year Treasury yield",
+   "value": 4.86,
+   "as_of": "2026-12-03",
+   "change_bp": 0.0
+  },
+  {
+   "id": "DGS10",
+   "name": "10-year Treasury yield",
+   "value": 5.08,
+   "as_of": "2026-12-03",
+   "change_bp": 1.0
+  },
+  {
+   "id": "DFII10",
+   "name": "10-year real yield (TIPS)",
+   "value": 2.95,
+   "as_of": "2026-12-03",
+   "change_bp": 4.0
+  },
+  {
+   "id": "T10Y2Y",
+   "name": "10Y minus 2Y",
+   "value": 0.22,
+   "as_of": "2026-12-04",
+   "change_bp": 0.0
+  },
+  {
+   "id": "BAMLH0A0HYM2",
+   "name": "High-yield credit spread",
+   "value": 2.74,
+   "as_of": "2026-05-31",
+   "change_bp": -38.0
+  }
+ ],
+ "nq": {
+  "last": 26925.0,
+  "last_time": "2026-12-04T16:45:00-05:00",
+  "prior_rth_date": "2026-12-03",
+  "prior_rth_high": 27792.75,
+  "prior_rth_low": 27295.25,
+  "prior_rth_close": 27652.25,
+  "overnight_high": 27737.0,
+  "overnight_low": 26931.25
+ },
+ "warnings": [
+  "Breadth uses a partial Nasdaq-100 list (Wikipedia was unreachable)"
+ ]
+}
