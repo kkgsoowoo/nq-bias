@@ -188,6 +188,13 @@ def summary_text(label, score, layers, agree, n, divergence):
 # Panels shown on the site
 # ---------------------------------------------------------------------------
 def nq_levels():
+    """Last price, the most recent completed cash session, and the overnight range since it.
+
+    The prior session is the latest 9:30-16:00 ET session that has already closed when
+    the last bar printed. The overnight range runs from the 18:00 ET Globex reopen after
+    that session up to the next 9:30 open. When the engine runs after the close (or on a
+    weekend), there is no overnight range yet and those fields are left out.
+    """
     path = RAW / "nq_intraday.csv"
     if not path.exists():
         return None
@@ -196,23 +203,25 @@ def nq_levels():
     if df.empty:
         return None
     last_ts = df.index[-1]
-    # Globex session starts 18:00 ET the evening before
-    start = last_ts.replace(hour=18, minute=0, second=0, microsecond=0)
-    if last_ts < start:
-        start -= timedelta(days=1)
-    while start.weekday() == 5:  # no Saturday session
-        start -= timedelta(days=1)
-    rth_open_today = (start + timedelta(days=1)).replace(hour=9, minute=30)
-    overnight = df[(df.index >= start) & (df.index < rth_open_today)]
-    before = df[df.index < start]
-    t = before.index.time
-    rth = before[(t >= time(9, 30)) & (t < time(16, 0))]
     out = {"last": r(df["Close"].iloc[-1]), "last_time": last_ts.isoformat()}
-    if not rth.empty:
-        day = rth.index[-1].date()
-        session = rth[rth.index.date == day]
-        out.update({"prior_rth_date": day.isoformat(), "prior_rth_high": r(session["High"].max()),
-                    "prior_rth_low": r(session["Low"].min()), "prior_rth_close": r(session["Close"].iloc[-1])})
+
+    t = df.index.time
+    rth = df[(df.index.weekday < 5) & (t >= time(9, 30)) & (t < time(16, 0))]
+    closed_days = sorted({d for d in rth.index.date
+                          if last_ts >= pd.Timestamp(datetime.combine(d, time(16, 0)), tz=ET)})
+    if not closed_days:
+        return out
+    day = closed_days[-1]
+    session = rth[rth.index.date == day]
+    out.update({"prior_rth_date": day.isoformat(), "prior_rth_high": r(session["High"].max()),
+                "prior_rth_low": r(session["Low"].min()), "prior_rth_close": r(session["Close"].iloc[-1])})
+
+    reopen = pd.Timestamp(datetime.combine(day, time(18, 0)), tz=ET)
+    next_day = day + timedelta(days=1)
+    while next_day.weekday() >= 5:
+        next_day += timedelta(days=1)
+    next_open = pd.Timestamp(datetime.combine(next_day, time(9, 30)), tz=ET)
+    overnight = df[(df.index >= reopen) & (df.index < next_open)]
     if not overnight.empty:
         out.update({"overnight_high": r(overnight["High"].max()), "overnight_low": r(overnight["Low"].min())})
     return out

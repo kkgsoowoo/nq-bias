@@ -1,7 +1,10 @@
 {
-  "_how_to": "date = YYYY-MM-DD, time_et = 24-hour New York time (8:30 AM = 08:30, 2 PM = 14:00). impact = high, medium, low or info. kind = data, fed, bonds, earnings, flows or market. why = how UNPRICED-style reads use it. Only high and medium data/fed/bonds events trigger the stand-aside banner. Sources: BLS, BEA, Census, Treasury, DOL, NYSE, SIFMA and company investor pages. Dates marked expected are not confirmed yet.",
+  "_how_to": "date = YYYY-MM-DD, time_et = 24-hour New York time (8:30 AM = 08:30, 2 PM = 14:00). impact = high, medium, low or info. kind = data, fed, bonds, earnings, flows, market or global. why = how it feeds the NQ read; lines that mention 'he' point to a specific UNPRICED read in reads/unpriced.json. Only high and medium data, fed and bonds events trigger the stand-aside banner. 'expected' in a name means the date is not officially confirmed. Sources: BLS, BEA, Census, Treasury, Federal Reserve, DOL, NYSE, SIFMA, Dallas Fed, Bank of Japan and company investor pages.",
   "updated": "2026-12-05",
-  "stand_aside_minutes": { "before": 5, "after": 15 },
+  "stand_aside_minutes": {
+    "before": 5,
+    "after": 15
+  },
   "fed": {
     "next_meeting": "2026-12-09",
     "expectation": "25 bp hike",
@@ -10,59 +13,515 @@
     "as_of": "2026-12-04"
   },
   "events": [
-    { "date": "2026-12-07", "time_et": "13:00", "name": "3-year note auction", "impact": "low", "kind": "bonds", "why": "Warm-up for the 10-year auction; weak demand lifts yields" },
-    { "date": "2026-12-08", "time_et": "08:30", "name": "Productivity and costs, Q3 revised", "impact": "low", "kind": "data", "why": "Unit labour costs feed the wage-inflation story" },
-    { "date": "2026-12-08", "time_et": "13:00", "name": "10-year note auction", "impact": "medium", "kind": "bonds", "why": "His key gauge is the 10-year yield and the 5% line; a weak auction pushes yields up and NQ down" },
-    { "date": "2026-12-09", "time_et": "14:00", "name": "FOMC rate decision and dot plot", "impact": "high", "kind": "fed", "why": "Weekly regime driver; a hike is priced, so the dots and statement decide the move" },
-    { "date": "2026-12-09", "time_et": "14:30", "name": "Fed chair press conference", "impact": "high", "kind": "fed", "why": "Tone on 2027 hikes moves real yields and NQ more than the decision" },
-    { "date": "2026-12-09", "time_et": "16:00", "name": "Broadcom earnings, after the close", "impact": "high", "kind": "earnings", "why": "AI chip bellwether; moves SMH and NQ overnight, like his CoreWeave and Nvidia reads" },
-    { "date": "2026-12-10", "time_et": "08:30", "name": "CPI, November", "impact": "high", "kind": "data", "why": "Hot core CPI means higher yields and pressure on NQ" },
-    { "date": "2026-12-10", "time_et": "08:30", "name": "Jobless claims", "impact": "medium", "kind": "data", "why": "He cites claims as a labour check alongside inflation" },
-    { "date": "2026-12-10", "time_et": "13:00", "name": "30-year bond auction", "impact": "medium", "kind": "bonds", "why": "Long-end demand; a tail pushes term premium and yields up" },
-    { "date": "2026-12-14", "time_et": "16:00", "name": "Oracle earnings, after the close (expected)", "impact": "medium", "kind": "earnings", "why": "AI capex and cloud backlog read-through" },
-    { "date": "2026-12-15", "time_et": "08:30", "name": "PPI, November", "impact": "medium", "kind": "data", "why": "Pipeline inflation; he weighs it with CPI" },
-    { "date": "2026-12-16", "time_et": "08:30", "name": "Retail sales, November", "impact": "high", "kind": "data", "why": "Holiday spending; strong data means higher-for-longer" },
-    { "date": "2026-12-17", "time_et": "08:30", "name": "Jobless claims", "impact": "medium", "kind": "data" },
-    { "date": "2026-12-17", "time_et": "08:30", "name": "Import and export prices, November", "impact": "low", "kind": "data" },
-    { "date": "2026-12-17", "time_et": "16:00", "name": "Micron earnings, after the close", "impact": "high", "kind": "earnings", "why": "Memory and AI demand; big semis mover for NQ the next morning" },
-    { "date": "2026-12-18", "time_et": "09:30", "name": "Quarterly options expiration (triple witching)", "impact": "medium", "kind": "flows", "why": "Dealer hedges roll off; pins before, freer moves after" },
-    { "date": "2026-12-18", "time_et": "10:00", "name": "UMich sentiment, December final (expected)", "impact": "medium", "kind": "data", "why": "He watches the inflation-expectations line" },
-    { "date": "2026-12-22", "time_et": "13:00", "name": "20-year bond auction", "impact": "low", "kind": "bonds" },
-    { "date": "2026-12-23", "time_et": "08:30", "name": "GDP Q3 third estimate and PCE inflation, November", "impact": "high", "kind": "data", "why": "PCE is the Fed's own inflation gauge; he reads core PCE vs forecast" },
-    { "date": "2026-12-24", "time_et": "08:30", "name": "Jobless claims", "impact": "medium", "kind": "data" },
-    { "date": "2026-12-24", "time_et": "13:00", "name": "Christmas Eve: stocks close 1 PM, bonds 2 PM", "impact": "info", "kind": "market", "why": "Thin holiday liquidity; moves can be fake" },
-    { "date": "2026-12-25", "time_et": "09:30", "name": "Christmas: markets closed", "impact": "info", "kind": "market" },
-    { "date": "2026-12-28", "time_et": "13:00", "name": "2-year and 5-year note auctions", "impact": "low", "kind": "bonds" },
-    { "date": "2026-12-29", "time_et": "13:00", "name": "7-year note auction", "impact": "low", "kind": "bonds" },
-    { "date": "2026-12-30", "time_et": "14:00", "name": "FOMC minutes from the December meeting (expected)", "impact": "medium", "kind": "fed", "why": "How many members want more hikes" },
-    { "date": "2026-12-31", "time_et": "08:30", "name": "Jobless claims", "impact": "medium", "kind": "data" },
-    { "date": "2026-12-31", "time_et": "14:00", "name": "Year-end and quarter-end rebalancing; bonds close 2 PM", "impact": "info", "kind": "flows", "why": "He flags month-end rebalancing; funds sell winners like tech into the close" },
-    { "date": "2027-01-01", "time_et": "09:30", "name": "New Year's Day: markets closed", "impact": "info", "kind": "market" },
-    { "date": "2027-01-04", "time_et": "10:00", "name": "ISM manufacturing, December (expected)", "impact": "medium", "kind": "data", "why": "Prices-paid line is an inflation tell" },
-    { "date": "2027-01-05", "time_et": "10:00", "name": "JOLTS job openings, November", "impact": "medium", "kind": "data" },
-    { "date": "2027-01-06", "time_et": "10:00", "name": "ISM services, December (expected)", "impact": "medium", "kind": "data" },
-    { "date": "2027-01-07", "time_et": "08:30", "name": "Jobless claims", "impact": "medium", "kind": "data" },
-    { "date": "2027-01-08", "time_et": "08:30", "name": "Jobs report, December", "impact": "high", "kind": "data", "why": "Strong jobs and wages mean more hikes priced" },
-    { "date": "2027-01-11", "time_et": "13:00", "name": "3-year note auction", "impact": "low", "kind": "bonds" },
-    { "date": "2027-01-12", "time_et": "13:00", "name": "10-year note auction", "impact": "medium", "kind": "bonds", "why": "Same 10-year yield test, the day before CPI" },
-    { "date": "2027-01-13", "time_et": "08:30", "name": "CPI, December", "impact": "high", "kind": "data" },
-    { "date": "2027-01-13", "time_et": "13:00", "name": "30-year bond auction", "impact": "medium", "kind": "bonds" },
-    { "date": "2027-01-14", "time_et": "08:30", "name": "PPI, December", "impact": "medium", "kind": "data" },
-    { "date": "2027-01-14", "time_et": "08:30", "name": "Jobless claims", "impact": "medium", "kind": "data" },
-    { "date": "2027-01-15", "time_et": "08:30", "name": "Retail sales, December", "impact": "high", "kind": "data" },
-    { "date": "2027-01-15", "time_et": "09:30", "name": "Monthly options expiration", "impact": "medium", "kind": "flows" },
-    { "date": "2027-01-18", "time_et": "09:30", "name": "Martin Luther King Jr. Day: markets closed", "impact": "info", "kind": "market" },
-    { "date": "2027-01-20", "time_et": "13:00", "name": "20-year bond auction", "impact": "low", "kind": "bonds" },
-    { "date": "2027-01-21", "time_et": "08:30", "name": "Jobless claims", "impact": "medium", "kind": "data" },
-    { "date": "2027-01-25", "time_et": "13:00", "name": "2-year note auction", "impact": "low", "kind": "bonds" },
-    { "date": "2027-01-26", "time_et": "13:00", "name": "5-year note auction", "impact": "low", "kind": "bonds" },
-    { "date": "2027-01-27", "time_et": "08:30", "name": "Durable goods orders, December", "impact": "medium", "kind": "data" },
-    { "date": "2027-01-27", "time_et": "14:00", "name": "FOMC rate decision", "impact": "high", "kind": "fed" },
-    { "date": "2027-01-27", "time_et": "14:30", "name": "Fed chair press conference", "impact": "high", "kind": "fed" },
-    { "date": "2027-01-28", "time_et": "08:30", "name": "GDP Q4 advance and PCE inflation, December", "impact": "high", "kind": "data" },
-    { "date": "2027-01-28", "time_et": "08:30", "name": "Jobless claims", "impact": "medium", "kind": "data" },
-    { "date": "2027-01-28", "time_et": "13:00", "name": "7-year note auction", "impact": "low", "kind": "bonds" },
-    { "date": "2027-01-29", "time_et": "08:30", "name": "Employment cost index, Q4", "impact": "medium", "kind": "data", "why": "Wage inflation; the Fed watches it closely" },
-    { "date": "2027-01-29", "time_et": "15:00", "name": "Month-end rebalancing", "impact": "info", "kind": "flows" }
+    {
+      "date": "2026-12-07",
+      "time_et": "13:00",
+      "name": "3-year note auction",
+      "impact": "low",
+      "kind": "bonds",
+      "why": "Warm-up for the 10-year auction; weak demand lifts yields"
+    },
+    {
+      "date": "2026-12-08",
+      "time_et": "08:30",
+      "name": "Productivity and costs, Q3 revised",
+      "impact": "low",
+      "kind": "data",
+      "why": "Unit labour costs feed the wage-inflation story"
+    },
+    {
+      "date": "2026-12-08",
+      "time_et": "13:00",
+      "name": "10-year note auction",
+      "impact": "medium",
+      "kind": "bonds",
+      "why": "His key level is the 10-year at 5%. In November he waited for a Treasury reopening to confirm a stock move"
+    },
+    {
+      "date": "2026-12-09",
+      "time_et": "14:00",
+      "name": "FOMC rate decision and dot plot",
+      "impact": "high",
+      "kind": "fed",
+      "why": "He flagged hawkish-guidance risk for this meeting. A hike is about 95% priced, so the dots and statement decide the move"
+    },
+    {
+      "date": "2026-12-09",
+      "time_et": "14:30",
+      "name": "Fed chair press conference",
+      "impact": "high",
+      "kind": "fed",
+      "why": "Tone on 2027 hikes moves real yields, which he tracks daily"
+    },
+    {
+      "date": "2026-12-09",
+      "time_et": "16:00",
+      "name": "Broadcom earnings, after the close",
+      "impact": "high",
+      "kind": "earnings",
+      "why": "AI chip bellwether. On Nov 19 he noted Nvidia's good news got sold; watch whether a beat gets sold again"
+    },
+    {
+      "date": "2026-12-10",
+      "time_et": "08:30",
+      "name": "CPI, November",
+      "impact": "high",
+      "kind": "data",
+      "why": "On Nov 11 a hot core CPI (0.3% vs 0.2% expected) kept him bearish"
+    },
+    {
+      "date": "2026-12-10",
+      "time_et": "08:30",
+      "name": "Jobless claims",
+      "impact": "medium",
+      "kind": "data",
+      "why": "On Nov 25 he cited claims (189k vs 200k expected) next to PCE"
+    },
+    {
+      "date": "2026-12-10",
+      "time_et": "13:00",
+      "name": "30-year bond auction",
+      "impact": "medium",
+      "kind": "bonds",
+      "why": "Long-end demand; a weak auction pushes long yields up"
+    },
+    {
+      "date": "2026-12-10",
+      "time_et": "16:30",
+      "name": "Fed balance sheet (H.4.1): reserve balances",
+      "impact": "low",
+      "kind": "fed",
+      "why": "Liquidity check. On Nov 30 he noted reserve balances were contracting"
+    },
+    {
+      "date": "2026-12-14",
+      "time_et": "16:00",
+      "name": "Oracle earnings, after the close (expected)",
+      "impact": "medium",
+      "kind": "earnings",
+      "why": "AI debt stress: on Nov 25 he cited CoreWeave bonds near 18% and record tech credit-default-swap prices"
+    },
+    {
+      "date": "2026-12-15",
+      "time_et": "08:30",
+      "name": "PPI, November",
+      "impact": "medium",
+      "kind": "data",
+      "why": "On Nov 13 a softer PPI gave some rate relief in his read"
+    },
+    {
+      "date": "2026-12-16",
+      "time_et": "08:30",
+      "name": "Retail sales, November",
+      "impact": "high",
+      "kind": "data",
+      "why": "Holiday spending; strong data means higher-for-longer rates"
+    },
+    {
+      "date": "2026-12-17",
+      "time_et": "08:30",
+      "name": "Jobless claims",
+      "impact": "medium",
+      "kind": "data"
+    },
+    {
+      "date": "2026-12-17",
+      "time_et": "08:30",
+      "name": "Import and export prices, November",
+      "impact": "low",
+      "kind": "data"
+    },
+    {
+      "date": "2026-12-17",
+      "time_et": "16:00",
+      "name": "Micron earnings, after the close",
+      "impact": "high",
+      "kind": "earnings",
+      "why": "Memory chips. In his Nov 30 read SMH was down about 29% since Oct 1, so semis set the NQ tone"
+    },
+    {
+      "date": "2026-12-17",
+      "time_et": "16:30",
+      "name": "Fed balance sheet (H.4.1): reserve balances",
+      "impact": "low",
+      "kind": "fed",
+      "why": "Liquidity check. On Nov 30 he noted reserve balances were contracting"
+    },
+    {
+      "date": "2026-12-17",
+      "time_et": "22:00",
+      "name": "Bank of Japan decision (Tokyo, Friday; time not fixed)",
+      "impact": "medium",
+      "kind": "global",
+      "why": "A hike lifts global bond yields and the yen overnight; check the tape before the US open"
+    },
+    {
+      "date": "2026-12-18",
+      "time_et": "09:30",
+      "name": "Quarterly options expiration (triple witching)",
+      "impact": "medium",
+      "kind": "flows",
+      "why": "He listed monthly options expiry in his Nov 20 short; dealer hedges roll off"
+    },
+    {
+      "date": "2026-12-18",
+      "time_et": "10:00",
+      "name": "UMich sentiment, December final (expected)",
+      "impact": "medium",
+      "kind": "data",
+      "why": "On Nov 20 he cited the 1-year inflation expectations line"
+    },
+    {
+      "date": "2026-12-22",
+      "time_et": "13:00",
+      "name": "20-year bond auction",
+      "impact": "low",
+      "kind": "bonds"
+    },
+    {
+      "date": "2026-12-23",
+      "time_et": "08:30",
+      "name": "GDP Q3 third estimate and PCE inflation, November",
+      "impact": "high",
+      "kind": "data",
+      "why": "On Nov 25 he read core PCE vs forecast (3.3% vs 3.2%) and the GDP revision together"
+    },
+    {
+      "date": "2026-12-24",
+      "time_et": "08:30",
+      "name": "Jobless claims",
+      "impact": "medium",
+      "kind": "data"
+    },
+    {
+      "date": "2026-12-24",
+      "time_et": "13:00",
+      "name": "Christmas Eve: stocks close 1 PM, bonds 2 PM",
+      "impact": "info",
+      "kind": "market",
+      "why": "Thin holiday volume. On Nov 30 he discounted the Black Friday rally for coming on holiday volume"
+    },
+    {
+      "date": "2026-12-24",
+      "time_et": "16:30",
+      "name": "Fed balance sheet (H.4.1): reserve balances",
+      "impact": "low",
+      "kind": "fed",
+      "why": "Liquidity check. On Nov 30 he noted reserve balances were contracting"
+    },
+    {
+      "date": "2026-12-25",
+      "time_et": "09:30",
+      "name": "Christmas: markets closed",
+      "impact": "info",
+      "kind": "market"
+    },
+    {
+      "date": "2026-12-28",
+      "time_et": "10:30",
+      "name": "Dallas Fed manufacturing survey, December",
+      "impact": "low",
+      "kind": "data",
+      "why": "He listed the Dallas Fed survey in his Nov 30 read"
+    },
+    {
+      "date": "2026-12-28",
+      "time_et": "13:00",
+      "name": "2-year and 5-year note auctions",
+      "impact": "low",
+      "kind": "bonds"
+    },
+    {
+      "date": "2026-12-29",
+      "time_et": "13:00",
+      "name": "7-year note auction",
+      "impact": "low",
+      "kind": "bonds"
+    },
+    {
+      "date": "2026-12-30",
+      "time_et": "14:00",
+      "name": "FOMC minutes from the December meeting",
+      "impact": "medium",
+      "kind": "fed",
+      "why": "How many members want more hikes"
+    },
+    {
+      "date": "2026-12-31",
+      "time_et": "08:30",
+      "name": "Jobless claims",
+      "impact": "medium",
+      "kind": "data"
+    },
+    {
+      "date": "2026-12-31",
+      "time_et": "14:00",
+      "name": "Year-end rebalancing; bonds close 2 PM",
+      "impact": "info",
+      "kind": "flows",
+      "why": "Funds rebalance stocks vs bonds at month-end. He listed it on Nov 30, a day he went long"
+    },
+    {
+      "date": "2026-12-31",
+      "time_et": "16:30",
+      "name": "Fed balance sheet (H.4.1): reserve balances",
+      "impact": "low",
+      "kind": "fed",
+      "why": "Liquidity check. On Nov 30 he noted reserve balances were contracting"
+    },
+    {
+      "date": "2027-01-01",
+      "time_et": "09:30",
+      "name": "New Year's Day: markets closed",
+      "impact": "info",
+      "kind": "market"
+    },
+    {
+      "date": "2027-01-04",
+      "time_et": "10:00",
+      "name": "ISM manufacturing, December (expected)",
+      "impact": "medium",
+      "kind": "data",
+      "why": "Prices-paid line is an inflation tell"
+    },
+    {
+      "date": "2027-01-05",
+      "time_et": "10:00",
+      "name": "JOLTS job openings, November",
+      "impact": "medium",
+      "kind": "data"
+    },
+    {
+      "date": "2027-01-06",
+      "time_et": "10:00",
+      "name": "ISM services, December (expected)",
+      "impact": "medium",
+      "kind": "data"
+    },
+    {
+      "date": "2027-01-07",
+      "time_et": "08:30",
+      "name": "Jobless claims",
+      "impact": "medium",
+      "kind": "data"
+    },
+    {
+      "date": "2027-01-07",
+      "time_et": "16:30",
+      "name": "Fed balance sheet (H.4.1): reserve balances",
+      "impact": "low",
+      "kind": "fed",
+      "why": "Liquidity check. On Nov 30 he noted reserve balances were contracting"
+    },
+    {
+      "date": "2027-01-08",
+      "time_et": "08:30",
+      "name": "Jobs report, December",
+      "impact": "high",
+      "kind": "data",
+      "why": "Strong jobs and wages mean more hikes priced"
+    },
+    {
+      "date": "2027-01-11",
+      "time_et": "13:00",
+      "name": "3-year note auction",
+      "impact": "low",
+      "kind": "bonds"
+    },
+    {
+      "date": "2027-01-12",
+      "time_et": "13:00",
+      "name": "10-year note auction",
+      "impact": "medium",
+      "kind": "bonds",
+      "why": "Same 10-year test, the day before CPI"
+    },
+    {
+      "date": "2027-01-13",
+      "time_et": "08:30",
+      "name": "CPI, December",
+      "impact": "high",
+      "kind": "data"
+    },
+    {
+      "date": "2027-01-13",
+      "time_et": "13:00",
+      "name": "30-year bond auction",
+      "impact": "medium",
+      "kind": "bonds",
+      "why": "Long-end demand; a weak auction pushes long yields up"
+    },
+    {
+      "date": "2027-01-14",
+      "time_et": "08:30",
+      "name": "PPI, December",
+      "impact": "medium",
+      "kind": "data"
+    },
+    {
+      "date": "2027-01-14",
+      "time_et": "08:30",
+      "name": "Jobless claims",
+      "impact": "medium",
+      "kind": "data"
+    },
+    {
+      "date": "2027-01-14",
+      "time_et": "16:30",
+      "name": "Fed balance sheet (H.4.1): reserve balances",
+      "impact": "low",
+      "kind": "fed",
+      "why": "Liquidity check. On Nov 30 he noted reserve balances were contracting"
+    },
+    {
+      "date": "2027-01-15",
+      "time_et": "08:30",
+      "name": "Retail sales, December",
+      "impact": "high",
+      "kind": "data"
+    },
+    {
+      "date": "2027-01-15",
+      "time_et": "09:30",
+      "name": "Monthly options expiration",
+      "impact": "medium",
+      "kind": "flows"
+    },
+    {
+      "date": "2027-01-18",
+      "time_et": "09:30",
+      "name": "Martin Luther King Jr. Day: markets closed",
+      "impact": "info",
+      "kind": "market"
+    },
+    {
+      "date": "2027-01-20",
+      "time_et": "13:00",
+      "name": "20-year bond auction",
+      "impact": "low",
+      "kind": "bonds"
+    },
+    {
+      "date": "2027-01-21",
+      "time_et": "08:30",
+      "name": "Jobless claims",
+      "impact": "medium",
+      "kind": "data"
+    },
+    {
+      "date": "2027-01-21",
+      "time_et": "16:30",
+      "name": "Fed balance sheet (H.4.1): reserve balances",
+      "impact": "low",
+      "kind": "fed",
+      "why": "Liquidity check. On Nov 30 he noted reserve balances were contracting"
+    },
+    {
+      "date": "2027-01-25",
+      "time_et": "13:00",
+      "name": "2-year note auction",
+      "impact": "low",
+      "kind": "bonds"
+    },
+    {
+      "date": "2027-01-26",
+      "time_et": "13:00",
+      "name": "5-year note auction",
+      "impact": "low",
+      "kind": "bonds"
+    },
+    {
+      "date": "2027-01-27",
+      "time_et": "08:30",
+      "name": "Durable goods orders, December",
+      "impact": "medium",
+      "kind": "data"
+    },
+    {
+      "date": "2027-01-27",
+      "time_et": "14:00",
+      "name": "FOMC rate decision",
+      "impact": "high",
+      "kind": "fed"
+    },
+    {
+      "date": "2027-01-27",
+      "time_et": "14:30",
+      "name": "Fed chair press conference",
+      "impact": "high",
+      "kind": "fed",
+      "why": "Tone on 2027 hikes moves real yields, which he tracks daily"
+    },
+    {
+      "date": "2027-01-28",
+      "time_et": "08:30",
+      "name": "GDP Q4 advance and PCE inflation, December",
+      "impact": "high",
+      "kind": "data"
+    },
+    {
+      "date": "2027-01-28",
+      "time_et": "08:30",
+      "name": "Jobless claims",
+      "impact": "medium",
+      "kind": "data"
+    },
+    {
+      "date": "2027-01-28",
+      "time_et": "13:00",
+      "name": "7-year note auction",
+      "impact": "low",
+      "kind": "bonds"
+    },
+    {
+      "date": "2027-01-28",
+      "time_et": "16:30",
+      "name": "Fed balance sheet (H.4.1): reserve balances",
+      "impact": "low",
+      "kind": "fed",
+      "why": "Liquidity check. On Nov 30 he noted reserve balances were contracting"
+    },
+    {
+      "date": "2027-01-29",
+      "time_et": "08:30",
+      "name": "Employment cost index, Q4",
+      "impact": "medium",
+      "kind": "data",
+      "why": "Wage inflation; the Fed watches it closely"
+    },
+    {
+      "date": "2027-01-29",
+      "time_et": "15:00",
+      "name": "Month-end rebalancing",
+      "impact": "info",
+      "kind": "flows"
+    }
+  ],
+  "undated": [
+    {
+      "name": "S&P Global flash PMIs, December",
+      "when": "Usually mid-December at 9:45 AM New York; date not posted yet",
+      "why": "On Nov 23 he called the flash PMIs the key catalyst of the day"
+    },
+    {
+      "name": "Chicago PMI, December",
+      "when": "Last business days of December at 9:45 AM New York; date not posted yet",
+      "why": "He listed it in his Nov 30 read"
+    },
+    {
+      "name": "Monthly Treasury Statement, November deficit",
+      "when": "Around Dec 10 at 2 PM New York",
+      "why": "On Nov 13 he cited the $404B October deficit and $115B interest cost"
+    },
+    {
+      "name": "Big tech earnings: Microsoft, Meta, Tesla, Apple",
+      "when": "Usually the last week of January; companies post dates in early January",
+      "why": "Mega-cap results move NQ more than ES"
+    },
+    {
+      "name": "Chip policy headlines: export rules, Nvidia, tariffs",
+      "when": "Unscheduled; they arrive through the squawk feeds in the morning thesis",
+      "why": "In November he shorted on chip-export and Nvidia regulatory headlines"
+    }
   ]
 }

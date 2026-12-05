@@ -5,7 +5,7 @@ const $ = (id) => document.getElementById(id);
 let EVENTS = null;
 let CAL = [];
 let CAL_RANGE = "week";
-const KIND_LABEL = { data: "Data", fed: "Fed", bonds: "Bonds", earnings: "Earnings", flows: "Flows", market: "Market" };
+const KIND_LABEL = { data: "Data", fed: "Fed", bonds: "Bonds", earnings: "Earnings", flows: "Flows", market: "Market", global: "Global" };
 
 function renderCalendar() {
   const now = Date.now();
@@ -22,6 +22,11 @@ function renderCalendar() {
           <td class="k">${esc(KIND_LABEL[e.kind] || "")}</td></tr>`;
       }).join("")
     : `<tr><td class="dim">Nothing in the next 7 days.</td></tr>`;
+  const und = (EVENTS && EVENTS.undated) || [];
+  $("calendar-undated").innerHTML = und.length
+    ? `<h4>Also watch, no fixed date yet</h4><ul>${und.map((u) =>
+        `<li><strong>${esc(u.name)}</strong><span class="sub">${esc(u.when)}${u.why ? `. ${esc(u.why)}` : ""}</span></li>`).join("")}</ul>`
+    : "";
 }
 
 document.addEventListener("click", (ev) => {
@@ -108,7 +113,7 @@ function tick() {
     banner.hidden = true;
   }
 
-  const next = list.find((e) => e.at > now);
+  const next = list.find((e) => e.at > now && (e.impact === "high" || e.impact === "medium"));
   $("next-event").textContent = next
     ? `Next event: ${next.name}, ${fmtDay(next.at)} at ${fmtTime(next.at)} your time (in ${fmtDuration(next.at - now)})`
     : "No upcoming events in events.json. Add this week's releases on Sunday.";
@@ -166,11 +171,15 @@ function renderToday(t) {
 
   // NQ levels
   const nq = t.nq;
+  const lastAt = nq && nq.last_time ? new Date(nq.last_time) : null;
+  const priorDay = nq && nq.prior_rth_date ? fmtDay(new Date(`${nq.prior_rth_date}T12:00:00`)) : "";
+  const hasOvernight = nq && nq.overnight_high !== undefined;
   $("nq-table").innerHTML = nq ? [
-    ["Last", fmtNum(nq.last)],
-    ["Overnight high", fmtNum(nq.overnight_high)],
-    ["Overnight low", fmtNum(nq.overnight_low)],
-    [`Prior session high${nq.prior_rth_date ? ` (${nq.prior_rth_date})` : ""}`, fmtNum(nq.prior_rth_high)],
+    [`Last${lastAt ? `<span class="sub">${fmtDay(lastAt)} ${fmtTime(lastAt)} your time</span>` : ""}`, fmtNum(nq.last)],
+    ...(hasOvernight
+      ? [["Overnight high", fmtNum(nq.overnight_high)], ["Overnight low", fmtNum(nq.overnight_low)]]
+      : [["Overnight range<span class=\"sub\">Starts when Globex reopens at 6 PM New York</span>", "—"]]),
+    [`Prior session high${priorDay ? `<span class="sub">${priorDay} cash session</span>` : ""}`, fmtNum(nq.prior_rth_high)],
     ["Prior session low", fmtNum(nq.prior_rth_low)],
     ["Prior session close", fmtNum(nq.prior_rth_close)],
   ].map(([k, v]) => `<tr><td>${k}</td><td class="num">${v}</td></tr>`).join("")
