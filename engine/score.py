@@ -484,6 +484,13 @@ def main():
         print(f"  ! Extra panels failed ({exc})")
         extra = {}
     today.update(extra)
+    try:
+        ev_path = OUT / "events.json"
+        events = json.loads(ev_path.read_text()) if ev_path.exists() else {}
+        today["unpriced_lens"] = extras.unpriced_lens(dt(close), today, extra, events, session_date(now_et))
+        extras.publish_unpriced(OUT)
+    except Exception as exc:  # noqa: BLE001
+        print(f"  ! UNPRICED lens failed ({exc})")
     (OUT / "today.json").write_text(json.dumps(today, indent=1))
     rf, wr = extra.get("range_forecast") or {}, extra.get("weekly_regime") or {}
     entry = {"date": today["for_date"], "score": today["score"], "label": label,

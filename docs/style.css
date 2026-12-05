@@ -194,3 +194,21 @@ footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--rule);
 .warn.small { margin: 0 0 10px; }
 main a { color: var(--white); text-underline-offset: 2px; }
 main a:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+
+/* ---------- UNPRICED's lens ---------- */
+.lens { display: grid; grid-template-columns: 1fr; gap: 0; margin-top: 4px; }
+@media (min-width: 900px) { .lens { grid-template-columns: 1fr 1fr; column-gap: 28px; } }
+.lens-item { padding: 12px 0 12px 12px; border-bottom: 1px solid #1a1a1a; border-left: 2px solid transparent; }
+.lens-item.bearish { border-left-color: var(--red); }
+.lens-item.bullish { border-left-color: var(--green); }
+.lens-item.watch { border-left-color: #8c8c8c; }
+.lens-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lens-top h4 { margin: 0; font-size: 14px; font-weight: 600; }
+.lens-top .tag { margin-left: 0; }
+.tag.pos { color: var(--green); }
+.tag.neg { color: var(--red); }
+.tag.dim { color: var(--dim); }
+.lens-ev { margin: 6px 0 2px; font-size: 13px; color: var(--text); }
+.lens-why { margin: 0; font-size: 12px; line-height: 1.5; color: var(--dim); }
+.lens-read { white-space: nowrap; }
+.chip.pos { color: var(--green); border-color: var(--green); }

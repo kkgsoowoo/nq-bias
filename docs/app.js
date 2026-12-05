@@ -285,6 +285,25 @@ const pct1 = (x) => (x === null || x === undefined ? "—" : `${Math.round(x * 1
 const fmtPts = (x) => (x === null || x === undefined ? "—" : Number(x).toLocaleString(undefined, { maximumFractionDigits: 0 }));
 const RISK_CLASS = { low: "dim", normal: "", high: "neg", "very high": "neg" };
 
+
+function renderLens(t) {
+  const L = t.unpriced_lens;
+  if (!L || !L.items) return;
+  const word = { bearish: "Bearish tell", bullish: "Bullish tell", watch: "Watch", neutral: "Neutral" };
+  const tone = { bearish: "neg", bullish: "pos", watch: "", neutral: "dim" };
+  const lean = $("lens-lean");
+  lean.textContent = L.lean === "mixed" ? "Mixed read" : `Leans ${L.lean}`;
+  lean.className = "chip " + (L.lean === "bearish" ? "neg" : L.lean === "bullish" ? "pos" : "");
+  $("lens-summary").textContent = `${L.tally.bearish} bearish tells, ${L.tally.bullish} bullish, ${L.tally.neutral} neutral, ${L.tally.watch} to watch.
+    This is his reasoning laid out, not a score: he weighs these together, then waits for price, volume and options flow to confirm.`;
+  $("lens").innerHTML = L.items.map((i) => `
+    <article class="lens-item ${i.state}">
+      <div class="lens-top"><span class="tag ${tone[i.state]}">${word[i.state]}</span><h4>${esc(i.title)}</h4></div>
+      <p class="lens-ev">${esc(i.evidence)}</p>
+      <p class="lens-why">${esc(i.logic)}${i.read ? ` <span class="lens-read">From his ${esc(i.read)} read${/,/.test(i.read) ? "s" : ""}.</span>` : ""}</p>
+    </article>`).join("");
+}
+
 function renderModels(t) {
   const rec = t.research;
   if (rec && rec.daily_score_hit != null) {
@@ -387,7 +406,7 @@ function renderWorld(t) {
         <li><strong>How big the day will be is predictable.</strong> VIX, VIX vs VIX3M, recent ranges and the overnight move forecast the day's range well. That's the movement-risk card, useful for stop size and position size.</li>
         <li><strong>The weekly regime has a real edge.</strong> Tightening financial conditions (Chicago Fed index), rising real yields and a rising term premium led to weaker weeks. This matches UNPRICED's weekly rates-and-Fed framework.</li>
         <li><strong>Monthly options-expiration days lean weak.</strong> QQQ averaged ${sign((o.mean_bp || 0) / 100)}% open to close and finished up ${pct1(o.up_share)} of the time (${o.n} days).</li>
-        <li><strong>Rules that didn't hold up on their own:</strong> "a rally while the 2-year yield rises fades" and "NQ lagging ES is bearish" showed no reliable next-day effect. They may still work as intraday confirmation, which daily data can't test.</li>
+        <li><strong>UNPRICED's tells are confirmation, not stand-alone signals.</strong> Tested one at a time as next-day rules, "a rally while the 2-year rises fades" and "NQ lagging ES is bearish" showed no reliable edge. That isn't how he uses them: he stacks them on top of the rates regime and waits for price, volume and options flow, which daily data can't test. The lens at the top keeps them in that role.</li>
       </ul>
       <p class="dim small">Sample ${esc(rec.sample.from)} to ${esc(rec.sample.to)}, using only data that was public before each open. <a href="${rec.report_url}" target="_blank" rel="noopener">Full report</a></p>`;
   }
@@ -416,7 +435,7 @@ async function main() {
     const t = await loadJSON("data/today.json");
     renderToday(t);
     renderContext(t);
-    try { renderModels(t); renderWorld(t); } catch (e) { console.error(e); }
+    try { renderLens(t); renderModels(t); renderWorld(t); } catch (e) { console.error(e); }
   } catch (e) {
     $("updated").textContent = "Could not load data/today.json. Run the engine, then refresh.";
     console.error(e);
