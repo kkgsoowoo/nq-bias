@@ -103,7 +103,7 @@ function tick() {
     .map((e) => ({ ...e, at: etToDate(e.date, e.time_et) }))
     .sort((a, b) => a.at - b.at);
 
-  const STAND_KINDS = ["data", "fed", "bonds", undefined];
+  const STAND_KINDS = ["data", "fed", "bonds", undefined];  // global and flows events show in the calendar only
   const active = list.find((e) => (e.impact === "high" || e.impact === "medium") && STAND_KINDS.includes(e.kind) && now >= e.at - before && now <= e.at.getTime() + after);
   const banner = $("event-banner");
   if (active) {
@@ -279,6 +279,120 @@ function renderEvents(ev) {
   renderCalendar();
 }
 
+
+// ---------- backtested models and extra context ----------
+const pct1 = (x) => (x === null || x === undefined ? "—" : `${Math.round(x * 100)}%`);
+const fmtPts = (x) => (x === null || x === undefined ? "—" : Number(x).toLocaleString(undefined, { maximumFractionDigits: 0 }));
+const RISK_CLASS = { low: "dim", normal: "", high: "neg", "very high": "neg" };
+
+function renderModels(t) {
+  const rec = t.research;
+  if (rec && rec.daily_score_hit != null) {
+    $("score-record").innerHTML = `Track record: since 2008 this daily score matched QQQ's cash session on
+      <strong>${pct1(rec.daily_score_hit)}</strong> of days, about a coin flip (buying every open won ${pct1(rec.always_long_hit)}).
+      Read it as a summary of the macro tape, and let the open and your triggers decide direction.`;
+  }
+
+  const rf = t.range_forecast;
+  if (rf) {
+    const inputs = Object.entries(rf.inputs || {}).filter(([, v]) => v !== null && v !== undefined);
+    $("range-forecast").innerHTML = `
+      <div class="model-head">
+        <div><div class="model-big">${fmtPts(rf.points)}<small> NQ points</small></div>
+        <div class="dim small">Expected high-to-low range for ${fmtDay(new Date(`${rf.session_date}T12:00:00`))}, about ${rf.pct}% of price</div></div>
+        <span class="chip ${RISK_CLASS[rf.label] || ""}">${esc(rf.label[0].toUpperCase() + rf.label.slice(1))} movement risk</span>
+      </div>
+      <p class="small">Likely between <strong>${fmtPts(rf.points_low)}</strong> and <strong>${fmtPts(rf.points_high)}</strong> points: 8 in 10 similar days landed in that band.</p>
+      ${rf.opex_note ? `<p class="warn small">Monthly options expiration. Since 2008, QQQ averaged ${sign(rf.opex_note.mean_bp / 100)}% from open to close on these days and closed up only ${pct1(rf.opex_note.up_share)} of the time (${rf.opex_note.n} days).</p>` : ""}
+      ${rf.asia_ready ? "" : `<p class="dim small">Asia hasn't traded for this session yet. The 4:45 AM run adds it.</p>`}
+      <table class="list compact">${inputs.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${typeof v === "number" ? v.toLocaleString() : esc(v)}</td></tr>`).join("")}</table>
+      <p class="dim small">Out of sample on ${rf.record.oos_days.toLocaleString()} days (2012 to 2026): forecast vs actual range correlation ${rf.record.oos_corr.toFixed(2)}.
+      It explained ${Math.round(rf.record.oos_r2 * 100)}% of the variation, versus ${Math.round(rf.record.naive_r2 * 100)}% for a plain 20-day average.</p>`;
+  }
+
+  const wr = t.weekly_regime;
+  if (wr && wr.label) {
+    const tone = wr.label === "Tailwind" ? "pos" : wr.label === "Headwind" ? "neg" : "";
+    const h = wr.history || {};
+    const terc = (wr.terciles || []).map((x) => `
+      <tr class="${x.name === wr.bucket ? "current" : ""}">
+        <td>${esc(x.name[0].toUpperCase() + x.name.slice(1))}${x.name === wr.bucket ? ' <span class="tag">this week</span>' : ""}</td>
+        <td class="num ${cls(x.mean_week_pct)}">${sign(x.mean_week_pct)}%</td>
+        <td class="num">${pct1(x.up_share)}</td></tr>`).join("");
+    const drivers = (wr.drivers || []).slice(0, 6).map((d) => `
+      <tr><td>${esc(d.name)}</td><td class="num">${d.value === null ? "—" : sign(d.value, Math.abs(d.value) < 1 ? 3 : 1) + esc(d.unit)}</td>
+      <td class="num ${Math.abs(d.effect) < 0.25 ? "" : cls(d.effect)}">${d.effect >= 0.25 ? "helps" : d.effect <= -0.25 ? "hurts" : "neutral"}</td></tr>`).join("");
+    $("weekly-regime").innerHTML = `
+      <div class="model-head">
+        <div><div class="model-big ${tone}">${esc(wr.label)}</div>
+        <div class="dim small">Financial conditions, real yields, term premium, the dollar, credit, jobless claims and oil, scored for the week ahead</div></div>
+      </div>
+      <p class="small">Weeks scoring in the ${esc(wr.bucket)} saw QQQ average <strong class="${cls(h.mean_week_pct)}">${sign(h.mean_week_pct)}%</strong>
+        from Monday open to Friday close, up ${pct1(h.up_share)} of the time (${h.n} weeks, out of sample).</p>
+      <table class="list compact"><thead><tr><th>Model score</th><th class="num">Avg week</th><th class="num">Weeks up</th></tr></thead>${terc}</table>
+      <h4 class="minihead">What's driving it</h4>
+      <table class="list compact"><thead><tr><th>Input</th><th class="num">Change</th><th class="num">For NQ</th></tr></thead>${drivers}</table>
+      ${wr.missing && wr.missing.length ? `<p class="dim small">Missing this run: ${wr.missing.length} input(s), left out of the average.</p>` : ""}
+      <p class="dim small">Each input's direction was set from economics before testing, not fitted to the data. Out of sample over ${wr.record.weeks} weeks, the score's rank correlation with the week's return was ${wr.record.ic.toFixed(2)}.</p>`;
+  }
+}
+
+function renderWorld(t) {
+  const g = t.global || [];
+  if (g.length) {
+    const groups = [...new Set(g.map((x) => x.group))];
+    $("global").innerHTML = groups.map((grp) => `
+      <h4 class="minihead">${esc(grp)}</h4>
+      <table class="list compact">${g.filter((x) => x.group === grp).map((x) => `
+        <tr><td>${esc(x.name)}<span class="sub">${x.today ? "Today's session" : `Last close ${esc(x.as_of)}`}</span></td>
+        <td class="num ${cls(x.change)}">${sign(x.change)}%</td></tr>`).join("")}</table>`).join("");
+  }
+  const liq = t.liquidity;
+  if (liq) {
+    const tone = (row) => (row.change === null || row.change === undefined || !row.good_sign ? "" : row.change * row.good_sign > 0 ? "pos" : row.change * row.good_sign < 0 ? "neg" : "");
+    $("plumbing").innerHTML = (liq.plumbing || []).map((x) => `
+      <tr><td>${esc(x.name)}<span class="sub">${esc(x.good || "")}. As of ${esc(x.as_of)}</span></td>
+      <td class="num">${x.unit === "bp" ? sign(x.value, 0) + " bp" : "$" + fmtPts(x.value) + "bn"}</td>
+      <td class="num ${x.unit === "bp" ? (x.value > 0 ? "neg" : "") : tone(x)}">${x.change === null || x.change === undefined ? "" : (x.change > 0 ? "+" : x.change < 0 ? "−" : "") + "$" + fmtPts(Math.abs(x.change)) + "bn"}<span class="sub">${esc(x.change_label || "")}</span></td></tr>`).join("");
+    $("conditions").innerHTML = (liq.conditions || []).map((x) => `
+      <tr><td>${esc(x.name)}<span class="sub">${esc(x.good || "")}. As of ${esc(x.as_of)}</span></td>
+      <td class="num">${x.unit === "%" ? x.value.toFixed(2) + "%" : sign(x.value, 3)}</td>
+      <td class="num ${tone(x)}">${x.change_unit === "bp" ? sign(x.change, 0) + " bp" : sign(x.change, 3)}<span class="sub">1 week</span></td></tr>`).join("");
+  }
+  const pos = t.positioning;
+  if (pos) {
+    $("positioning").innerHTML = `
+      <table class="list compact"><thead><tr><th>Group</th><th class="num">Net, % of open interest</th><th class="num">vs last 3 years</th></tr></thead>
+      ${pos.groups.map((x) => `<tr><td>${esc(x.name)}<span class="sub">${x.week_change > 0 ? "Added" : "Cut"} ${fmtPts(Math.abs(x.week_change))} contracts on the week</span></td>
+        <td class="num ${cls(x.net_pct_oi, 1)}">${sign(x.net_pct_oi, 1)}%</td>
+        <td class="num">${x.z_3y === null ? "—" : (x.z_3y > 1 ? "unusually long" : x.z_3y < -1 ? "unusually short" : "normal") + `<span class="sub">${sign(x.z_3y, 1)}σ</span>`}</td></tr>`).join("")}</table>
+      <p class="dim small">As of Tuesday ${esc(pos.as_of)}, released Friday. In the backtest, positioning did not predict NQ's direction; extremes mostly matter for squeezes.</p>`;
+  }
+  const se = t.sentiment;
+  if (se) {
+    const tone = se.score <= 25 ? "neg" : se.score >= 75 ? "pos" : "";
+    const hist = se.history ? se.history.rows.map((x, i) => `<tr><td>${["Fear (below ", "Middle (", "Greed (above "][i]}${i === 0 ? Math.round(se.history.cutoffs[0]) : i === 2 ? Math.round(se.history.cutoffs[1]) : Math.round(se.history.cutoffs[0]) + " to " + Math.round(se.history.cutoffs[1])})</td><td class="num ${cls(x.mean_pct)}">${sign(x.mean_pct)}%</td><td class="num">${pct1(x.up_share)}</td></tr>`).join("") : "";
+    $("sentiment").innerHTML = `
+      <div class="model-head"><div><div class="model-big ${tone}">${se.score}</div><div class="dim small">${esc(se.rating || "")}</div></div>
+      <div class="dim small fg-prev">Yesterday ${se.previous_close}<br>A week ago ${se.previous_week}<br>A month ago ${se.previous_month}</div></div>
+      ${hist ? `<table class="list compact"><thead><tr><th>Reading (2021 to 2026)</th><th class="num">Next session</th><th class="num">Up</th></tr></thead>${hist}</table>
+      <p class="dim small">UNPRICED treats 25 or below as squeeze risk for shorts. Since 2021, fearful readings were followed by slightly better sessions, but the gap isn't statistically reliable.</p>` : ""}`;
+  }
+  const rec = t.research;
+  if (rec) {
+    const o = rec.opex_day || {};
+    $("research").innerHTML = `
+      <ul class="findings">
+        <li><strong>Daily direction is close to a coin flip.</strong> Since 2008, the five-layer score matched QQQ's open-to-close move ${pct1(rec.daily_score_hit)} of the time, and a model using about 60 indicators managed ${pct1(rec.daily_ml_hit)} out of sample. Buying every open would have won ${pct1(rec.daily_ml_always_long)}.</li>
+        <li><strong>How big the day will be is predictable.</strong> VIX, VIX vs VIX3M, recent ranges and the overnight move forecast the day's range well. That's the movement-risk card, useful for stop size and position size.</li>
+        <li><strong>The weekly regime has a real edge.</strong> Tightening financial conditions (Chicago Fed index), rising real yields and a rising term premium led to weaker weeks. This matches UNPRICED's weekly rates-and-Fed framework.</li>
+        <li><strong>Monthly options-expiration days lean weak.</strong> QQQ averaged ${sign((o.mean_bp || 0) / 100)}% open to close and finished up ${pct1(o.up_share)} of the time (${o.n} days).</li>
+        <li><strong>Rules that didn't hold up on their own:</strong> "a rally while the 2-year yield rises fades" and "NQ lagging ES is bearish" showed no reliable next-day effect. They may still work as intraday confirmation, which daily data can't test.</li>
+      </ul>
+      <p class="dim small">Sample ${esc(rec.sample.from)} to ${esc(rec.sample.to)}, using only data that was public before each open. <a href="${rec.report_url}" target="_blank" rel="noopener">Full report</a></p>`;
+  }
+}
+
 function renderHistory(rows) {
   const recent = rows.slice().reverse().slice(0, 30);
   document.querySelector("#history tbody").innerHTML = recent.map((h) => `
@@ -302,6 +416,7 @@ async function main() {
     const t = await loadJSON("data/today.json");
     renderToday(t);
     renderContext(t);
+    try { renderModels(t); renderWorld(t); } catch (e) { console.error(e); }
   } catch (e) {
     $("updated").textContent = "Could not load data/today.json. Run the engine, then refresh.";
     console.error(e);

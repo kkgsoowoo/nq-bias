@@ -75,7 +75,8 @@ def get_ndx_tickers():
 
 def all_symbols(ndx):
     symbols = (set(ndx) | set(config.SEMIS_WATCH) | {config.NQ_SYMBOL, config.OUTCOME_SYMBOL, config.BENCHMARK}
-               | set(config.FACTORS) | set(config.SECTORS) | set(config.VALUATION_SYMBOLS))
+               | set(config.FACTORS) | set(config.SECTORS) | set(config.VALUATION_SYMBOLS)
+               | set(config.CONTEXT_SYMBOLS))
     for layer in config.LAYERS:
         for inp in layer["inputs"]:
             for key in ("symbol", "vs"):
@@ -128,7 +129,9 @@ def fetch_fred():
         return False
     start = (date.today() - timedelta(days=400)).isoformat()
     frames = []
-    for series_id in list(config.FRED_SERIES) + [k for k in config.YIELD_CURVE if k not in config.FRED_SERIES]:
+    ids = list(config.FRED_SERIES) + [k for k in config.YIELD_CURVE if k not in config.FRED_SERIES]
+    ids += [k for k in config.FRED_EXTRA if k not in ids]
+    for series_id in ids:
         resp = requests.get(
             "https://api.stlouisfed.org/fred/series/observations",
             params={"series_id": series_id, "api_key": key, "file_type": "json",
@@ -189,6 +192,9 @@ def main():
     fred_ok = fetch_fred()
     n_val = fetch_valuations()
     print(f"  Valuations: {n_val} of {len(config.VALUATION_SYMBOLS)}")
+    import extras  # noqa: PLC0415
+    extras.fetch_cftc(RAW)
+    extras.fetch_fear_greed(RAW)
     meta = {
         "fetched_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "ndx_tickers": ndx,

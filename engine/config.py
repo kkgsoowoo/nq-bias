@@ -145,3 +145,39 @@ HEAVY_RVOL = 1.5     # flag a stock as trading on heavy volume above this
 # Semis valuations (from Yahoo; can be patchy)
 VALUATION_SYMBOLS = ["NVDA", "AVGO", "AMD", "MU", "TSM", "ASML", "AMAT", "LRCX", "KLAC",
                      "INTC", "ARM", "QCOM", "MRVL", "TXN", "ADI"]
+
+
+# ---------------------------------------------------------------------------
+# Extra context (added after the 2008-2026 backtest in research/REPORT.md)
+# ---------------------------------------------------------------------------
+# Overnight global tape: (symbol, name, group). Asia closes before the New York open.
+GLOBAL_MARKETS = [
+    ("^N225", "Nikkei 225 (Japan)", "Asia"), ("^KS11", "KOSPI (Korea)", "Asia"),
+    ("^TWII", "TAIEX (Taiwan)", "Asia"), ("^HSI", "Hang Seng (Hong Kong)", "Asia"),
+    ("000001.SS", "Shanghai Composite", "Asia"),
+    ("^GDAXI", "DAX (Germany)", "Europe"), ("^STOXX50E", "Euro Stoxx 50", "Europe"),
+    ("^FTSE", "FTSE 100 (UK)", "Europe"),
+    ("JPY=X", "USD/JPY", "Currencies"), ("CNY=X", "USD/CNY", "Currencies"), ("EURUSD=X", "EUR/USD", "Currencies"),
+    ("GC=F", "Gold", "Commodities"), ("HG=F", "Copper", "Commodities"), ("CL=F", "Crude oil", "Commodities"),
+    ("BTC-USD", "Bitcoin", "Crypto"),
+]
+ASIA_FOR_RANGE = ["^N225", "^KS11", "^TWII", "^HSI", "000001.SS"]
+
+# Inputs for the expected-range and weekly models
+MODEL_SYMBOLS = ["^VIX3M", "^VXN", "^MOVE", "^TNX", "IEF", "LQD", "QQEW"]
+CONTEXT_SYMBOLS = sorted({s for s, _, _ in GLOBAL_MARKETS} | set(MODEL_SYMBOLS))
+
+# Liquidity, financial conditions and credit from FRED (context + weekly model)
+FRED_EXTRA = {
+    "WALCL": "Fed total assets", "WRESBAL": "Bank reserves at the Fed", "WTREGEN": "Treasury cash (TGA)",
+    "RRPONTSYD": "Overnight reverse repo", "SOFR": "SOFR", "IORB": "Interest on reserves",
+    "NFCI": "Chicago Fed financial conditions", "STLFSI4": "St. Louis Fed stress index",
+    "T10YIE": "10-year breakeven inflation", "THREEFYTP10": "10-year term premium",
+    "BAA10Y": "Baa corporate spread", "T10Y3M": "10Y minus 3M", "ICSA": "Jobless claims",
+}
+
+# CFTC Traders in Financial Futures: E-mini Nasdaq-100
+CFTC_DATASET = "gpe5-46if"
+CFTC_NQ_CODE = "209742"
+
+RESEARCH_RESULTS = "research/results.json"

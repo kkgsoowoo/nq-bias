@@ -49,8 +49,20 @@
       </div>
 
       <p id="summary" class="summary"></p>
+      <p id="score-record" class="record"></p>
       <p id="divergence" class="warn" hidden></p>
       <p id="next-event" class="next-event"></p>
+    </section>
+
+    <section class="block grid2 models">
+      <div class="panel">
+        <h3>Movement risk today <span class="note">tested on 2008 to 2026 data</span></h3>
+        <div id="range-forecast"><p class="dim">Waiting for the next engine run.</p></div>
+      </div>
+      <div class="panel">
+        <h3>Weekly regime <span class="note">tested on 2012 to 2026 data</span></h3>
+        <div id="weekly-regime"><p class="dim">Waiting for the next engine run.</p></div>
+      </div>
     </section>
 
     <section class="block">
@@ -97,6 +109,32 @@
     </section>
 
     <section class="block">
+      <h2>World, liquidity and positioning</h2>
+      <div class="grid2">
+        <div class="panel">
+          <h3>Overnight world tape <span class="note">Asia closes before the New York open</span></h3>
+          <div id="global"></div>
+        </div>
+        <div class="panel">
+          <h3>Liquidity and plumbing <span class="note">Fed and Treasury, weekly</span></h3>
+          <table id="plumbing" class="list"></table>
+          <h4 class="minihead">Financial conditions and credit</h4>
+          <table id="conditions" class="list"></table>
+        </div>
+      </div>
+      <div class="grid2 gap-top">
+        <div class="panel">
+          <h3>Who is long NQ futures <span class="note">CFTC, weekly</span></h3>
+          <div id="positioning"></div>
+        </div>
+        <div class="panel">
+          <h3>Fear &amp; Greed <span class="note">CNN</span></h3>
+          <div id="sentiment"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
       <h2>Context from UNPRICED's screens</h2>
       <div class="grid2">
         <div class="panel">
@@ -132,6 +170,13 @@
       <div class="panel">
         <h3>Semis valuations <span class="note">Nasdaq analyst estimates</span></h3>
         <table id="valuations" class="list"></table>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="panel">
+        <h3>What the backtest says</h3>
+        <div id="research"></div>
       </div>
     </section>
 

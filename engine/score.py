@@ -470,10 +470,27 @@ def main():
         "valuations": valuations_panel(),
         "warnings": warnings,
     }
+    import extras  # noqa: PLC0415
+
+    def dt(frame):
+        f = frame.copy()
+        f.index = pd.to_datetime(f.index)
+        return f
+
+    try:
+        high, low = load_daily("high"), load_daily("low")
+        extra = extras.build(RAW, dt(close), dt(high), dt(low), dt(opens), session_date(now_et), today["nq"])
+    except Exception as exc:  # noqa: BLE001
+        print(f"  ! Extra panels failed ({exc})")
+        extra = {}
+    today.update(extra)
     (OUT / "today.json").write_text(json.dumps(today, indent=1))
+    rf, wr = extra.get("range_forecast") or {}, extra.get("weekly_regime") or {}
     entry = {"date": today["for_date"], "score": today["score"], "label": label,
              "layers": {l["key"]: l["score"] for l in layers},
-             "features": feature_snapshot(layers, factors, sectors, curve, vol_panel, breadth_latest)}
+             "features": feature_snapshot(layers, factors, sectors, curve, vol_panel, breadth_latest),
+             "models": {"expected_range_pct": rf.get("pct"), "movement_risk": rf.get("label"),
+                        "weekly_regime": wr.get("label"), "weekly_score": wr.get("score")}}
     update_history(entry, opens, close, now_et)
     print(f"Bias for {today['for_date']}: {label} ({today['score']})")
     print(f"  {today['summary']}")

@@ -94,6 +94,14 @@
       "why": "Liquidity check. On Nov 30 he noted reserve balances were contracting"
     },
     {
+      "date": "2026-12-11",
+      "time_et": "16:00",
+      "name": "Nasdaq-100 annual reshuffle announced (after the close)",
+      "impact": "medium",
+      "kind": "flows",
+      "why": "Names joining or leaving NQ; J.P. Morgan expects about $83B of trading and possibly Anthropic in, CoreWeave out"
+    },
+    {
       "date": "2026-12-14",
       "time_et": "16:00",
       "name": "Oracle earnings, after the close (expected)",
@@ -110,12 +118,36 @@
       "why": "On Nov 13 a softer PPI gave some rate relief in his read"
     },
     {
+      "date": "2026-12-15",
+      "time_et": "08:30",
+      "name": "Empire State manufacturing survey, December (expected)",
+      "impact": "low",
+      "kind": "data",
+      "why": "First regional survey of the month; watch prices paid"
+    },
+    {
       "date": "2026-12-16",
       "time_et": "08:30",
       "name": "Retail sales, November",
       "impact": "high",
       "kind": "data",
       "why": "Holiday spending; strong data means higher-for-longer rates"
+    },
+    {
+      "date": "2026-12-17",
+      "time_et": "07:00",
+      "name": "Bank of England decision",
+      "impact": "medium",
+      "kind": "global",
+      "why": "Same morning as the ECB; moves global bond yields before the US open"
+    },
+    {
+      "date": "2026-12-17",
+      "time_et": "08:15",
+      "name": "ECB decision (press conference 8:45)",
+      "impact": "medium",
+      "kind": "global",
+      "why": "Euro and Bund yields feed into US 10-year moves"
     },
     {
       "date": "2026-12-17",
@@ -128,6 +160,21 @@
       "date": "2026-12-17",
       "time_et": "08:30",
       "name": "Import and export prices, November",
+      "impact": "low",
+      "kind": "data"
+    },
+    {
+      "date": "2026-12-17",
+      "time_et": "08:30",
+      "name": "Philadelphia Fed manufacturing survey, December (expected)",
+      "impact": "medium",
+      "kind": "data",
+      "why": "Prices-paid and new orders; out at the same time as claims"
+    },
+    {
+      "date": "2026-12-17",
+      "time_et": "11:00",
+      "name": "Kansas City Fed manufacturing survey, December",
       "impact": "low",
       "kind": "data"
     },
@@ -170,6 +217,14 @@
       "impact": "medium",
       "kind": "data",
       "why": "On Nov 20 he cited the 1-year inflation expectations line"
+    },
+    {
+      "date": "2026-12-18",
+      "time_et": "16:00",
+      "name": "Nasdaq-100 reshuffle trades at the close (takes effect Monday)",
+      "impact": "medium",
+      "kind": "flows",
+      "why": "Index funds rebalance into the close on triple-witching day; expect heavy closing volume"
     },
     {
       "date": "2026-12-22",
@@ -507,6 +562,16 @@
       "name": "Chicago PMI, December",
       "when": "Last business days of December at 9:45 AM New York; date not posted yet",
       "why": "He listed it in his Nov 30 read"
+    },
+    {
+      "name": "TSMC November sales",
+      "when": "Around Dec 10, released in Taiwan overnight for you",
+      "why": "The cleanest monthly read on AI chip demand; October sales rose about 60% from a year earlier"
+    },
+    {
+      "name": "Korea exports, early December",
+      "when": "First 10 days around Dec 11, first 20 days around Dec 21, full month Jan 1 (Korea time)",
+      "why": "Chips are nearly half of Korea's exports, an early read on memory and AI demand"
     },
     {
       "name": "Monthly Treasury Statement, November deficit",
