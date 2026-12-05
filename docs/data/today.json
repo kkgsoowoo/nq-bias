@@ -1,13 +1,13 @@
 {
- "generated_at_utc": "2026-12-05T07:48:27+00:00",
+ "generated_at_utc": "2026-12-05T07:54:06+00:00",
  "for_date": "2026-12-07",
  "demo": false,
- "score": -0.44,
+ "score": -0.43,
  "label": "Neutral",
  "agree": 2,
  "layers_scored": 5,
  "divergence": null,
- "summary": "Neutral (-0.44). Best layer for NQ: Rates (+1.03). Worst: Rotation (-1.66). 2 of 5 layers agree.",
+ "summary": "Neutral (-0.43). Best layer for NQ: Rates (+1.03). Worst: Rotation (-1.66). 2 of 5 layers agree.",
  "layers": [
   {
    "key": "rates",
@@ -130,7 +130,7 @@
    "name": "Semis",
    "question": "Is NQ's engine healthy?",
    "weight": 2,
-   "score": -1.21,
+   "score": -1.19,
    "inputs": [
     {
      "name": "SMH vs QQQ",
@@ -151,7 +151,7 @@
     {
      "name": "Nasdaq-100 breadth",
      "good": "more stocks up than down",
-     "change": -10.76,
+     "change": -10.0,
      "unit": "pts",
      "z": -0.6,
      "as_of": "2026-12-04"
@@ -161,10 +161,10 @@
  ],
  "breadth": {
   "date": "2026-12-04",
-  "up": 31,
-  "down": 48,
-  "total": 79,
-  "source": "fallback"
+  "up": 40,
+  "down": 60,
+  "total": 100,
+  "source": "nasdaq"
  },
  "semis": [
   {
@@ -685,11 +685,6 @@
     "change": 8.31
    },
    {
-    "symbol": "BIIB",
-    "rvol": 1.49,
-    "change": -2.18
-   },
-   {
     "symbol": "DXCM",
     "rvol": 1.46,
     "change": 1.37
@@ -720,19 +715,24 @@
     "change": -1.85
    },
    {
+    "symbol": "SNDK",
+    "rvol": 1.22,
+    "change": 1.33
+   },
+   {
     "symbol": "DDOG",
     "rvol": 1.21,
     "change": -2.09
    },
    {
-    "symbol": "CTSH",
-    "rvol": 1.21,
-    "change": 2.04
-   },
-   {
     "symbol": "ADBE",
     "rvol": 1.18,
     "change": 0.36
+   },
+   {
+    "symbol": "CDNS",
+    "rvol": 1.17,
+    "change": -4.44
    }
   ],
   "read": "Volume is mostly normal: no sign of forced buying or selling",
@@ -741,96 +741,111 @@
  "valuations": [
   {
    "symbol": "NVDA",
-   "name": null,
-   "forward_pe": null,
-   "ev_sales": null
+   "forward_pe": 14.4,
+   "forward_label": "2027 Estimates",
+   "trailing_pe": 30.3,
+   "peg": 1.03
   },
   {
    "symbol": "AVGO",
-   "name": null,
-   "forward_pe": null,
-   "ev_sales": null
+   "forward_pe": 31.1,
+   "forward_label": "2026 Estimates",
+   "trailing_pe": 56.3,
+   "peg": 0.0
   },
   {
    "symbol": "AMD",
-   "name": null,
-   "forward_pe": null,
-   "ev_sales": null
+   "forward_pe": 65.0,
+   "forward_label": "2026 Estimates",
+   "trailing_pe": 137.8,
+   "peg": 4.34
   },
   {
    "symbol": "MU",
-   "name": null,
-   "forward_pe": null,
-   "ev_sales": null
+   "forward_pe": 4.2,
+   "forward_label": "2027 Estimates",
+   "trailing_pe": 9.7,
+   "peg": 0.13
   },
   {
    "symbol": "TSM",
-   "name": null,
-   "forward_pe": null,
-   "ev_sales": null
+   "forward_pe": 20.6,
+   "forward_label": "2026 Estimates",
+   "trailing_pe": 33.7,
+   "peg": 0.71
   },
   {
    "symbol": "ASML",
-   "name": null,
-   "forward_pe": null,
-   "ev_sales": null
+   "forward_pe": 28.6,
+   "forward_label": "2026 Estimates",
+   "trailing_pe": 47.3,
+   "peg": 0.55
   },
   {
    "symbol": "AMAT",
-   "name": null,
-   "forward_pe": null,
-   "ev_sales": null
+   "forward_pe": 16.9,
+   "forward_label": "2027 Estimates",
+   "trailing_pe": 24.9,
+   "peg": 0.62
   },
   {
    "symbol": "LRCX",
-   "name": null,
-   "forward_pe": null,
-   "ev_sales": null
+   "forward_pe": 20.4,
+   "forward_label": "2027 Estimates",
+   "trailing_pe": 33.8,
+   "peg": 0.73
   },
   {
    "symbol": "KLAC",
-   "name": null,
-   "forward_pe": null,
-   "ev_sales": null
+   "forward_pe": 25.4,
+   "forward_label": "2027 Estimates",
+   "trailing_pe": 38.7,
+   "peg": 1.19
   },
   {
    "symbol": "INTC",
-   "name": null,
-   "forward_pe": null,
-   "ev_sales": null
+   "forward_pe": 55.2,
+   "forward_label": "2026 Estimates",
+   "trailing_pe": -487.2,
+   "peg": 6.13
   },
   {
    "symbol": "ARM",
-   "name": null,
-   "forward_pe": null,
-   "ev_sales": null
+   "forward_pe": 144.0,
+   "forward_label": "2027 Estimates",
+   "trailing_pe": 187.6,
+   "peg": 4.62
   },
   {
    "symbol": "QCOM",
-   "name": null,
-   "forward_pe": null,
-   "ev_sales": null
+   "forward_pe": 24.0,
+   "forward_label": "2027 Estimates",
+   "trailing_pe": 20.9,
+   "peg": 1.9
   },
   {
    "symbol": "MRVL",
-   "name": null,
-   "forward_pe": null,
-   "ev_sales": null
+   "forward_pe": 50.0,
+   "forward_label": "2027 Estimates",
+   "trailing_pe": 70.3,
+   "peg": 4.54
   },
   {
    "symbol": "TXN",
-   "name": null,
-   "forward_pe": null,
-   "ev_sales": null
+   "forward_pe": 31.1,
+   "forward_label": "2026 Estimates",
+   "trailing_pe": 51.8,
+   "peg": 1.37
   },
   {
    "symbol": "ADI",
-   "name": null,
-   "forward_pe": null,
-   "ev_sales": null
+   "forward_pe": 20.4,
+   "forward_label": "2027 Estimates",
+   "trailing_pe": 26.8,
+   "peg": 0.82
   }
  ],
  "warnings": [
-  "Breadth uses a partial Nasdaq-100 list (Wikipedia was unreachable)"
+  "No data downloaded for RKLB"
  ]
 }
