@@ -1,14 +1,14 @@
 [
  {
   "date": "2026-12-07",
-  "score": -0.43,
+  "score": -0.44,
   "label": "Neutral",
   "layers": {
    "rates": 1.03,
    "inflation": 0.6,
    "systemic": -0.19,
    "rotation": -1.66,
-   "semis": -1.19
+   "semis": -1.2
   },
   "features": {
    "rates:10Y note futures:move": 0.35,
@@ -39,9 +39,9 @@
    "semis:SMH vs QQQ:z": -1.5,
    "semis:Chip leaders (NVDA, AVGO, AMD, MU, TSM):move": -6.56,
    "semis:Chip leaders (NVDA, AVGO, AMD, MU, TSM):z": -1.5,
-   "semis:Nasdaq-100 breadth:move": -10.0,
+   "semis:Nasdaq-100 breadth:move": -10.4,
    "semis:Nasdaq-100 breadth:z": -0.6,
-   "layer:semis": -1.19,
+   "layer:semis": -1.2,
    "factor:IWD:1D": 1.3,
    "factor:IWD:1M": 2.02,
    "factor:IWF:1D": -1.3,
@@ -92,7 +92,7 @@
    "curve:3m10y": 0.74,
    "volume:ndx_heavy_down": 1,
    "volume:ndx_heavy_up": 1,
-   "breadth:up_share": 40.0
+   "breadth:up_share": 39.6
   }
  }
 ]

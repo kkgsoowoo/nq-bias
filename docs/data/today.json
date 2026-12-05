@@ -1,13 +1,13 @@
 {
- "generated_at_utc": "2026-12-05T07:54:06+00:00",
+ "generated_at_utc": "2026-12-05T08:07:06+00:00",
  "for_date": "2026-12-07",
  "demo": false,
- "score": -0.43,
+ "score": -0.44,
  "label": "Neutral",
  "agree": 2,
  "layers_scored": 5,
  "divergence": null,
- "summary": "Neutral (-0.43). Best layer for NQ: Rates (+1.03). Worst: Rotation (-1.66). 2 of 5 layers agree.",
+ "summary": "Neutral (-0.44). Best layer for NQ: Rates (+1.03). Worst: Rotation (-1.66). 2 of 5 layers agree.",
  "layers": [
   {
    "key": "rates",
@@ -130,7 +130,7 @@
    "name": "Semis",
    "question": "Is NQ's engine healthy?",
    "weight": 2,
-   "score": -1.19,
+   "score": -1.2,
    "inputs": [
     {
      "name": "SMH vs QQQ",
@@ -151,7 +151,7 @@
     {
      "name": "Nasdaq-100 breadth",
      "good": "more stocks up than down",
-     "change": -10.0,
+     "change": -10.4,
      "unit": "pts",
      "z": -0.6,
      "as_of": "2026-12-04"
@@ -162,8 +162,8 @@
  "breadth": {
   "date": "2026-12-04",
   "up": 40,
-  "down": 60,
-  "total": 100,
+  "down": 61,
+  "total": 101,
   "source": "nasdaq"
  },
  "semis": [
@@ -244,35 +244,40 @@
    "name": "2-year Treasury yield",
    "value": 4.86,
    "as_of": "2026-12-03",
-   "change_bp": 0.0
+   "change_bp": 0.0,
+   "stale": false
   },
   {
    "id": "DGS10",
    "name": "10-year Treasury yield",
    "value": 5.08,
    "as_of": "2026-12-03",
-   "change_bp": 1.0
+   "change_bp": 1.0,
+   "stale": false
   },
   {
    "id": "DFII10",
    "name": "10-year real yield (TIPS)",
    "value": 2.95,
    "as_of": "2026-12-03",
-   "change_bp": 4.0
+   "change_bp": 4.0,
+   "stale": false
   },
   {
    "id": "T10Y2Y",
    "name": "10Y minus 2Y",
    "value": 0.22,
    "as_of": "2026-12-04",
-   "change_bp": 0.0
+   "change_bp": 0.0,
+   "stale": false
   },
   {
    "id": "BAMLH0A0HYM2",
    "name": "High-yield credit spread",
    "value": 2.74,
    "as_of": "2026-05-31",
-   "change_bp": -38.0
+   "change_bp": -38.0,
+   "stale": true
   }
  ],
  "nq": {
@@ -281,7 +286,7 @@
   "prior_rth_date": "2026-12-03",
   "prior_rth_high": 27792.75,
   "prior_rth_low": 27295.25,
-  "prior_rth_close": 27652.25,
+  "prior_rth_close": 27652.75,
   "overnight_high": 27737.0,
   "overnight_low": 26931.25
  },
@@ -846,6 +851,6 @@
   }
  ],
  "warnings": [
-  "No data downloaded for RKLB"
+  "FRED's High-yield credit spread stopped updating on 2026-05-31; shown greyed out"
  ]
 }
