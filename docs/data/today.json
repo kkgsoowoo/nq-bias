@@ -1,13 +1,13 @@
 {
- "generated_at_utc": "2026-12-05T09:05:48+00:00",
+ "generated_at_utc": "2026-12-05T09:13:48+00:00",
  "for_date": "2026-12-07",
  "demo": false,
- "score": -0.42,
+ "score": -0.43,
  "label": "Neutral",
  "agree": 2,
  "layers_scored": 5,
  "divergence": null,
- "summary": "Neutral (-0.42). Best layer for NQ: Rates (+1.03). Worst: Rotation (-1.66). 2 of 5 layers agree.",
+ "summary": "Neutral (-0.43). Best layer for NQ: Rates (+1.03). Worst: Rotation (-1.66). 2 of 5 layers agree.",
  "layers": [
   {
    "key": "rates",
@@ -130,7 +130,7 @@
    "name": "Semis",
    "question": "Is NQ's engine healthy?",
    "weight": 2,
-   "score": -1.16,
+   "score": -1.17,
    "inputs": [
     {
      "name": "SMH vs QQQ",
@@ -151,7 +151,7 @@
     {
      "name": "Nasdaq-100 breadth",
      "good": "more stocks up than down",
-     "change": -10.0,
+     "change": -10.4,
      "unit": "pts",
      "z": -0.5,
      "as_of": "2026-12-04"
@@ -162,8 +162,8 @@
  "breadth": {
   "date": "2026-12-04",
   "up": 40,
-  "down": 60,
-  "total": 100,
+  "down": 61,
+  "total": 101,
   "source": "nasdaq"
  },
  "semis": [
@@ -286,7 +286,7 @@
   "prior_rth_date": "2026-12-04",
   "prior_rth_high": 27306.75,
   "prior_rth_low": 26818.75,
-  "prior_rth_close": 26924.5
+  "prior_rth_close": 26924.25
  },
  "factors": [
   {
@@ -510,16 +510,6 @@
    "1M": 3.37,
    "3M": 7.06,
    "1Y": 4.21
-  },
-  {
-   "symbol": "XLU",
-   "name": "Utilities",
-   "as_of": "2026-12-04",
-   "1D": 0.96,
-   "1W": 1.59,
-   "1M": 6.89,
-   "3M": 9.08,
-   "1Y": -3.33
   }
  ],
  "yield_curve": [
@@ -849,17 +839,17 @@
   }
  ],
  "warnings": [
-  "No data downloaded for BKR"
+  "No data downloaded for XLU"
  ],
  "range_forecast": {
   "session_date": "2026-12-07",
   "label": "normal",
-  "pct": 1.61,
+  "pct": 1.62,
   "pct_low": 1.03,
-  "pct_high": 2.67,
-  "points": 434.0,
-  "points_low": 277.0,
-  "points_high": 718.0,
+  "pct_high": 2.68,
+  "points": 435.0,
+  "points_low": 278.0,
+  "points_high": 720.0,
   "ref_price": 26925.0,
   "inputs": {
    "VIX": 21.67,
@@ -1244,8 +1234,8 @@
    "symbol": "BTC-USD",
    "name": "Bitcoin",
    "group": "Crypto",
-   "last": 45012.88,
-   "change": -0.76,
+   "last": 45032.84,
+   "change": -0.72,
    "as_of": "2026-12-05",
    "today": false
   }
@@ -1355,5 +1345,121 @@
    "up_share": 0.51294
   },
   "report_url": "https://github.com/kkgsoowoo/nq-bias/blob/main/research/REPORT.md"
+ },
+ "unpriced_lens": {
+  "items": [
+   {
+    "key": "ten_year",
+    "title": "The 10-year against his 5% line",
+    "state": "bearish",
+    "evidence": "10-year 5.08% (Dec 3)",
+    "logic": "He treats 5% on the 10-year as the key threshold; above it, long-duration tech carries the most pressure.",
+    "read": "Nov 30"
+   },
+   {
+    "key": "real_yield",
+    "title": "Real yields",
+    "state": "bearish",
+    "evidence": "10-year real yield 2.95%, +4 bp on the day (Dec 3)",
+    "logic": "A real yield around 2.7% and up is the valuation pressure he cites for NQ over ES.",
+    "read": "Nov 30, Dec 1"
+   },
+   {
+    "key": "rates_vs_stocks",
+    "title": "Stocks versus the 2-year",
+    "state": "bearish",
+    "evidence": "QQQ -2.64% while 10-year note futures rose +0.35% (yields down)",
+    "logic": "Yields falling while stocks fall is defensive positioning, not bullish rates relief.",
+    "read": "Nov 23, Nov 25"
+   },
+   {
+    "key": "leadership",
+    "title": "Leadership and breadth of the rally",
+    "state": "bearish",
+    "evidence": "QQQ -2.64%, SPY -1.50%, RSP -0.07%, IWM -0.33%",
+    "logic": "NQ lagging ES (or the Dow) is a leadership warning: money is leaving tech first.",
+    "read": "Dec 2, Dec 3"
+   },
+   {
+    "key": "semis",
+    "title": "Semis, NQ's engine",
+    "state": "bearish",
+    "evidence": "SMH -6.05% vs QQQ -2.64% on the day; +0.17% vs +0.53% over 5 days",
+    "logic": "Semis lead NQ; semis momentum fading is his early reversal tell.",
+    "read": "Nov 30, Dec 3"
+   },
+   {
+    "key": "breadth_volume",
+    "title": "Breadth with volume",
+    "state": "neutral",
+    "evidence": "Nasdaq-100 40 up, 61 down; heavy-volume names 1 up, 1 down",
+    "logic": "Breadth only counts when volume backs it; holiday-volume rallies count for less.",
+    "read": "Nov 30"
+   },
+   {
+    "key": "credit",
+    "title": "Credit and AI financing",
+    "state": "neutral",
+    "evidence": "High-yield spread 3.48%, +0 bp on the day (Dec 3)",
+    "logic": "Credit is his system check: widening spreads or stress in AI-linked borrowers threaten AI capex.",
+    "read": "Nov 23, Nov 25"
+   },
+   {
+    "key": "fed",
+    "title": "The Fed path",
+    "state": "bearish",
+    "evidence": "Next FOMC Dec 9: 25 bp hike at 95% (Dec 4)",
+    "logic": "With a hike all but certain, the risk he flags is hawkish guidance for 2027, not the hike itself.",
+    "read": "Nov 25, Dec 2"
+   },
+   {
+    "key": "liquidity",
+    "title": "Liquidity",
+    "state": "bearish",
+    "evidence": "Bank reserves $2,905bn, down $25bn over 4 weeks",
+    "logic": "He counts contracting reserves (and a strong dollar) as a liquidity headwind.",
+    "read": "Nov 30"
+   },
+   {
+    "key": "dollar",
+    "title": "The dollar",
+    "state": "bearish",
+    "evidence": "Dollar index +0.86% over 5 days",
+    "logic": "A strong dollar tightens global conditions and weighs on NQ.",
+    "read": "Nov 23, Nov 30"
+   },
+   {
+    "key": "asia",
+    "title": "Asia's chip markets",
+    "state": "bearish",
+    "evidence": "Korea and Taiwan average -3.79% (last session)",
+    "logic": "Korea and Taiwan are the chip supply chain; a split or a selloff there is part of his overnight read.",
+    "read": "Nov 23"
+   },
+   {
+    "key": "sentiment",
+    "title": "Sentiment and squeeze risk",
+    "state": "neutral",
+    "evidence": "Fear & Greed 40 (fear)",
+    "logic": "Extreme fear (around 20) means squeeze risk for shorts even in a bearish regime; extreme greed means complacency.",
+    "read": "Nov 20"
+   },
+   {
+    "key": "catalyst",
+    "title": "On today's calendar",
+    "state": "watch",
+    "evidence": "3-year note auction at 13:00 New York",
+    "logic": "Warm-up for the 10-year auction; weak demand lifts yields.",
+    "read": null
+   }
+  ],
+  "tally": {
+   "bearish": 9,
+   "bullish": 0,
+   "neutral": 3,
+   "watch": 1
+  },
+  "lean": "bearish",
+  "session_date": "2026-12-07"
  }
 }
