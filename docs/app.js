@@ -1,7 +1,7 @@
 // NQ Bias website: reads data/today.json, data/history.json and data/events.json.
 // All event times are stored in New York time and shown in your computer's local time.
 
-const $ = (id) => document.getElementById(id);
+const $ = (id) => document.getElementById(id) || document.createElement("div");  // missing panels are skipped
 let EVENTS = null;
 let CAL = [];
 let CAL_RANGE = "week";
@@ -414,7 +414,7 @@ function renderWorld(t) {
 
 function renderHistory(rows) {
   const recent = rows.slice().reverse().slice(0, 30);
-  document.querySelector("#history tbody").innerHTML = recent.map((h) => `
+  (document.querySelector("#history tbody") || document.createElement("tbody")).innerHTML = recent.map((h) => `
     <tr>
       <td>${h.date}</td>
       <td class="num ${cls(h.score)}">${sign(h.score)}</td>
