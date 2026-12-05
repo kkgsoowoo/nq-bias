@@ -1,0 +1,236 @@
+{
+  "_about": "Message-by-message notes on UNPRICED's reads, taken from every screenshot Aryan uploaded (Nov 6 to Dec 3, 2026). Paraphrased paragraph by paragraph, keeping his numbers, sources, conditions, levels, trades and what he said he was watching. Times are New York.",
+  "messages": [
+    {
+      "when": "2026-11-06", "where": "TikTok reply (as creator)",
+      "paragraphs": [
+        "Asked whether it is all about macro: no. Macro and world events are the catalyst. Many drivers of the previous day's crash went unnoticed, such as deleveraging across several hedge funds and the Fear & Greed index. Reading macro and global markets is valuable, but only a small piece of the puzzle."
+      ]
+    },
+    {
+      "when": "2026-11-09 17:51", "where": "Discord, to a member",
+      "paragraphs": [
+        "New congressional pressure for AI-chip export limits to China, plus the President saying the FBI is examining allegations involving Nvidia's CEO, strengthens NQ's company-specific downside case. Neither proves wrongdoing nor means legislation passed.",
+        "Expects a selloff that night or that week and hopes this is another catalyst lower.",
+        "Context paragraph: the market is weighing what congressional scrutiny means for Nvidia's international revenue, export restrictions, regulatory exposure and earnings; Reuters and AP report open questions about prior testimony and enforcement. He labels them allegations and regulatory questions, not findings. Export policy matters beyond Nvidia: memory, advanced manufacturing, equipment and AI infrastructure."
+      ],
+      "bias": "bearish"
+    },
+    {
+      "when": "2026-11-11 08:56", "where": "Discord, to a member",
+      "paragraphs": [
+        "Still bearish and holding the thesis until proven wrong macroeconomically.",
+        "October CPI (headline +0.4% m/m, core +0.3%, both above expectations) was genuinely bad for equities because it landed on a market already facing high yields, hawkish Fed expectations and doubts about AI financing. Higher expected rates raise discount rates, constrain borrowing and make expensive tech valuations harder to justify; NQ is most exposed because so much of its value rests on future earnings.",
+        "Yet Nasdaq-100 futures were up about 1.9% vs S&P futures +0.86% at 6:39 AM (Reuters). The catalyst was company-specific: CoreWeave beat, raised guidance and showed AI demand. That helps the earnings story but does not reverse the inflation surprise, change the Fed or fix AI financing; CoreWeave itself reported $846M of quarterly net interest expense. A disconnect worth monitoring: the market rewards AI demand while discounting the restrictive conditions that demand must be financed under.",
+        "Could this be positioning before another decline? Yes, but separate two mechanisms. A classic relief or short-covering rally inside a broader correction can be surprisingly large when earnings arrive, without any macro improvement; that alone does not prove institutions are setting up to sell higher.",
+        "It is Veterans Day: stocks trade but the bond market is closed, so there is no continuous Treasury confirmation of the equity rally.",
+        "After the previous day's inflation-driven Treasury selloff, Thursday's bond reopening may reveal more than today's equity strength. Tech rising while yields stay high = the market is willing to look past tighter conditions. Yields rising again with tech leadership fading = a temporary recovery. Test for the next two sessions: genuine sustained buying vs a rally that fails once rate price discovery resumes. Watch the cash session, Thursday's Treasuries and Friday's PPI."
+      ],
+      "bias": "bearish daily and weekly", "watching": ["Thursday Treasury reopening", "Friday PPI", "cash-session follow-through"]
+    },
+    {
+      "when": "2026-11-12 14:23", "where": "Discord, to a member",
+      "paragraphs": [
+        "October Monthly Treasury Statement (2:00 PM): $404B deficit, $120B or 42% larger than a year earlier; receipts -9%, outlays +12%, gross interest expense $115B. Calendar effects and unusual prior-year receipts complicate it; calendar-adjusted deficit $285B. Notes Reuters published at 2:01 PM, after his previous cutoff."
+      ],
+      "theme": "fiscal pressure on the long end"
+    },
+    {
+      "when": "2026-11-13 10:09", "where": "Discord, to a member",
+      "paragraphs": [
+        "Treasury Secretary Bessent says Treasury has favored restricting Singapore-based Megaspeed (an Nvidia-linked cloud company) for months. That strengthens NQ-specific regulatory downside risk even though the morning's softer PPI eased rate pressure.",
+        "Bessent backed adding Megaspeed to the Entity List, questioned Nvidia's customer vetting and said existing export controls should be enforced (Reuters 9:17 AM; exact interview time unverified). Importantly, no new Entity List designation, sanctions order or export ban was announced."
+      ],
+      "trade": "Short 6 ES at 7,651.25 (open about +$67,000 later)", "bias": "bearish"
+    },
+    {
+      "when": "2026-11-14/15", "where": "Weekly outlook for Nov 16-20",
+      "paragraphs": [
+        "The week opens with a conflict between resilient growth and increasingly restrictive financial conditions: inflation persistent across components, yields repriced sharply higher, the market moving toward more Fed tightening. The AI cycle still produces revenue and capex, but its financing needs are becoming a financial-stability concern.",
+        "Central question: can earnings growth keep offsetting higher discount rates and financing costs? It matters most for NQ, concentrated in tech whose valuations depend on long-term earnings expectations, real yields and investment demand; ES is more diversified (energy, financials, industrials, consumer).",
+        "Evidence is mixed, not uniformly bearish: Nasdaq Composite -0.91% on Friday Nov 13 vs S&P -0.40%.",
+        "Primary thesis: high real yields, persistent inflation and AI concentration make NQ more vulnerable than ES to another leg down. The opposing case is substantial: strong growth, resilient tech investment, narrowing aggregate credit spreads and improving oil supply could support a recovery or an upside squeeze. A renewed selloff is not inevitable.",
+        "Inflation, beyond one surprise: October CPI headline +0.4% m/m (September 0.6%), core +0.3% for the third straight month; headline beat about 0.3% consensus, core beat about 0.2%. The market reaction fits investors revising how restrictive policy must be.",
+        "The problem for risk assets: the economy is strong enough to support more tightening expectations. Investors are repricing the policy path through 2027, the real compensation needed to hold Treasuries, and the cost of financing ordinary business and the AI build-out.",
+        "Treasury data Nov 6 to Nov 13: 2-year 4.51% to 4.88% (+37 bp), 10-year 4.86% to 5.15% (+29 bp), 30-year 5.26% to 5.47% (+21 bp); 2s10s narrowed from about 35 to 27 bp. Front-end and intermediate policy expectations drove the selloff, not just the long end.",
+        "Headlines he showed: Fed Chair Warsh on superintelligence risks; Nvidia's board not considering bringing Huang back as CEO amid a national security investigation; Fitch expecting tight financing conditions to hurt sectors like housing; tech selling ahead of Nvidia earnings and Anthropic's debut.",
+        "Short line: 'Tonight at 8PM they drive it lower.'"
+      ],
+      "bias": "bearish weekly for NQ, with a substantial opposing case"
+    },
+    {
+      "when": "2026-11-19 09:51", "where": "Discord, to a member",
+      "paragraphs": [
+        "Weaker new orders, high input-price pressure and Fed Governor Jefferson's view that AI investment is inflationary together suggest AI infrastructure spending keeps rates restrictive even as parts of the economy soften. That is valuation pressure on long-duration tech."
+      ]
+    },
+    {
+      "when": "2026-11-19 (day)", "where": "Discord",
+      "paragraphs": [
+        "Worse than Nvidia falling after good earnings: investors seem unwilling to hold broad equity exposure despite favorable company news.",
+        "The Philadelphia Fed survey was weak vs expectations: new orders slipped into slight contraction while input-price increases spread. Claims remain low, so there is no broad labor-market collapse."
+      ]
+    },
+    {
+      "when": "2026-11-19 18:28", "where": "Discord, to a member",
+      "paragraphs": [
+        "Leading scenario: continued volatility overnight, then a possible relief bounce Friday Nov 20, but he favors sellers regaining control of NQ unless a recovery is broad and sustained. The session materially strengthened the bearish macro thesis.",
+        "Most bearish development: the AI-driven opening rally failed. Anthropic's record IPO drew strong demand but gave back much of its gain while the broad market sold off. The S&P 500 fell for a sixth straight session and weakness spread well beyond tech."
+      ],
+      "bias": "bearish"
+    },
+    {
+      "when": "2026-11-20 08:55", "where": "Discord, to a member",
+      "paragraphs": [
+        "Large-cap funds took in $31.7B in the reporting week (Reuters), so broad fund demand persisted before Thursday's drop. The case for a sustained market-wide redemption cycle is less conclusive than price action alone suggests."
+      ]
+    },
+    {
+      "when": "2026-11-20 (morning read)", "where": "Discord",
+      "paragraphs": [
+        "Friday's monthly options expiry deserves attention after such a big weekly drop. Expiring contracts and hedge changes can amplify or dampen moves, but without verified dealer positioning he won't assign a direction.",
+        "Risk of further downside over the next several sessions has risen. The strongest warning: favorable AI news keeps failing to produce sustained broad strength; Nvidia's earnings and Anthropic's IPO were big positives and selling continued.",
+        "University of Michigan final November (10:00 AM, interviews Oct 20 to Nov 16): 1-year inflation expectations fell a full point from October's 4.7%; long-run eased from 3.5%. These are household expectations, not observed inflation or confirmed Fed pricing.",
+        "Lower inflation expectations could ease policy-rate pressure and support long-duration tech, but sustained improvement needs renewed confidence in AI earnings and semis leadership.",
+        "Conclusion: daily defensive/bearish bias retained; cautious bearish weekly unchanged. Movement risk very high; downside directional confidence moderate; forward timing certainty low."
+      ],
+      "bias": "daily defensive/bearish, weekly cautious bearish"
+    },
+    {
+      "when": "2026-11-20 10:02", "where": "Discord, to a member",
+      "paragraphs": [
+        "Needs ES below 7,185 and NQ below 25,376 to keep moving lower. If those don't break with volume and aggression, expect longs to pick up again.",
+        "Wants net puts rising across in-the-money, out-of-the-money and at-the-money strikes for a bearish move. Right now OTM is bullish, ATM equal, ITM leaning bearish, so he needs a surge. SPY is bullish in all sectors of net drift. Update: OTM just increased with a tilt of -100%."
+      ],
+      "levels": {"ES": 7185, "NQ": 25376},
+      "trade": "Short 6 ES at 7,210.75 (ES fell to 6,981.50, -3.02%); short 5 NQ with a buy stop at 25,439.75",
+      "tools": ["options net-drift flow by moneyness", "Discord level bot ('NQ LEVEL', Model F zones such as 25,754.25 and ES 7,204.00 / 7,199.25, marked unverified)"],
+      "headline_that_hit": "1:28 PM on X: Pentagon calls Anthropic a supply chain risk; ES slid from about 7,200 toward 7,020."
+    },
+    {
+      "when": "2026-11-20", "where": "TikTok",
+      "paragraphs": [
+        "Shows the ES short and CNN Fear & Greed at 20 (extreme fear), with 'BUY' drawn at extreme fear and 'SELL' at extreme greed: he reads the gauge as contrarian at the extremes."
+      ]
+    },
+    {
+      "when": "2026-11-23 09:41", "where": "Discord",
+      "paragraphs": [
+        "Global macro is mixed rather than decisively bullish: firm dollar, energy prices feeding inflation expectations, high gold signaling uncertainty.",
+        "Taiwan +2.4% but KOSPI -3.3%: global semis sentiment hasn't stabilized uniformly. Europe modestly better, Japan closed for a holiday. The recovery is concentrated, not a synchronized rise in global risk appetite.",
+        "For the session, the November flash manufacturing and services PMIs at 9:45 AM are the most important immediate catalyst (manufacturing expected about 54.5)."
+      ],
+      "trade": "Short 20 ES at 7,294.75 (open about +$136,700 later)"
+    },
+    {
+      "when": "2026-11-23 18:10", "where": "Discord",
+      "paragraphs": [
+        "Corporate credit remains a major concern: high-yield spreads widened from about 3.52% to 3.76% on Friday, and investment-grade and lower-rated spreads also deteriorated. Monday's rally may have lifted sentiment, but there is no verified evidence that credit has stabilized.",
+        "This matters for the AI cycle: hyperscalers, data-center operators and infrastructure providers are committing enormous capital to long-horizon projects. Nvidia's earnings show demand for AI compute, but can the wider ecosystem earn enough to justify its growing financing needs?",
+        "A primary concern is the gap between equity strength and rates: despite Monday's aggressive rally, the 2-year rose about 7.4 bp to 4.69%, the 10-year neared 4.94% and the dollar index firmed toward 104.31. Investors are rebuilding equity exposure without lowering expectations for restrictive policy.",
+        "NY Fed President Williams said inflation remains elevated and more tightening may be needed.",
+        "Flash PMIs show growth moderating (composite 55.9 to 54.6, manufacturing 54.5, services 54.7); still expanding, but persistent pricing pressure and resilient employment lower the odds of easing."
+      ]
+    },
+    {
+      "when": "2026-11-24 08:49", "where": "Discord, to a member",
+      "paragraphs": [
+        "Cautious, slightly bearish on NQ and neutral-to-bearish on ES as Monday's aggressive tech recovery loses momentum. At 7:04 AM Nasdaq futures -1.64%, S&P -0.85%; Nvidia down more than 5% premarket despite strong Asia.",
+        "Core concern: persistent inflation, restrictive Fed policy and high financing costs, with the 10-year near 4.92% and another December hike priced.",
+        "The 10:00 AM consumer confidence could move growth expectations, but he puts much more weight on Wednesday's PCE, which could set the next meaningful shift in policy expectations.",
+        "The macro backdrop stays restrictive; without stabilizing yields and renewed semis participation he favors consolidation or a downside retracement over an immediate continuation of Monday's rally.",
+        "Drew two scenario paths on the ES chart: a bounce to about 7,240 then a slide to about 7,100, or a flush to about 7,080 then a sharp snap back. Either could play out."
+      ],
+      "trade": "Short 10 ES at 7,293.25 with the buy stop moved to 7,285.00 (profit locked)"
+    },
+    {
+      "when": "2026-11-24 10:03", "where": "Discord, to a member",
+      "paragraphs": [
+        "A break of the 360s (NQ 26,360) with a surge of volume would make him bearish for the rest of the day.",
+        "Waiting for in-the-money flow to flip bearish too, which would be big confirmation; at-the-money and out-of-the-money flow are already bearish."
+      ],
+      "levels": {"NQ": 26360},
+      "trade": "Buy stop for 7 NQ at 26,450.50"
+    },
+    {
+      "when": "2026-11-24 18:04", "where": "Discord, to a member",
+      "paragraphs": [
+        "Cautious, slightly bearish into Wednesday: Monday's aggressive tech recovery is losing momentum. Nasdaq -1.48%, S&P -0.50%, semis about -7.9%, Dow +0.85%: rotation away from AI names, not uniform weakness.",
+        "Consumer confidence jumped from 91.9 to 103.3: more resilience, but less urgency for Fed easing.",
+        "Main concerns: persistent inflation, high financing costs, uncertain AI infrastructure returns and renewed tariff risk. Markets price about a 97% chance of a December hike, so the 8:30 AM PCE matters most: cooler could fuel a substantial NQ recovery; hotter could reinforce restrictive expectations and renew selling. Bias stays cautious until inflation data confirm direction."
+      ]
+    },
+    {
+      "when": "2026-11-25 09:00", "where": "Discord, to a member",
+      "paragraphs": [
+        "Bearish macro outlook for NQ and cautious-to-bearish for ES after the releases. October PCE headline +0.3% m/m and 3.8% y/y; core +0.3% m/m and 3.3% y/y vs 3.2% consensus. More important, Q3 GDP was revised up from 3.4% to 4.3% (about 3.5% expected), and claims fell to 189k (200k expected). An exceptionally resilient economy with inflation well above target; growth helps earnings but removes urgency to ease. Main worry: a shift to a persistent higher-for-longer regime that pressures valuations, especially tech.",
+        "Fed policy is the most important structural headwind. With fed funds at 3.75%-4.00%, futures already priced about 97% for a 25 bp December hike before the data; strong GDP and sticky core inflation suggest restriction lasts longer.",
+        "Key divergence: the 10-year fell toward about 4.85% as investors sought safety despite inflation. Falling yields alongside falling equities warns that growth fears, AI investment sustainability and risk premiums outweigh the valuation boost of lower rates. If yields keep falling while NQ stays under pressure, read it as defensive positioning, not easier financial conditions.",
+        "Biggest concern: the disconnect between AI earnings and confidence in AI infrastructure financing. Despite Nvidia's strong results and Monday's rally after Huang's reinstatement, tech resumed selling. Dell raised revenue and profit guidance for the third time this year yet fell about 7% premarket: strong revenue growth no longer justifies premium valuations when capex, financing and returns are uncertain. Reuters: CoreWeave's 2031 bonds near 18% yield and record CDS spreads for several tech firms = financial pressure inside parts of the AI ecosystem, not a systemic credit crisis. Persistent financing stress could cut infrastructure spending, weaken semiconductor demand and compress NQ valuations.",
+        "Trade policy: proposed additional tariffs on 14 partners (China, EU, Japan, South Korea, Taiwan) after a Section 301 excess-capacity probe. Still proposals, but they add uncertainty to inflation expectations, supply chains, margins and trade ties. Semis are most exposed through US-Asia production networks; tariffs raise input costs and add inflation, which complicates the Fed: strong growth plus trade-driven price rises could justify restriction even as markets weaken. He watches the dollar, Treasury yields and international semiconductor stocks to confirm the worry is spreading beyond US tech.",
+        "Overnight reaction decisively negative: at about 8:34 AM Reuters had Nasdaq-100 futures -3.11% and S&P futures -2.08%; Nvidia, AMD and Micron weak premarket. NQ's underperformance fits the thesis (financing costs, uncertain investment returns, institutional risk appetite); ES is vulnerable but more defensive by composition.",
+        "Cash-session plan: bearish continuation in NQ and moderately bearish ES, provided the opening weakness is confirmed by deteriorating breadth and continued semis underperformance. Do not assume a gap lower means uninterrupted selling: a sustained semis recovery, better credit and stabilizing yields could produce a significant intraday reversal."
+      ],
+      "trade": "Short 3 NQ at 26,491, buy stop trailed to 26,402.50; NQ fell to about 25,164 (-1,115.50, -4.25%)"
+    },
+    {
+      "when": "2026-11-30 08:42", "where": "Discord",
+      "paragraphs": [
+        "Main concern: is the tech recovery sustainable? Friday had 94 Nasdaq advancers vs 7 decliners (Micron +7.60%, Marvell +7.34%, Sandisk +15.96%), but mostly on below-average volume, partly because of the holiday-shortened session.",
+        "Since Oct 1: SMH -28.77%, XLK -19.04%, QQQ -12.27% while staples +15.37% and utilities +10.21%: a broad rotation from tech toward defense, though consumer discretionary strength says it isn't purely defensive. Wants stronger participation in the full session before calling it more than a relief rally.",
+        "The divergence between equities and financial conditions is what interests him: tech, discretionary and semis lead, yet high-yield spreads are 377 bp, CCC spreads 1,417 bp and the 10-year real yield a restrictive 2.73%. This is a recovery in risk appetite, not in macro fundamentals. Shrinking Fed reserve balances, a high dollar and rising short-term yields don't confirm a sustained liquidity-driven rally.",
+        "Monitoring month-end rebalancing, which can bring large non-fundamental flows, especially into the closing auction. Chicago PMI at 9:45 AM and Dallas Fed manufacturing at 10:30 AM: stronger data would reinforce hawkish expectations and pressure NQ.",
+        "Core worry: equities rising while the cost of capital rises. Until yields compress, volatility falls and credit improves, he treats the rally as a tactical recovery inside a vulnerable macro backdrop, not a confirmed structural bullish reversal.",
+        "'The catalyst will be the manufacturing data, the key threshold is the US10Y going to 5%.'",
+        "Intraday update: breadth deteriorating, only 5 of 11 sectors up. Tech +1.10%, semis +1.64%, software +1.63% hold NQ up, while regional banks -1.29%, homebuilders -1.54% and retail -1.06% weaken: high borrowing costs still hit rate-sensitive industries. More important, semis momentum slowed (SMH from +1.89% to +1.64%). Growing cautious on upside; NQ's immediate momentum is bullish, but without broader participation it is fragile and vulnerable to an intraday reversal. Watching for more semis weakness and VIX re-accelerating as bearish confirmation."
+      ],
+      "trade": "Long 30 ES at 7,318.25 into month-end (tactical long inside a bearish regime)",
+      "tools": ["Koyfin market movers (1-day return vs relative volume)", "Koyfin normalized ETF performance since Oct 1", "Koyfin world equity indices", "Koyfin nominal Treasury yields"]
+    },
+    {
+      "when": "2026-12-01 20:19", "where": "Discord, to a member",
+      "paragraphs": [
+        "Still skeptical a sustainable bottom is in. The rally may combine renewed tech demand, short covering, volatility compression and positioning before the December FOMC. Not necessarily expecting an immediate reversal, but the environment remains vulnerable to renewed downside.",
+        "Most significant: Treasury yields stay elevated. 10-year 5.077% vs about 4.93% in the Nov 30 snapshot; 2-year 4.860%; 30-year 5.428%: meaningful upward repricing across the curve.",
+        "10Y-2Y about 21.7 bp and 10Y-3M about 75.2 bp. A positive slope is not automatically bullish: short and long yields rising together fits restrictive policy expectations, growth resilience and possibly higher term premiums, not a normal easing cycle.",
+        "10-year real yield 2.73% with 10-year breakeven about 2.15%: high real discount rates are a key part of the valuation pressure. If real yields keep rising, growth equities get more sensitive to compression even if the AI narrative stays supportive."
+      ],
+      "trade": "Short 10 NQ at 27,539.50 around 8 PM, later buy stop at 27,520.50 (profit locked)"
+    },
+    {
+      "when": "2026-12-02 08:57", "where": "Discord",
+      "paragraphs": [
+        "Risk appetite is recovering, driven mainly by tech and semis: QQQ +1.80% vs SPY +0.84%, IWM +0.70%, RSP +0.41%. Participation better than Monday morning, but cap-weighted indices still lead.",
+        "Past week NDX +5.67% vs SPX +3.08%, but NDX is still -5.56% over 3 months and -10.23% over 6: the rally sits inside a larger corrective structure.",
+        "What changes his outlook: Nasdaq futures already underperforming (Reuters 7:13 AM: NQ -0.71%, ES -0.04%, Dow +0.42%), an early sign that tech leadership is being challenged instead of carrying through.",
+        "Biggest concern: the Treasury market. 2-year about 4.870%, 5-year 4.917%, 10-year 5.068%, 30-year 5.412%; since Monday the 2-year is up about 15 bp and the 10-year 13 bp while equities kept recovering.",
+        "Focused on the 10-year real yield near 2.78%: high nominal yields can't be blamed only on inflation expectations, and high real discount rates directly hurt growth valuations that depend on future earnings.",
+        "Curve positively sloped (10Y-2Y about 20 bp, 10Y-3M about 74 bp), but not a sign of bullish normalization while short and long borrowing costs are high.",
+        "Into the Dec 9 FOMC, policy repricing remains the dominant driver. Even if the Fed holds, hawkish guidance could trigger another equity repricing. He is not treating a December hike as certain.",
+        "Monday's strength came from the semis and AI infrastructure trade (SOXX +5.04%, SMH +3.99%, AMD +8.40%, Micron +5.96%, Marvell +6.03%, Broadcom +5.41%, Nvidia +2.70%), broad across the chain. Yet SMH is -10.60% over a month, Nvidia -23.32%, Micron -17.31%: a big bounce from depressed prices that doesn't confirm a sustainable reversal.",
+        "Huang's congressional testimony and regulatory scrutiny are another potential catalyst for weakness; with the recovery so dependent on semis, any deterioration there hits NQ disproportionately."
+      ],
+      "tools": ["Koyfin yield spreads: US and other countries (Australia, Brazil, Canada, China), historical spreads, spread matrix"]
+    },
+    {
+      "when": "2026-12-03 09:20", "where": "Discord",
+      "paragraphs": [
+        "More defensive than at the start of the week. The semis-led recovery that supported NQ is deteriorating, and capital is rotating toward value, defensive sectors and less tech-heavy indices. Yields stay structurally elevated, real yields are rising, energy prices pose inflation risk, and a potentially significant Fed decision comes Dec 9.",
+        "Not a market-wide liquidation: credit is relatively stable, equity volatility is off its highs and broad participation holds up better than tech. The distinction is Nasdaq leadership deteriorating vs the whole financial system deteriorating; the evidence favors the former.",
+        "Cross-asset: NDX -0.57%, QQQ -0.56%, SPY -0.03%, while IWM +0.53%, DIA +0.68%, RSP +0.47%: investors are cutting exposure to segments, not abandoning equities. RSP beat SPY by about 50 bp and IWM beat QQQ by about 109 bp: rotation from concentrated tech to broader participation. Supportive for ES; a direct vulnerability for NQ.",
+        "Past week NDX +5.07% vs SPX +3.04%, but NDX -7.17% over 3 months and -10.48% over 6: still a recovery inside a corrective structure. 8:28 AM (WSJ): Nasdaq futures -1.4%, S&P -1.3%, Dow -1.1%: tech-specific weakness may be spreading into broad premarket risk reduction.",
+        "Participation is fading: the previous snapshot had 73 advancers and 28 decliners; the latest 48 and 53. Decliners span the AI chain (Astera Labs -8.30%, Analog Devices -4.72%, Western Digital -4.16%, Applied Materials -4.15%, Sandisk -4.05%), so the weakness isn't just Nvidia; Moderna, Vertex and Amgen led, a shift toward health care.",
+        "Semis are the single most important equity-specific variable in his NQ outlook. Weakness was broad across designers, manufacturers and equipment makers. The worry is short-term selling on top of medium-term drawdowns: Nvidia -32.21% over 3 months, Intel -32.82%, Lam -30.76%, Micron -24.73%; the bounce hasn't repaired the structural damage.",
+        "Micron (+152.28% YTD) and AMD (+113.74% YTD) still hold big gains, which leaves room for further position cuts, though profit-taking can't be proven from price alone. If semis ETFs keep underperforming after the open, that confirms the growth recovery is fragile; sustained relative strength in SMH and SOXX would materially weaken the bearish NQ view.",
+        "He separates a temporary technical bounce in semis from genuine fundamental improvement; with AI-export regulatory uncertainty and high rates, he sees no confirmation of the latter yet.",
+        "Relative volume doesn't show indiscriminate institutional liquidation: several falling semis traded below average volume (Astera Labs about 1.6x was the exception): selective selling, not capitulation. For NQ, weak breadth makes an index rally without semis participation unconvincing.",
+        "Sector reversal: tech back negative while health care, staples, utilities and energy outperform, defensive positioning ahead of the day's data, Friday's jobs report and next week's Fed; energy has its own commodity driver. Over one year energy is +45.23%, health care +21.09%, staples +19.57%, materials +18.80%, tech +14.01%, communication -2.86%. That distribution argues the market is still pricing inflation and tight money, not just AI enthusiasm.",
+        "Factor dashboard: over one year value beat SPY by 14.91% and growth lagged by 13.46% (a 28.37-point spread); small caps +6.65%, high dividend +5.53%, low volatility +1.09%. On the day value +0.53% vs SPY and growth -0.55%: the tech weakness was part of a broad factor rotation.",
+        "High real rates hurt companies whose cash flows sit far in the future, which makes NQ the most sensitive to discount rates, especially when its biggest names face earnings uncertainty, regulatory scrutiny or fading momentum. ES is more diversified across these forces.",
+        "Watching how NQ reacts to the Huang hearing relative to SMH, SOXX, NVDA, AMD and AVGO. NQ recovering while those stay clearly negative would be unconvincing; if the hearing lowers regulatory uncertainty and semis breadth improves, the opposite. Data plus testimony at 10:00 AM is an unusually concentrated event-risk window for NQ."
+      ],
+      "trade": "Short 30 ES at 7,422.75 with a buy stop at 7,425.50 (open about +$112,500 later)",
+      "tools": ["Koyfin compact cross-asset table (indices, FX, commodities, VIX, MOVE)", "Koyfin semiconductor fundamentals watchlist", "Koyfin factor and sector normalized performance and rankings", "Koyfin market movers", "Koyfin yield curve"]
+    }
+  ]
+}

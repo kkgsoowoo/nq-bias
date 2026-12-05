@@ -1,6 +1,6 @@
 {
-  "_about": "How UNPRICED reasons about NQ, distilled from his reads in reads/unpriced.json. Not rigid rules: a way of thinking, with worked examples. Update it when new reads change the picture.",
-  "core_view": "He starts from the cost of money and works down to the tape. Rates, the Fed path, inflation surprises, fiscal pressure on the long end, credit and liquidity set the weekly regime. The overnight tape and the day's main catalyst set the daily bias. Then he waits for price, volume and options flow to confirm before acting, and he manages tightly because his timing is often early. He treats NQ as the most rate-sensitive, AI-concentrated part of the market, so the same macro hits NQ harder than ES.",
+  "_about": "How UNPRICED reasons about NQ, distilled from every screenshot of his reads (see reads/notes.json for message-by-message notes). Not rigid rules: a way of thinking, with worked examples.",
+  "core_view": "He starts from the cost of money and works down to the tape. Rates, the Fed path, inflation surprises, fiscal pressure on the long end, credit and liquidity set the weekly regime. The overnight tape and the day's main catalyst set the daily bias. Then he waits for price, volume and options flow to confirm before acting, and he manages tightly because his timing is often early. He treats NQ as the most rate-sensitive, AI-concentrated part of the market, so the same macro hits NQ harder than ES. In his own words on TikTok, macro and world events are the catalyst, not the whole puzzle: deleveraging, positioning and sentiment (Fear & Greed) drive moves too.",
   "weekly_bias": [
     "Read the rates complex first: where the 2-year and 10-year went over the week, the 10-year against his 5% line, and the 10-year real yield (around 2.7% and up is valuation pressure on long-duration tech).",
     "Ask what the Fed is priced to do and whether the data argue for more. With hike odds near certain, the risk he worries about is hawkish guidance, not the hike itself.",
@@ -24,7 +24,11 @@
     "A stock move with the bond market closed has no Treasury confirmation (Veterans Day, Nov 11); holiday-volume rallies count for less (Black Friday breadth, Nov 30).",
     "Narrow leadership is fragile: QQQ up while RSP and IWM lag; NQ lagging ES or the Dow is a warning (Dec 2, Dec 3).",
     "Semis are the engine: semis momentum fading intraday (SMH +1.89% sliding to +1.64%) is an early reversal tell; breadth flipping from 73/28 to 48/53 is deterioration.",
-    "Volume and aggression must confirm a break: below a stated level 'with volume and aggression', otherwise longs take over (Nov 20)."
+    "Volume and aggression must confirm a break: below a stated level 'with volume and aggression', otherwise longs take over (Nov 20).",
+    "Strong revenue no longer rewarded (Dell raising guidance and falling 7%) means valuations are capped by financing and capex doubts.",
+    "Fund flows: big inflows mean no redemption cycle yet, so no capitulation call.",
+    "Relative volume: falling names on below-average volume = selective selling, not liquidation.",
+    "Rate-sensitive industries (regional banks, homebuilders, retail) weakening while tech rises = borrowing costs still biting."
   ],
   "nq_vs_es": [
     "Elevated real yields, sticky inflation and AI concentration make NQ more vulnerable than ES in the same macro.",
@@ -36,11 +40,13 @@
     "Triggers are price levels plus confirmation: a break of a named level with a volume surge.",
     "Options flow is his confirmation layer: out-of-the-money, at-the-money and in-the-money put/call balance; he wants bearish flow to spread from OTM to ATM to ITM before trusting a move.",
     "Stops are tight and moved to breakeven quickly; size varies with conviction (3 to 30 contracts across the reads).",
-    "Monthly options expiry and month-end rebalancing are flow events to plan around; he went long into month-end rebalancing on Nov 30."
+    "Monthly options expiry and month-end rebalancing are flow events to plan around; he went long into month-end rebalancing on Nov 30.",
+    "Size seen in the screenshots: 3 to 30 contracts; stops trailed past entry quickly (26,491 entry with stop at 26,402.50; 27,539.50 entry with stop at 27,520.50; 7,293.25 entry with stop at 7,285)."
   ],
   "sentiment_and_flows": [
     "Fear & Greed around 20 (extreme fear) means squeeze risk for shorts even when the macro is bearish.",
-    "Large fund inflows meant the redemption cycle was not confirmed yet, so no capitulation call (Nov 20)."
+    "Large fund inflows meant the redemption cycle was not confirmed yet, so no capitulation call (Nov 20).",
+    "He draws Fear & Greed as contrarian at the extremes: buy zone at extreme fear, sell zone at extreme greed."
   ],
   "output_style": "First person, analytical, specific numbers with times. Ends with: 'Daily <x> bias; <y> weekly bias. Movement risk <...>; <downside/upside> directional confidence <...>; timing certainty <...>.' He states what he is watching next.",
   "blind_spots": [
@@ -49,11 +55,66 @@
     "Our fix: always state what evidence would flip each bias, and flip when it shows up."
   ],
   "worked_examples": [
-    {"date": "2026-11-11", "saw": "Hot October core CPI (0.3% vs about 0.2% expected); NQ up almost 2% on CoreWeave earnings; bond market closed for Veterans Day.", "reasoning": "The inflation surprise argues for more Fed tightening; the NQ pop is company-specific; with bonds closed there is no Treasury confirmation of the rally.", "bias": "Bearish daily and weekly; watch the Treasury reopening and PPI."},
-    {"date": "2026-11-20", "saw": "Six straight down days, Fear & Greed 20, monthly options expiry, OTM flow bullish but ITM leaning bearish, big fund inflows.", "reasoning": "Bearish regime, but extreme fear and no redemption cycle mean a break needs volume and aggression below ES 7,185 / NQ 25,376, or longs take over.", "bias": "Bearish daily, cautious bearish weekly, very high movement risk, low timing certainty. Short ES; ES fell about 3%."},
-    {"date": "2026-11-25", "saw": "Core PCE 3.3% vs 3.2% expected, Q3 GDP revised up to 4.3%, claims 189k, 97% December hike odds, 10-year falling while stocks fell, Dell down on a guidance raise, CoreWeave bonds near 18%, tech CDS at records.", "reasoning": "Hot inflation plus strong growth locks in the hike; falling yields with falling stocks is defensive; good news sold and AI credit stress confirm.", "bias": "Bearish. Short NQ at 26,491; NQ fell about 4%."},
-    {"date": "2026-11-30", "saw": "Friday's rally on holiday volume, SMH down 29% since October 1 while staples and utilities rose, real yield 2.73%, reserves contracting, strong dollar, month-end rebalancing, 10-year near 5%.", "reasoning": "The regime is still bearish, but month-end rebalancing supports a relief bounce today; holiday breadth doesn't count.", "bias": "Cautious (relief rally) daily, bearish weekly. Long ES into month-end; ES rose about 65 points."},
-    {"date": "2026-12-02", "saw": "QQQ +1.8% vs RSP +0.4% and IWM +0.7%; NDX up 5.7% in a week but down 10% in six months; NQ down vs Dow up premarket; yields up 13 to 15 bp in two days.", "reasoning": "A narrow, cap-weighted rally inside a correction with rising yields is a rally to sell, ahead of a hawkish-risk FOMC.", "bias": "Bearish daily and weekly; NDX fell, Dow rose."},
-    {"date": "2026-12-03", "saw": "Semis-led recovery fading, NDX breadth flipping from 73/28 to 48/53, equal-weight and small caps beating, real yields rising, but credit stable and VIX lower.", "reasoning": "Rotation out of tech, not a market-wide liquidation, so defensive rather than outright bearish on the whole market.", "bias": "Defensive daily, bearish weekly; Nasdaq fell 2.4% the next day."}
+    {
+      "date": "2026-11-11",
+      "saw": "Hot October core CPI (0.3% vs about 0.2% expected); NQ up almost 2% on CoreWeave earnings; bond market closed for Veterans Day.",
+      "reasoning": "The inflation surprise argues for more Fed tightening; the NQ pop is company-specific; with bonds closed there is no Treasury confirmation of the rally.",
+      "bias": "Bearish daily and weekly; watch the Treasury reopening and PPI."
+    },
+    {
+      "date": "2026-11-20",
+      "saw": "Six straight down days, Fear & Greed 20, monthly options expiry, OTM flow bullish but ITM leaning bearish, big fund inflows.",
+      "reasoning": "Bearish regime, but extreme fear and no redemption cycle mean a break needs volume and aggression below ES 7,185 / NQ 25,376, or longs take over.",
+      "bias": "Bearish daily, cautious bearish weekly, very high movement risk, low timing certainty. Short ES; ES fell about 3%."
+    },
+    {
+      "date": "2026-11-25",
+      "saw": "Core PCE 3.3% vs 3.2% expected, Q3 GDP revised up to 4.3%, claims 189k, 97% December hike odds, 10-year falling while stocks fell, Dell down on a guidance raise, CoreWeave bonds near 18%, tech CDS at records.",
+      "reasoning": "Hot inflation plus strong growth locks in the hike; falling yields with falling stocks is defensive; good news sold and AI credit stress confirm.",
+      "bias": "Bearish. Short NQ at 26,491; NQ fell about 4%."
+    },
+    {
+      "date": "2026-11-30",
+      "saw": "Friday's rally on holiday volume, SMH down 29% since October 1 while staples and utilities rose, real yield 2.73%, reserves contracting, strong dollar, month-end rebalancing, 10-year near 5%.",
+      "reasoning": "The regime is still bearish, but month-end rebalancing supports a relief bounce today; holiday breadth doesn't count.",
+      "bias": "Cautious (relief rally) daily, bearish weekly. Long ES into month-end; ES rose about 65 points."
+    },
+    {
+      "date": "2026-12-02",
+      "saw": "QQQ +1.8% vs RSP +0.4% and IWM +0.7%; NDX up 5.7% in a week but down 10% in six months; NQ down vs Dow up premarket; yields up 13 to 15 bp in two days.",
+      "reasoning": "A narrow, cap-weighted rally inside a correction with rising yields is a rally to sell, ahead of a hawkish-risk FOMC.",
+      "bias": "Bearish daily and weekly; NDX fell, Dow rose."
+    },
+    {
+      "date": "2026-12-03",
+      "saw": "Semis-led recovery fading, NDX breadth flipping from 73/28 to 48/53, equal-weight and small caps beating, real yields rising, but credit stable and VIX lower.",
+      "reasoning": "Rotation out of tech, not a market-wide liquidation, so defensive rather than outright bearish on the whole market.",
+      "bias": "Defensive daily, bearish weekly; Nasdaq fell 2.4% the next day."
+    }
+  ],
+  "evidence_discipline": [
+    "He timestamps every figure and names the source (Reuters at 6:39 AM, WSJ at 8:28 AM, Treasury statement at 2:00 PM) and notes when news arrived after his previous cutoff.",
+    "He separates statements from actions: Bessent favoring restrictions is not a new Entity List designation; tariff proposals are not implemented tariffs; FBI allegations are not findings.",
+    "He separates household expectations (UMich) from observed inflation and from Fed pricing.",
+    "He refuses to assign direction without evidence: options expiry can amplify or dampen moves, but without verified dealer positioning he won't call the direction.",
+    "He checks whether a move is confirmed in other markets: Treasury reopening after a bond holiday, international semis and the dollar for contagion beyond US tech."
+  ],
+  "rates_reading": [
+    "Decomposes yields: real yield vs breakeven (2.73% real with ~2.15% breakeven means high real discount rates, not just inflation fears).",
+    "Reads curve moves: 2s10s narrowing while all yields rise (bear flattening) means front-end policy expectations drive the selloff; a positive slope is not bullish when short and long rates both rise.",
+    "Tracks week-over-week changes across 2Y, 5Y, 10Y, 30Y and compares them with what equities did over the same days.",
+    "Fiscal: the Monthly Treasury Statement deficit and interest expense feed the term-premium story."
+  ],
+  "conditional_plans": [
+    "He states plans as conditions: bearish continuation PROVIDED the opening weakness is confirmed by breadth and semis; not if semis, credit and yields stabilize.",
+    "Explicit flip conditions: sustained SMH and SOXX relative strength would materially weaken the bearish NQ view; tech rising while yields stay high would show the market can look past tight conditions.",
+    "He draws two scenario paths on the chart and lets the tape choose.",
+    "Tactical vs structural: he will trade a tactical long (month-end, Nov 30) inside a bearish structural view, and says so."
+  ],
+  "his_screens": [
+    "Koyfin: market movers (Nasdaq-100 1-day return vs relative volume, gainers vs losers count), compact cross-asset table (indices, FX, commodities, VIX, MOVE over 1D/1W/1M/3M/6M/1Y), factor and sector normalized performance with rankings, semiconductor fundamentals watchlist (1-day, 3M, YTD, EV/sales, P/E), nominal Treasury yields, yield curve, global yield spreads, world equity indices.",
+    "Options net-drift / flow by moneyness (ITM, ATM, OTM net puts and calls; 'tilt' readings).",
+    "A Discord level bot (NQ LEVEL, Model F zones), treated as unverified.",
+    "Squawk headlines on X and news widgets (Reuters, CNBC, AP), CNN Fear & Greed, weekly fund flows."
   ]
 }

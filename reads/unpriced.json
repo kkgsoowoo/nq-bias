@@ -1,42 +1,334 @@
 [
-  {"date": "2026-11-09", "time_et": "17:51", "instrument": "NQ", "daily_bias": "bearish", "weekly_bias": "bearish",
-   "reasons": ["Congressional pressure for AI-chip export restrictions to China", "FBI examining allegations involving Nvidia CEO Jensen Huang", "Expects selloff tonight or this week"],
-   "trade": null, "outcome": "Tech selloff extended into the following week"},
-  {"date": "2026-11-11", "time_et": "08:56", "instrument": "NQ", "daily_bias": "bearish", "weekly_bias": "bearish",
-   "reasons": ["Hot October CPI: headline +0.4% m/m, core +0.3% vs ~0.2% expected", "NQ futures +1.9% vs ES +0.86% on CoreWeave earnings, treated as company-specific", "Veterans Day: bond market closed, no Treasury confirmation of the rally", "Watch Thursday's Treasury reopening and Friday's PPI"],
-   "trade": null, "outcome": null},
-  {"date": "2026-11-13", "time_et": "10:09", "instrument": "NQ", "daily_bias": "bearish", "weekly_bias": "bearish",
-   "reasons": ["Bessent: Treasury favored restricting Megaspeed (Nvidia-linked); NQ-specific regulatory risk", "Softer PPI gives some rate relief", "2Y 4.51% to 4.88% and 10Y 4.86% to 5.15% from Nov 6 to Nov 13", "Deficit $404B for October, interest expense $115B"],
-   "trade": {"side": "short", "contracts": 6, "symbol": "ES", "entry": 7651.25}, "outcome": "ES fell to about 7,427 by the screenshot"},
-  {"date": "2026-11-15", "time_et": null, "instrument": "NQ", "daily_bias": null, "weekly_bias": "bearish",
-   "reasons": ["Week of Nov 16-20: resilient growth vs restrictive financial conditions", "Elevated real yields, inflation persistence, AI concentration make NQ more vulnerable than ES", "Opposing case: strong growth, tech investment, narrow credit spreads, oil supply"],
-   "trade": null, "outcome": "S&P fell six straight sessions into Nov 19"},
-  {"date": "2026-11-19", "time_et": "18:28", "instrument": "NQ", "daily_bias": "bearish", "weekly_bias": "bearish",
-   "reasons": ["Anthropic IPO rally faded while broad market sold off", "S&P 500 sixth straight losing session", "Good news sold: Nvidia earnings and Anthropic IPO", "Possible relief bounce Friday but favors sellers"],
-   "trade": null, "outcome": "ES -3.02% on Nov 20"},
-  {"date": "2026-11-20", "time_et": "10:02", "instrument": "ES/NQ", "daily_bias": "bearish", "weekly_bias": "cautious bearish",
-   "movement_risk": "very high", "directional_confidence": "moderate (downside)", "timing_certainty": "low",
-   "reasons": ["Need below 7,185 ES and 25,376 NQ with volume and aggression, otherwise longs pick up", "Options flow: OTM bullish, ATM equal, ITM leaning bearish; wants net puts to rise", "Monthly options expiry", "UMich 1-year inflation expectations down a full point from 4.7%", "Large-cap funds +$31.7B inflows: redemption cycle not confirmed", "Fear & Greed 20 (extreme fear)"],
-   "trade": {"side": "short", "contracts": 6, "symbol": "ES", "entry": 7210.75}, "outcome": "ES -217.75 (-3.02%) to about 6,981"},
-  {"date": "2026-11-23", "time_et": "09:41", "instrument": "NQ", "daily_bias": "neutral to bearish", "weekly_bias": "bearish",
-   "reasons": ["Global recovery uneven: Taiwan +2.4%, KOSPI -3.3%", "Flash PMIs at 9:45 the key catalyst", "Monday rally led by tech after Huang reinstated", "2Y +7.4 bp to 4.69% during the rally, 10Y 4.94%, DXY 104.31", "HY spreads widened 3.52% to 3.76% Friday"],
-   "trade": {"side": "short", "contracts": 20, "symbol": "ES", "entry": 7294.75, "time_et": "20:00"}, "outcome": "Monday rallied; short entered after the rally"},
-  {"date": "2026-11-24", "time_et": "08:49", "instrument": "NQ", "daily_bias": "cautious bearish", "weekly_bias": "bearish",
-   "reasons": ["Monday's tech recovery losing momentum", "NQ futures -1.64%, ES -0.85% at 7:04", "Nvidia -5% premarket despite strong Asia", "10Y near 4.92%, December hike priced", "PCE Wednesday more important than consumer confidence", "10:03: a break of the 360s with a volume surge = bearish rest of day; ATM and OTM flow bearish, waiting for ITM"],
-   "trade": {"side": "short", "contracts": 10, "symbol": "ES", "entry": 7293.25, "stop": 7285.0}, "outcome": "Nasdaq -1.48%, semis -7.9%, Dow +0.85%"},
-  {"date": "2026-11-25", "time_et": "09:00", "instrument": "NQ", "daily_bias": "bearish", "weekly_bias": "bearish",
-   "reasons": ["PCE 3.8% y/y, core 3.3% vs 3.2% expected", "Q3 GDP revised to 4.3% from 3.4%", "Claims 189k vs 200k", "97% odds of a December hike", "10Y fell to 4.85% while stocks fell: defensive, not bullish", "Dell -7% on a guidance raise; CoreWeave 2031 bonds near 18%; tech CDS at records", "Section 301 tariff proposals on 14 partners", "NQ futures -3.11%, ES -2.08% at 8:34"],
-   "trade": {"side": "short", "contracts": 3, "symbol": "NQ", "entry": 26491.0, "stop": 26402.5}, "outcome": "NQ -1,115.50 (-4.25%) to about 25,164"},
-  {"date": "2026-11-30", "time_et": "08:42", "instrument": "ES/NQ", "daily_bias": "cautious (relief rally)", "weekly_bias": "bearish",
-   "reasons": ["Friday 94 advancers vs 7 decliners but on holiday volume", "Since Oct 1: SMH -28.77%, XLK -19.04%, QQQ -12.27%, staples +15.37%, utilities +10.21%", "HY 377 bp, CCC 1,417 bp, 10Y real yield 2.73%", "Fed reserve balances contracting, strong dollar", "Month-end rebalancing; Chicago PMI 9:45, Dallas Fed 10:30", "Key threshold: US10Y at 5%", "Intraday: SMH momentum slowing from +1.89% to +1.64%"],
-   "trade": {"side": "long", "contracts": 30, "symbol": "ES", "entry": 7318.25}, "outcome": "ES up about 65 points"},
-  {"date": "2026-12-01", "time_et": "20:19", "instrument": "NQ", "daily_bias": "bearish (skeptical of bottom)", "weekly_bias": "bearish",
-   "reasons": ["Rally = tech demand, short covering, falling volatility, positioning before FOMC", "10Y 5.077% vs 4.93% on Nov 30; 2Y 4.86%; 30Y 5.428%", "10Y-2Y 21.7 bp, 10Y-3M 75.2 bp: steep curve from restrictive policy, not easing", "10Y real 2.73%, breakeven 2.15%"],
-   "trade": {"side": "short", "contracts": 10, "symbol": "NQ", "entry": 27539.5, "stop": 27520.5, "time_et": "20:00"}, "outcome": "NDX -0.57% on Dec 2"},
-  {"date": "2026-12-02", "time_et": "08:57", "instrument": "NQ", "daily_bias": "bearish", "weekly_bias": "bearish",
-   "reasons": ["Dec 1: QQQ +1.80% vs SPY +0.84%, IWM +0.70%, RSP +0.41% (narrow)", "NDX +5.67% in a week but -5.56% over 3 months and -10.23% over 6: rally inside a correction", "NQ -0.71% vs Dow futures +0.42% at 7:13", "2Y and 10Y up 15 and 13 bp since Monday; real yield 2.78%", "Semis rally broad on Dec 1 but SMH -10.6% over a month", "Huang congressional testimony", "FOMC Dec 9: hawkish guidance risk"],
-   "trade": null, "outcome": "NDX -0.57%, Dow +0.68%"},
-  {"date": "2026-12-03", "time_et": "09:20", "instrument": "NQ", "daily_bias": "defensive", "weekly_bias": "bearish",
-   "reasons": ["Semis-led recovery deteriorating; rotation to value and defensives", "NDX breadth 73/28 to 48/53", "RSP beat SPY by 50 bp, IWM beat QQQ by 109 bp", "Real yields rising, oil inflation risk", "Huang Senate hearing and data at 10:00 AM", "Not a market-wide liquidation: credit stable, VIX down"],
-   "trade": {"side": "short", "contracts": 30, "symbol": "ES", "entry": 7422.75, "stop": 7425.5}, "outcome": "S&P about flat; Dec 4 Nasdaq -2.37%"}
+ {
+  "date": "2026-11-09",
+  "time_et": "17:51",
+  "instrument": "NQ",
+  "daily_bias": "bearish",
+  "weekly_bias": "bearish",
+  "reasons": [
+   "Congressional pressure for AI-chip export restrictions to China",
+   "FBI examining allegations involving Nvidia CEO Jensen Huang",
+   "Expects selloff tonight or this week"
+  ],
+  "trade": null,
+  "outcome": "Tech selloff extended into the following week"
+ },
+ {
+  "date": "2026-11-11",
+  "time_et": "08:56",
+  "instrument": "NQ",
+  "daily_bias": "bearish",
+  "weekly_bias": "bearish",
+  "reasons": [
+   "Hot October CPI: headline +0.4% m/m, core +0.3% vs ~0.2% expected",
+   "NQ futures +1.9% vs ES +0.86% on CoreWeave earnings, treated as company-specific",
+   "Veterans Day: bond market closed, no Treasury confirmation of the rally",
+   "Watch Thursday's Treasury reopening and Friday's PPI"
+  ],
+  "trade": null,
+  "outcome": null
+ },
+ {
+  "date": "2026-11-12",
+  "time_et": "14:23",
+  "instrument": "NQ",
+  "daily_bias": null,
+  "weekly_bias": "bearish",
+  "reasons": [
+   "October Treasury statement: $404B deficit (+42% y/y), receipts -9%, outlays +12%, interest expense $115B; calendar-adjusted $285B",
+   "Fiscal pressure feeds the long end"
+  ],
+  "trade": null,
+  "outcome": null
+ },
+ {
+  "date": "2026-11-13",
+  "time_et": "10:09",
+  "instrument": "NQ",
+  "daily_bias": "bearish",
+  "weekly_bias": "bearish",
+  "reasons": [
+   "Bessent: Treasury favored restricting Megaspeed (Nvidia-linked); NQ-specific regulatory risk",
+   "Softer PPI gives some rate relief",
+   "2Y 4.51% to 4.88% and 10Y 4.86% to 5.15% from Nov 6 to Nov 13",
+   "Deficit $404B for October, interest expense $115B"
+  ],
+  "trade": {
+   "side": "short",
+   "contracts": 6,
+   "symbol": "ES",
+   "entry": 7651.25
+  },
+  "outcome": "ES fell to about 7,427 by the screenshot"
+ },
+ {
+  "date": "2026-11-15",
+  "time_et": null,
+  "instrument": "NQ",
+  "daily_bias": null,
+  "weekly_bias": "bearish",
+  "reasons": [
+   "Week of Nov 16-20: resilient growth vs restrictive financial conditions",
+   "Elevated real yields, inflation persistence, AI concentration make NQ more vulnerable than ES",
+   "Opposing case: strong growth, tech investment, narrow credit spreads, oil supply"
+  ],
+  "trade": null,
+  "outcome": "S&P fell six straight sessions into Nov 19"
+ },
+ {
+  "date": "2026-11-19",
+  "time_et": "09:51",
+  "instrument": "NQ",
+  "daily_bias": "bearish",
+  "weekly_bias": "bearish",
+  "reasons": [
+   "Weaker new orders and rising input prices (Philadelphia Fed), Jefferson says AI investment is inflationary: restrictive rates for longer",
+   "Investors unwilling to hold broad equity exposure despite good company news; claims low, no labor collapse"
+  ],
+  "trade": null,
+  "outcome": null
+ },
+ {
+  "date": "2026-11-19",
+  "time_et": "18:28",
+  "instrument": "NQ",
+  "daily_bias": "bearish",
+  "weekly_bias": "bearish",
+  "reasons": [
+   "Anthropic IPO rally faded while broad market sold off",
+   "S&P 500 sixth straight losing session",
+   "Good news sold: Nvidia earnings and Anthropic IPO",
+   "Possible relief bounce Friday but favors sellers"
+  ],
+  "trade": null,
+  "outcome": "ES -3.02% on Nov 20"
+ },
+ {
+  "date": "2026-11-20",
+  "time_et": "10:02",
+  "instrument": "ES/NQ",
+  "daily_bias": "bearish",
+  "weekly_bias": "cautious bearish",
+  "movement_risk": "very high",
+  "directional_confidence": "moderate (downside)",
+  "timing_certainty": "low",
+  "reasons": [
+   "Need below 7,185 ES and 25,376 NQ with volume and aggression, otherwise longs pick up",
+   "Options flow: OTM bullish, ATM equal, ITM leaning bearish; wants net puts to rise",
+   "Monthly options expiry",
+   "UMich 1-year inflation expectations down a full point from 4.7%",
+   "Large-cap funds +$31.7B inflows: redemption cycle not confirmed",
+   "Fear & Greed 20 (extreme fear)",
+   "Also short 5 NQ with a buy stop at 25,439.75"
+  ],
+  "trade": {
+   "side": "short",
+   "contracts": 6,
+   "symbol": "ES",
+   "entry": 7210.75
+  },
+  "outcome": "ES -217.75 (-3.02%) to about 6,981"
+ },
+ {
+  "date": "2026-11-23",
+  "time_et": "09:41",
+  "instrument": "NQ",
+  "daily_bias": "neutral to bearish",
+  "weekly_bias": "bearish",
+  "reasons": [
+   "Global recovery uneven: Taiwan +2.4%, KOSPI -3.3%",
+   "Flash PMIs at 9:45 the key catalyst",
+   "Monday rally led by tech after Huang reinstated",
+   "2Y +7.4 bp to 4.69% during the rally, 10Y 4.94%, DXY 104.31",
+   "HY spreads widened 3.52% to 3.76% Friday"
+  ],
+  "trade": {
+   "side": "short",
+   "contracts": 20,
+   "symbol": "ES",
+   "entry": 7294.75,
+   "time_et": "20:00"
+  },
+  "outcome": "Monday rallied; short entered after the rally"
+ },
+ {
+  "date": "2026-11-23",
+  "time_et": "18:10",
+  "instrument": "NQ",
+  "daily_bias": "cautious bearish",
+  "weekly_bias": "bearish",
+  "reasons": [
+   "High-yield spreads 3.52% to 3.76% Friday; no verified credit stabilization; AI financing returns in question",
+   "2Y +7.4 bp to 4.69% and dollar 104.31 during Monday's rally: equity exposure rebuilt without lower rate expectations",
+   "Williams: inflation elevated, more tightening may be needed; flash PMIs moderating (composite 54.6)"
+  ],
+  "trade": null,
+  "outcome": null
+ },
+ {
+  "date": "2026-11-24",
+  "time_et": "08:49",
+  "instrument": "NQ",
+  "daily_bias": "cautious bearish",
+  "weekly_bias": "bearish",
+  "reasons": [
+   "Monday's tech recovery losing momentum",
+   "NQ futures -1.64%, ES -0.85% at 7:04",
+   "Nvidia -5% premarket despite strong Asia",
+   "10Y near 4.92%, December hike priced",
+   "PCE Wednesday more important than consumer confidence",
+   "10:03: a break of the 360s with a volume surge = bearish rest of day; ATM and OTM flow bearish, waiting for ITM"
+  ],
+  "trade": {
+   "side": "short",
+   "contracts": 10,
+   "symbol": "ES",
+   "entry": 7293.25,
+   "stop": 7285.0
+  },
+  "outcome": "Nasdaq -1.48%, semis -7.9%, Dow +0.85%"
+ },
+ {
+  "date": "2026-11-24",
+  "time_et": "10:03",
+  "instrument": "NQ",
+  "daily_bias": "bearish on a break",
+  "weekly_bias": "bearish",
+  "reasons": [
+   "A break of NQ 26,360s with a volume surge = bearish for the rest of the day",
+   "ATM and OTM flow already bearish; waiting for ITM to flip for big confirmation"
+  ],
+  "trade": {
+   "side": "short",
+   "contracts": 7,
+   "symbol": "NQ",
+   "stop": 26450.5
+  },
+  "outcome": null
+ },
+ {
+  "date": "2026-11-24",
+  "time_et": "18:04",
+  "instrument": "NQ",
+  "daily_bias": "cautious, slightly bearish",
+  "weekly_bias": "bearish",
+  "reasons": [
+   "Nasdaq -1.48%, S&P -0.50%, semis -7.9%, Dow +0.85%: rotation away from AI",
+   "Consumer confidence 91.9 to 103.3: resilience lowers urgency to ease",
+   "97% December hike odds make the 8:30 AM PCE decisive: cool = substantial NQ recovery possible, hot = renewed selling"
+  ],
+  "trade": null,
+  "outcome": "PCE hot next morning; NQ -4.25%"
+ },
+ {
+  "date": "2026-11-25",
+  "time_et": "09:00",
+  "instrument": "NQ",
+  "daily_bias": "bearish",
+  "weekly_bias": "bearish",
+  "reasons": [
+   "PCE 3.8% y/y, core 3.3% vs 3.2% expected",
+   "Q3 GDP revised to 4.3% from 3.4%",
+   "Claims 189k vs 200k",
+   "97% odds of a December hike",
+   "10Y fell to 4.85% while stocks fell: defensive, not bullish",
+   "Dell -7% on a guidance raise; CoreWeave 2031 bonds near 18%; tech CDS at records",
+   "Section 301 tariff proposals on 14 partners",
+   "NQ futures -3.11%, ES -2.08% at 8:34"
+  ],
+  "trade": {
+   "side": "short",
+   "contracts": 3,
+   "symbol": "NQ",
+   "entry": 26491.0,
+   "stop": 26402.5
+  },
+  "outcome": "NQ -1,115.50 (-4.25%) to about 25,164"
+ },
+ {
+  "date": "2026-11-30",
+  "time_et": "08:42",
+  "instrument": "ES/NQ",
+  "daily_bias": "cautious (relief rally)",
+  "weekly_bias": "bearish",
+  "reasons": [
+   "Friday 94 advancers vs 7 decliners but on holiday volume",
+   "Since Oct 1: SMH -28.77%, XLK -19.04%, QQQ -12.27%, staples +15.37%, utilities +10.21%",
+   "HY 377 bp, CCC 1,417 bp, 10Y real yield 2.73%",
+   "Fed reserve balances contracting, strong dollar",
+   "Month-end rebalancing; Chicago PMI 9:45, Dallas Fed 10:30",
+   "Key threshold: US10Y at 5%",
+   "Intraday: SMH momentum slowing from +1.89% to +1.64%"
+  ],
+  "trade": {
+   "side": "long",
+   "contracts": 30,
+   "symbol": "ES",
+   "entry": 7318.25
+  },
+  "outcome": "ES up about 65 points"
+ },
+ {
+  "date": "2026-12-01",
+  "time_et": "20:19",
+  "instrument": "NQ",
+  "daily_bias": "bearish (skeptical of bottom)",
+  "weekly_bias": "bearish",
+  "reasons": [
+   "Rally = tech demand, short covering, falling volatility, positioning before FOMC",
+   "10Y 5.077% vs 4.93% on Nov 30; 2Y 4.86%; 30Y 5.428%",
+   "10Y-2Y 21.7 bp, 10Y-3M 75.2 bp: steep curve from restrictive policy, not easing",
+   "10Y real 2.73%, breakeven 2.15%"
+  ],
+  "trade": {
+   "side": "short",
+   "contracts": 10,
+   "symbol": "NQ",
+   "entry": 27539.5,
+   "stop": 27520.5,
+   "time_et": "20:00"
+  },
+  "outcome": "NDX -0.57% on Dec 2"
+ },
+ {
+  "date": "2026-12-02",
+  "time_et": "08:57",
+  "instrument": "NQ",
+  "daily_bias": "bearish",
+  "weekly_bias": "bearish",
+  "reasons": [
+   "Dec 1: QQQ +1.80% vs SPY +0.84%, IWM +0.70%, RSP +0.41% (narrow)",
+   "NDX +5.67% in a week but -5.56% over 3 months and -10.23% over 6: rally inside a correction",
+   "NQ -0.71% vs Dow futures +0.42% at 7:13",
+   "2Y and 10Y up 15 and 13 bp since Monday; real yield 2.78%",
+   "Semis rally broad on Dec 1 but SMH -10.6% over a month",
+   "Huang congressional testimony",
+   "FOMC Dec 9: hawkish guidance risk"
+  ],
+  "trade": null,
+  "outcome": "NDX -0.57%, Dow +0.68%"
+ },
+ {
+  "date": "2026-12-03",
+  "time_et": "09:20",
+  "instrument": "NQ",
+  "daily_bias": "defensive",
+  "weekly_bias": "bearish",
+  "reasons": [
+   "Semis-led recovery deteriorating; rotation to value and defensives",
+   "NDX breadth 73/28 to 48/53",
+   "RSP beat SPY by 50 bp, IWM beat QQQ by 109 bp",
+   "Real yields rising, oil inflation risk",
+   "Huang Senate hearing and data at 10:00 AM",
+   "Not a market-wide liquidation: credit stable, VIX down"
+  ],
+  "trade": {
+   "side": "short",
+   "contracts": 30,
+   "symbol": "ES",
+   "entry": 7422.75,
+   "stop": 7425.5
+  },
+  "outcome": "S&P about flat; Dec 4 Nasdaq -2.37%"
+ }
 ]

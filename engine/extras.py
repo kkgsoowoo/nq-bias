@@ -464,8 +464,9 @@ def build(raw, close, high, low, opens, day, nq):
 # ---------------------------------------------------------------------------
 def publish_unpriced(out_dir):
     """Copy his reads and the reasoning playbook to the website for the morning thesis."""
-    reads, playbook = ROOT / "reads" / "unpriced.json", ROOT / "reads" / "playbook.json"
+    reads, playbook, notes = (ROOT / "reads" / f for f in ("unpriced.json", "playbook.json", "notes.json"))
     data = {"playbook": json.loads(playbook.read_text()) if playbook.exists() else None,
+            "notes": json.loads(notes.read_text()) if notes.exists() else None,
             "reads": json.loads(reads.read_text()) if reads.exists() else []}
     (out_dir / "unpriced.json").write_text(json.dumps(data, indent=1))
 
