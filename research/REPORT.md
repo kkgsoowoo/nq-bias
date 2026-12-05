@@ -1,6 +1,6 @@
 # What helps an NQ read? Backtest results
 
-Sample 2008-01-02 to 2026-12-04: 4762 trading days, 988 weeks. Generated 2026-12-05T08:54:09+00:00.
+Sample 2008-01-02 to 2026-12-04: 4762 trading days, 988 weeks. Generated 2026-12-05T09:01:10+00:00.
 
 IC = rank correlation with the target. |t| above about 3, the same sign in at least 3 of 4 periods, and a sensible story are needed before trusting an indicator (about 60 indicators were tested, so a few will look good by luck).
 
@@ -96,8 +96,8 @@ IC = rank correlation with the target. |t| above about 3, the same sign in at le
  "daily_direction_all_features": {
   "n": 3753,
   "hit_rate": 0.51052,
-  "ic": 0.03862,
-  "ic_t": 2.36593,
+  "ic": 0.03861,
+  "ic_t": 2.36558,
   "always_long_hit": 0.53877,
   "strategy_sharpe": 0.48618,
   "buy_hold_sharpe": 0.38296,
@@ -123,12 +123,12 @@ IC = rank correlation with the target. |t| above about 3, the same sign in at le
  "daily_direction_selected_features": {
   "n": 3753,
   "hit_rate": 0.52651,
-  "ic": 0.03451,
-  "ic_t": 2.11426,
+  "ic": 0.03453,
+  "ic_t": 2.11557,
   "always_long_hit": 0.53877,
-  "strategy_sharpe": 0.61354,
+  "strategy_sharpe": 0.59086,
   "buy_hold_sharpe": 0.38296,
-  "hit_rate_top30pct_confidence": 0.52664,
+  "hit_rate_top30pct_confidence": 0.52753,
   "hit_by_year": {
    "2012": 0.512,
    "2013": 0.46032,
@@ -149,19 +149,19 @@ IC = rank correlation with the target. |t| above about 3, the same sign in at le
  },
  "daily_direction_engine_composite": {
   "n": 4762,
-  "hit_rate": 0.50924,
-  "ic": 0.00858,
-  "ic_t": 0.59222,
-  "always_long_hit": 0.53486,
+  "hit_rate": 0.50966,
+  "ic": 0.00859,
+  "ic_t": 0.59252,
+  "always_long_hit": 0.53465,
   "strategy_sharpe": 0.12661,
   "buy_hold_sharpe": 0.29816,
   "hit_rate_top30pct_confidence": 0.50035,
   "hit_by_year": {
    "2008": 0.52964,
-   "2009": 0.52778,
+   "2009": 0.53175,
    "2010": 0.4881,
    "2011": 0.5,
-   "2012": 0.512,
+   "2012": 0.516,
    "2013": 0.4881,
    "2014": 0.48016,
    "2015": 0.54762,
@@ -182,9 +182,9 @@ IC = rank correlation with the target. |t| above about 3, the same sign in at le
   "n": 779,
   "hit_rate": 0.56739,
   "ic": 0.15938,
-  "ic_t": 4.44849,
+  "ic_t": 4.4485,
   "always_long_hit": 0.59435,
-  "strategy_sharpe": 2.30823,
+  "strategy_sharpe": 2.30822,
   "buy_hold_sharpe": 2.16444,
   "hit_rate_top30pct_confidence": 0.6453,
   "hit_by_year": {
@@ -228,7 +228,7 @@ IC = rank correlation with the target. |t| above about 3, the same sign in at le
   "oos_share_inside_10_90_band": 0.77351,
   "coef": {
    "intercept": -6.91011,
-   "vix_lvl": 0.60145,
+   "vix_lvl": 0.60144,
    "rng_prev": 0.08482,
    "rng_avg5": 0.20936,
    "rng_avg20": -0.01512,
@@ -237,10 +237,10 @@ IC = rank correlation with the target. |t| above about 3, the same sign in at le
    "move_lvl": 0.07705,
    "vxn_vix": 0.70896,
    "monday": -0.02625,
-   "friday": -0.01614,
-   "opex_day": -0.03574,
+   "friday": -0.01615,
+   "opex_day": -0.03573,
    "month_end": -0.01016,
-   "asia_abs": 1.69287
+   "asia_abs": 1.69281
   },
   "feature_means": {
    "vix_lvl": 2.93042,
@@ -264,8 +264,8 @@ IC = rank correlation with the target. |t| above about 3, the same sign in at le
  "weekly_regime_model": {
   "n": 779,
   "hit_rate": 0.58922,
-  "ic": 0.17417,
-  "ic_t": 4.86131,
+  "ic": 0.17418,
+  "ic_t": 4.86142,
   "always_long_hit": 0.59435,
   "strategy_sharpe": 3.03109,
   "buy_hold_sharpe": 2.16444,
@@ -372,6 +372,129 @@ IC = rank correlation with the target. |t| above about 3, the same sign in at le
     0.00506
    ]
   }
+ },
+ "weekly_regime_score": {
+  "n": 779,
+  "hit_rate": 0.56996,
+  "ic": 0.17457,
+  "ic_t": 4.87246,
+  "always_long_hit": 0.59435,
+  "strategy_sharpe": 2.31401,
+  "buy_hold_sharpe": 2.16444,
+  "hit_rate_top30pct_confidence": 0.60684,
+  "hit_by_year": {
+   "2012": 0.66038,
+   "2013": 0.63462,
+   "2014": 0.55769,
+   "2015": 0.51923,
+   "2016": 0.51923,
+   "2017": 0.65385,
+   "2018": 0.56604,
+   "2019": 0.51923,
+   "2020": 0.55769,
+   "2021": 0.48077,
+   "2022": 0.57692,
+   "2023": 0.65385,
+   "2024": 0.54717,
+   "2025": 0.55769,
+   "2026": 0.54167
+  },
+  "terciles": [
+   {
+    "name": "weakest third",
+    "mean_week_pct": -0.07214,
+    "up_share": 0.51538,
+    "n": 260
+   },
+   {
+    "name": "middle third",
+    "mean_week_pct": 0.23976,
+    "up_share": 0.58687,
+    "n": 259
+   },
+   {
+    "name": "strongest third",
+    "mean_week_pct": 0.8637,
+    "up_share": 0.68077,
+    "n": 260
+   }
+  ],
+  "cutoffs": [
+   -0.12929,
+   0.13397
+  ],
+  "per_feature": {
+   "nfci_chg": {
+    "ic_signed": 0.18717,
+    "n": 986
+   },
+   "real10_chg5": {
+    "ic_signed": 0.09902,
+    "n": 986
+   },
+   "term_premium_chg5": {
+    "ic_signed": 0.08599,
+    "n": 986
+   },
+   "dxy_r5": {
+    "ic_signed": 0.0188,
+    "n": 988
+   },
+   "baa_spread_chg5": {
+    "ic_signed": 0.0677,
+    "n": 986
+   },
+   "claims_4wk_chg": {
+    "ic_signed": 0.04401,
+    "n": 988
+   },
+   "oil_r5": {
+    "ic_signed": 0.06336,
+    "n": 988
+   }
+  },
+  "production": {
+   "features": [
+    "nfci_chg",
+    "real10_chg5",
+    "term_premium_chg5",
+    "dxy_r5",
+    "baa_spread_chg5",
+    "claims_4wk_chg",
+    "oil_r5"
+   ],
+   "signs": {
+    "nfci_chg": -1,
+    "real10_chg5": -1,
+    "term_premium_chg5": -1,
+    "dxy_r5": -1,
+    "baa_spread_chg5": -1,
+    "claims_4wk_chg": -1,
+    "oil_r5": -1
+   },
+   "mean": {
+    "nfci_chg": -0.00096,
+    "real10_chg5": 0.07404,
+    "term_premium_chg5": -0.00728,
+    "dxy_r5": 0.00045,
+    "baa_spread_chg5": -0.04665,
+    "claims_4wk_chg": 0.04545,
+    "oil_r5": 0.00213
+   },
+   "std": {
+    "nfci_chg": 0.03541,
+    "real10_chg5": 11.84998,
+    "term_premium_chg5": 6.33678,
+    "dxy_r5": 0.01055,
+    "baa_spread_chg5": 8.86434,
+    "claims_4wk_chg": 0.93263,
+    "oil_r5": 0.05804
+   },
+   "cutoffs": [
+    -0.12929,
+    0.13397
+   ]
+  }
  }
 }
 ```
@@ -440,7 +563,7 @@ IC = rank correlation with the target. |t| above about 3, the same sign in at le
   "rows": [
    {
     "bucket": "low",
-    "mean_pct": 0.6023,
+    "mean_pct": 0.60231,
     "up_share": 0.61398,
     "n": 329
    },
@@ -542,7 +665,7 @@ IC = rank correlation with the target. |t| above about 3, the same sign in at le
   "mean_bp": 0.31383,
   "others_bp": 2.79427,
   "diff_t": -0.60897,
-  "up_share": 0.53035
+  "up_share": 0.52955
  },
  "fear_greed_25_or_below": {
   "n": 203,
@@ -608,11 +731,11 @@ IC = rank correlation with the target. |t| above about 3, the same sign in at le
   "up_share": 1.0
  },
  "gap_up_over_0_5pct": {
-  "n": 839,
-  "mean_bp": 4.48362,
-  "others_bp": 1.64136,
-  "diff_t": 0.56697,
-  "up_share": 0.5447
+  "n": 838,
+  "mean_bp": 4.49144,
+  "others_bp": 1.64041,
+  "diff_t": 0.56814,
+  "up_share": 0.54535
  },
  "gap_down_over_0_5pct": {
   "n": 684,
@@ -626,7 +749,7 @@ IC = rank correlation with the target. |t| above about 3, the same sign in at le
   "mean_bp": 0.52152,
   "others_bp": 8.66216,
   "diff_t": -1.32117,
-  "up_share": 0.53618
+  "up_share": 0.53592
  },
  "netliq_falling_20d": {
   "n": 2030,
