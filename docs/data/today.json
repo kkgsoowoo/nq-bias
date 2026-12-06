@@ -1,35 +1,35 @@
 {
- "generated_at_utc": "2026-12-05T20:07:15+00:00",
+ "generated_at_utc": "2026-12-06T22:44:32+00:00",
  "for_date": "2026-12-07",
  "demo": false,
- "score": -0.43,
- "label": "Neutral",
- "agree": 2,
+ "score": -0.68,
+ "label": "Short bias",
+ "agree": 3,
  "layers_scored": 5,
  "divergence": null,
- "summary": "Neutral (-0.43). Best layer for NQ: Rates (+1.03). Worst: Rotation (-1.66). 2 of 5 layers agree.",
+ "summary": "Short bias (-0.68). Best layer for NQ: Inflation inputs (+0.30). Worst: Rotation (-1.66). 3 of 5 layers agree.",
  "layers": [
   {
    "key": "rates",
    "name": "Rates",
    "question": "How hard are rates pulling on growth?",
    "weight": 1,
-   "score": 1.03,
+   "score": 0.22,
    "inputs": [
     {
      "name": "10Y note futures",
      "good": "rising (yields falling)",
-     "change": 0.35,
+     "change": 0.22,
      "unit": "%",
-     "z": 1.0,
+     "z": 0.7,
      "as_of": "2026-12-04"
     },
     {
      "name": "2Y note futures",
      "good": "rising (yields falling)",
-     "change": 0.1,
+     "change": -0.04,
      "unit": "%",
-     "z": 1.0,
+     "z": -0.2,
      "as_of": "2026-12-04"
     }
    ]
@@ -39,7 +39,7 @@
    "name": "Inflation inputs",
    "question": "What's feeding inflation?",
    "weight": 1,
-   "score": 0.6,
+   "score": 0.3,
    "inputs": [
     {
      "name": "Crude oil",
@@ -52,10 +52,10 @@
     {
      "name": "US dollar index",
      "good": "falling",
-     "change": -0.13,
+     "change": 0.04,
      "unit": "%",
-     "z": 0.8,
-     "as_of": "2026-12-04"
+     "z": 0.2,
+     "as_of": "2026-12-06"
     }
    ]
   },
@@ -64,7 +64,7 @@
    "name": "Systemic risk",
    "question": "Is the whole system breaking?",
    "weight": 1,
-   "score": -0.19,
+   "score": -0.58,
    "inputs": [
     {
      "name": "VIX",
@@ -85,10 +85,10 @@
     {
      "name": "USD/JPY",
      "good": "steady or rising (no yen spike)",
-     "change": 0.22,
+     "change": -0.19,
      "unit": "%",
-     "z": 0.4,
-     "as_of": "2026-12-04"
+     "z": -0.7,
+     "as_of": "2026-12-06"
     }
    ]
   },
@@ -286,7 +286,7 @@
   "prior_rth_date": "2026-12-04",
   "prior_rth_high": 27306.75,
   "prior_rth_low": 26818.75,
-  "prior_rth_close": 26924.25
+  "prior_rth_close": 26924.5
  },
  "factors": [
   {
@@ -852,12 +852,12 @@
  "range_forecast": {
   "session_date": "2026-12-07",
   "label": "normal",
-  "pct": 1.73,
+  "pct": 1.72,
   "pct_low": 1.1,
   "pct_high": 2.86,
   "points": 465.0,
   "points_low": 297.0,
-  "points_high": 770.0,
+  "points_high": 769.0,
   "ref_price": 26937.75,
   "inputs": {
    "VIX": 21.67,
@@ -882,7 +882,7 @@
  "weekly_regime": {
   "label": "Mixed",
   "bucket": "middle third",
-  "score": -0.11,
+  "score": -0.06,
   "cutoffs": [
    -0.13,
    0.13
@@ -941,10 +941,10 @@
    {
     "key": "dxy_r5",
     "name": "Dollar index, 1-week change",
-    "value": 0.86,
+    "value": 0.53,
     "unit": "%",
-    "z": 0.77,
-    "effect": -0.77
+    "z": 0.46,
+    "effect": -0.46
    },
    {
     "key": "nfci_chg",
@@ -1188,9 +1188,9 @@
    "symbol": "JPY=X",
    "name": "USD/JPY",
    "group": "Currencies",
-   "last": 160.935,
-   "change": 0.22,
-   "as_of": "2026-12-04",
+   "last": 160.636,
+   "change": -0.19,
+   "as_of": "2026-12-06",
    "today": false
   },
   {
@@ -1199,16 +1199,16 @@
    "group": "Currencies",
    "last": 6.6548,
    "change": -0.08,
-   "as_of": "2026-12-05",
+   "as_of": "2026-12-06",
    "today": false
   },
   {
    "symbol": "EURUSD=X",
    "name": "EUR/USD",
    "group": "Currencies",
-   "last": 1.0813,
-   "change": -0.29,
-   "as_of": "2026-12-04",
+   "last": 1.0824,
+   "change": 0.1,
+   "as_of": "2026-12-06",
    "today": false
   },
   {
@@ -1224,8 +1224,8 @@
    "symbol": "HG=F",
    "name": "Copper",
    "group": "Commodities",
-   "last": 5.58,
-   "change": -0.71,
+   "last": 5.66,
+   "change": 0.67,
    "as_of": "2026-12-04",
    "today": false
   },
@@ -1242,9 +1242,9 @@
    "symbol": "BTC-USD",
    "name": "Bitcoin",
    "group": "Crypto",
-   "last": 43254.63,
-   "change": -4.64,
-   "as_of": "2026-12-05",
+   "last": 45864.97,
+   "change": 6.62,
+   "as_of": "2026-12-06",
    "today": false
   }
  ],
@@ -1376,7 +1376,7 @@
     "key": "rates_vs_stocks",
     "title": "Stocks versus the 2-year",
     "state": "bearish",
-    "evidence": "QQQ -2.64% while 10-year note futures rose +0.35% (yields down)",
+    "evidence": "QQQ -2.64% while 10-year note futures rose +0.22% (yields down)",
     "logic": "Yields falling while stocks fall is defensive positioning, not bullish rates relief.",
     "read": "Nov 23, Nov 25"
    },
@@ -1432,7 +1432,7 @@
     "key": "dollar",
     "title": "The dollar",
     "state": "bearish",
-    "evidence": "Dollar index +0.86% over 5 days",
+    "evidence": "Dollar index +0.53% over 5 days",
     "logic": "A strong dollar tightens global conditions and weighs on NQ.",
     "read": "Nov 23, Nov 30"
    },
