@@ -1,33 +1,33 @@
 [
  {
   "date": "2026-12-07",
-  "score": -0.68,
+  "score": -0.71,
   "label": "Short bias",
   "layers": {
-   "rates": 0.22,
-   "inflation": 0.3,
-   "systemic": -0.58,
+   "rates": -0.43,
+   "inflation": 0.5,
+   "systemic": -0.35,
    "rotation": -1.66,
    "semis": -1.17
   },
   "features": {
-   "rates:10Y note futures:move": 0.22,
-   "rates:10Y note futures:z": 0.7,
-   "rates:2Y note futures:move": -0.04,
-   "rates:2Y note futures:z": -0.2,
-   "layer:rates": 0.22,
-   "inflation:Crude oil:move": -1.43,
-   "inflation:Crude oil:z": 0.4,
-   "inflation:US dollar index:move": 0.04,
-   "inflation:US dollar index:z": 0.2,
-   "layer:inflation": 0.3,
-   "systemic:VIX:move": 17.39,
-   "systemic:VIX:z": -1.3,
+   "rates:10Y note futures:move": 0.01,
+   "rates:10Y note futures:z": 0.1,
+   "rates:2Y note futures:move": -0.11,
+   "rates:2Y note futures:z": -0.9,
+   "layer:rates": -0.43,
+   "inflation:Crude oil:move": 0.12,
+   "inflation:Crude oil:z": -0.2,
+   "inflation:US dollar index:move": -0.26,
+   "inflation:US dollar index:z": 1.2,
+   "layer:inflation": 0.5,
+   "systemic:VIX:move": 3.65,
+   "systemic:VIX:z": -0.2,
    "systemic:High-yield bonds (HYG):move": 0.03,
    "systemic:High-yield bonds (HYG):z": 0.3,
-   "systemic:USD/JPY:move": -0.19,
-   "systemic:USD/JPY:z": -0.7,
-   "layer:systemic": -0.58,
+   "systemic:USD/JPY:move": -0.31,
+   "systemic:USD/JPY:z": -1.1,
+   "layer:systemic": -0.35,
    "rotation:QQQ vs equal-weight S&P (RSP):move": -2.57,
    "rotation:QQQ vs equal-weight S&P (RSP):z": -1.6,
    "rotation:QQQ vs small caps (IWM):move": -2.31,
@@ -95,10 +95,10 @@
    "breadth:up_share": 39.6
   },
   "models": {
-   "expected_range_pct": 1.72,
-   "movement_risk": "normal",
+   "expected_range_pct": 1.95,
+   "movement_risk": "high",
    "weekly_regime": "Mixed",
-   "weekly_score": -0.06
+   "weekly_score": -0.11
   }
  }
 ]
