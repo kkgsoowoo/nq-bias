@@ -1,36 +1,36 @@
 {
- "generated_at_utc": "2026-12-09T13:06:16+00:00",
- "for_date": "2026-12-09",
+ "generated_at_utc": "2026-12-10T13:14:12+00:00",
+ "for_date": "2026-12-10",
  "demo": false,
  "score": 0.19,
  "label": "Neutral",
- "agree": 2,
+ "agree": 3,
  "layers_scored": 5,
  "divergence": null,
- "summary": "Neutral (+0.19). Best layer for NQ: Rotation (+0.62). Worst: Rates (-0.12). 2 of 5 layers agree.",
+ "summary": "Neutral (+0.19). Best layer for NQ: Semis (+0.88). Worst: Rates (-1.18). 3 of 5 layers agree.",
  "layers": [
   {
    "key": "rates",
    "name": "Rates",
    "question": "How hard are rates pulling on growth?",
    "weight": 1,
-   "score": -0.12,
+   "score": -1.18,
    "inputs": [
     {
      "name": "10Y note futures",
      "good": "rising (yields falling)",
-     "change": 0.06,
+     "change": -0.26,
      "unit": "%",
-     "z": 0.2,
-     "as_of": "2026-12-09"
+     "z": -0.7,
+     "as_of": "2026-12-10"
     },
     {
      "name": "2Y note futures",
      "good": "rising (yields falling)",
-     "change": -0.05,
+     "change": -0.18,
      "unit": "%",
-     "z": -0.4,
-     "as_of": "2026-12-09"
+     "z": -1.6,
+     "as_of": "2026-12-10"
     }
    ]
   },
@@ -39,23 +39,23 @@
    "name": "Inflation inputs",
    "question": "What's feeding inflation?",
    "weight": 1,
-   "score": 0.17,
+   "score": -0.42,
    "inputs": [
     {
      "name": "Crude oil",
      "good": "falling",
-     "change": 0.16,
+     "change": 0.71,
      "unit": "%",
-     "z": -0.2,
-     "as_of": "2026-12-09"
+     "z": -0.4,
+     "as_of": "2026-12-10"
     },
     {
      "name": "US dollar index",
      "good": "falling",
-     "change": -0.07,
+     "change": 0.22,
      "unit": "%",
-     "z": 0.5,
-     "as_of": "2026-12-09"
+     "z": -0.4,
+     "as_of": "2026-12-10"
     }
    ]
   },
@@ -64,31 +64,31 @@
    "name": "Systemic risk",
    "question": "Is the whole system breaking?",
    "weight": 1,
-   "score": 0.59,
+   "score": 0.46,
    "inputs": [
     {
      "name": "VIX",
      "good": "falling",
-     "change": 1.88,
+     "change": 2.56,
      "unit": "%",
      "z": -0.1,
-     "as_of": "2026-12-09"
+     "as_of": "2026-12-10"
     },
     {
      "name": "High-yield bonds (HYG)",
      "good": "rising",
-     "change": 0.07,
+     "change": 0.17,
      "unit": "%",
-     "z": 0.4,
-     "as_of": "2026-12-08"
+     "z": 0.8,
+     "as_of": "2026-12-09"
     },
     {
      "name": "USD/JPY",
      "good": "steady or rising (no yen spike)",
-     "change": 0.53,
+     "change": 0.29,
      "unit": "%",
-     "z": 1.4,
-     "as_of": "2026-12-09"
+     "z": 0.7,
+     "as_of": "2026-12-10"
     }
    ]
   },
@@ -97,31 +97,31 @@
    "name": "Rotation",
    "question": "Is money leaving stocks, or just tech?",
    "weight": 1,
-   "score": 0.62,
+   "score": 0.52,
    "inputs": [
     {
      "name": "QQQ vs equal-weight S&P (RSP)",
      "good": "QQQ leading",
-     "change": 0.86,
+     "change": null,
      "unit": "pts",
-     "z": 0.7,
-     "as_of": "2026-12-08"
+     "z": null,
+     "as_of": null
     },
     {
      "name": "QQQ vs small caps (IWM)",
      "good": "QQQ leading",
-     "change": 1.21,
+     "change": null,
      "unit": "pts",
-     "z": 1.0,
-     "as_of": "2026-12-08"
+     "z": null,
+     "as_of": null
     },
     {
      "name": "Growth vs value (IWF vs IWD)",
      "good": "growth leading",
-     "change": 0.08,
+     "change": 0.68,
      "unit": "pts",
-     "z": 0.2,
-     "as_of": "2026-12-08"
+     "z": 0.5,
+     "as_of": "2026-12-09"
     }
    ]
   },
@@ -130,614 +130,614 @@
    "name": "Semis",
    "question": "Is NQ's engine healthy?",
    "weight": 2,
-   "score": -0.05,
+   "score": 0.88,
    "inputs": [
     {
      "name": "SMH vs QQQ",
      "good": "SMH leading",
-     "change": -0.96,
+     "change": null,
      "unit": "pts",
-     "z": -0.3,
-     "as_of": "2026-12-08"
+     "z": null,
+     "as_of": null
     },
     {
      "name": "Chip leaders (NVDA, AVGO, AMD, MU, TSM)",
      "good": "rising",
-     "change": -1.06,
+     "change": 4.08,
      "unit": "%",
-     "z": -0.2,
-     "as_of": "2026-12-08"
+     "z": 1.0,
+     "as_of": "2026-12-09"
     },
     {
      "name": "Nasdaq-100 breadth",
      "good": "more stocks up than down",
-     "change": 2.0,
+     "change": 8.42,
      "unit": "pts",
-     "z": 0.3,
-     "as_of": "2026-12-08"
+     "z": 0.7,
+     "as_of": "2026-12-09"
     }
    ]
   }
  ],
  "breadth": {
-  "date": "2026-12-08",
-  "up": 52,
-  "down": 48,
-  "total": 100,
+  "date": "2026-12-09",
+  "up": 59,
+  "down": 42,
+  "total": 101,
   "source": "nasdaq"
  },
  "semis": [
   {
    "symbol": "NVDA",
-   "change": -0.77,
-   "as_of": "2026-12-08"
+   "change": 2.28,
+   "as_of": "2026-12-09"
   },
   {
    "symbol": "AVGO",
-   "change": 0.59,
-   "as_of": "2026-12-08"
+   "change": 1.39,
+   "as_of": "2026-12-09"
   },
   {
    "symbol": "AMD",
-   "change": -2.27,
-   "as_of": "2026-12-08"
+   "change": 4.51,
+   "as_of": "2026-12-09"
   },
   {
    "symbol": "MU",
-   "change": -1.91,
-   "as_of": "2026-12-08"
+   "change": 11.11,
+   "as_of": "2026-12-09"
   },
   {
    "symbol": "TSM",
-   "change": -0.93,
-   "as_of": "2026-12-08"
+   "change": 1.12,
+   "as_of": "2026-12-09"
   },
   {
    "symbol": "ASML",
-   "change": -0.3,
-   "as_of": "2026-12-08"
+   "change": -1.53,
+   "as_of": "2026-12-09"
   },
   {
    "symbol": "AMAT",
-   "change": 1.38,
-   "as_of": "2026-12-08"
+   "change": 3.03,
+   "as_of": "2026-12-09"
   },
   {
    "symbol": "LRCX",
-   "change": -0.76,
-   "as_of": "2026-12-08"
+   "change": 1.46,
+   "as_of": "2026-12-09"
   },
   {
    "symbol": "KLAC",
-   "change": -0.34,
-   "as_of": "2026-12-08"
+   "change": 2.78,
+   "as_of": "2026-12-09"
   },
   {
    "symbol": "INTC",
-   "change": -0.52,
-   "as_of": "2026-12-08"
+   "change": 3.97,
+   "as_of": "2026-12-09"
   },
   {
    "symbol": "ARM",
-   "change": -0.27,
-   "as_of": "2026-12-08"
+   "change": 5.03,
+   "as_of": "2026-12-09"
   },
   {
    "symbol": "QCOM",
-   "change": 0.49,
-   "as_of": "2026-12-08"
+   "change": 2.72,
+   "as_of": "2026-12-09"
   },
   {
    "symbol": "SMH",
-   "change": -0.1,
-   "as_of": "2026-12-08"
+   "change": 3.04,
+   "as_of": "2026-12-09"
   },
   {
    "symbol": "SOXX",
-   "change": -0.69,
-   "as_of": "2026-12-08"
+   "change": 3.51,
+   "as_of": "2026-12-09"
   }
  ],
  "rates": [
   {
    "id": "DGS2",
    "name": "2-year Treasury yield",
-   "value": 4.79,
-   "as_of": "2026-12-07",
-   "change_bp": 0.0,
+   "value": 4.83,
+   "as_of": "2026-12-08",
+   "change_bp": 4.0,
    "stale": false
   },
   {
    "id": "DGS10",
    "name": "10-year Treasury yield",
    "value": 5.01,
-   "as_of": "2026-12-07",
+   "as_of": "2026-12-08",
    "change_bp": 0.0,
    "stale": false
   },
   {
    "id": "DFII10",
    "name": "10-year real yield (TIPS)",
-   "value": 2.89,
-   "as_of": "2026-12-07",
+   "value": 2.88,
+   "as_of": "2026-12-08",
    "change_bp": -1.0,
    "stale": false
   },
   {
    "id": "T10Y2Y",
    "name": "10Y minus 2Y",
-   "value": 0.18,
-   "as_of": "2026-12-08",
+   "value": 0.14,
+   "as_of": "2026-12-09",
    "change_bp": -4.0,
    "stale": false
   },
   {
    "id": "BAMLH0A0HYM2",
    "name": "High-yield credit spread",
-   "value": 3.63,
-   "as_of": "2026-12-07",
-   "change_bp": 8.0,
+   "value": 3.6,
+   "as_of": "2026-12-08",
+   "change_bp": -3.0,
    "stale": false
   }
  ],
  "nq": {
-  "last": 26552.75,
-  "last_time": "2026-12-09T07:45:00-05:00",
-  "prior_rth_date": "2026-12-08",
-  "prior_rth_high": 26821.5,
-  "prior_rth_low": 26482.0,
-  "prior_rth_close": 26715.75,
-  "overnight_high": 26692.75,
-  "overnight_low": 26385.75
+  "last": 26652.0,
+  "last_time": "2026-12-10T08:00:00-05:00",
+  "prior_rth_date": "2026-12-09",
+  "prior_rth_high": 26951.25,
+  "prior_rth_low": 26370.5,
+  "prior_rth_close": 26885.5,
+  "overnight_high": 27058.0,
+  "overnight_low": 26323.75
  },
  "factors": [
   {
    "symbol": "IWD",
    "name": "Value",
-   "as_of": "2026-12-08",
-   "1D": -0.02,
-   "1W": 2.02,
-   "1M": 1.4,
-   "3M": 6.38,
-   "1Y": 17.34
+   "as_of": "2026-12-09",
+   "1D": -0.29,
+   "1W": 1.21,
+   "1M": 1.44,
+   "3M": 5.8,
+   "1Y": 17.46
   },
   {
    "symbol": "IWF",
    "name": "Growth",
-   "as_of": "2026-12-08",
-   "1D": 0.05,
-   "1W": -2.12,
-   "1M": -1.29,
-   "3M": -6.44,
-   "1Y": -15.68
+   "as_of": "2026-12-09",
+   "1D": 0.39,
+   "1W": -1.22,
+   "1M": -1.4,
+   "3M": -5.84,
+   "1Y": -15.6
   },
   {
    "symbol": "MTUM",
    "name": "Momentum",
-   "as_of": "2026-12-08",
-   "1D": 0.1,
-   "1W": 1.41,
-   "1M": 4.87,
-   "3M": -9.82,
-   "1Y": -1.77
+   "as_of": "2026-12-09",
+   "1D": 0.7,
+   "1W": 2.02,
+   "1M": 3.04,
+   "3M": -8.06,
+   "1Y": -1.6
   },
   {
    "symbol": "QUAL",
    "name": "Quality",
-   "as_of": "2026-12-08",
-   "1D": 0.17,
-   "1W": 0.51,
-   "1M": 0.14,
-   "3M": 3.51,
-   "1Y": 2.52
+   "as_of": "2026-12-09",
+   "1D": -0.02,
+   "1W": 0.7,
+   "1M": 0.27,
+   "3M": 3.43,
+   "1Y": 2.85
   },
   {
    "symbol": "USMV",
    "name": "Low volatility",
-   "as_of": "2026-12-08",
-   "1D": 0.03,
-   "1W": 2.82,
-   "1M": 3.37,
-   "3M": 8.8,
-   "1Y": 3.88
+   "as_of": "2026-12-09",
+   "1D": -0.42,
+   "1W": 1.74,
+   "1M": 3.52,
+   "3M": 8.27,
+   "1Y": 3.9
   },
   {
    "symbol": "VYM",
    "name": "High dividend",
-   "as_of": "2026-12-08",
-   "1D": -0.28,
-   "1W": 1.27,
-   "1M": 2.13,
-   "3M": 3.71,
-   "1Y": 6.18
+   "as_of": "2026-12-09",
+   "1D": 0.08,
+   "1W": 0.85,
+   "1M": 2.24,
+   "3M": 3.74,
+   "1Y": 6.29
   },
   {
    "symbol": "IJR",
    "name": "Small caps",
-   "as_of": "2026-12-08",
-   "1D": -0.46,
-   "1W": 0.56,
-   "1M": 0.66,
-   "3M": 0.75,
-   "1Y": 6.9
+   "as_of": "2026-12-09",
+   "1D": 0.66,
+   "1W": 0.98,
+   "1M": 0.72,
+   "3M": 1.68,
+   "1Y": 7.81
   },
   {
    "symbol": "PKW",
    "name": "Buybacks",
-   "as_of": "2026-12-08",
-   "1D": -0.35,
-   "1W": 0.85,
-   "1M": -0.14,
-   "3M": 1.31,
-   "1Y": 2.79
+   "as_of": "2026-12-09",
+   "1D": -0.44,
+   "1W": 0.29,
+   "1M": -0.09,
+   "3M": 0.55,
+   "1Y": 2.13
   },
   {
    "symbol": "CSD",
    "name": "Spin-offs",
-   "as_of": "2026-12-08",
-   "1D": -0.89,
-   "1W": 0.91,
-   "1M": 4.24,
-   "3M": 3.22,
-   "1Y": 20.55
+   "as_of": "2026-12-09",
+   "1D": 0.65,
+   "1W": 1.07,
+   "1M": 3.08,
+   "3M": 4.71,
+   "1Y": 22.3
   },
   {
    "symbol": "IPO",
    "name": "IPOs",
-   "as_of": "2026-12-08",
-   "1D": 0.88,
-   "1W": 0.59,
-   "1M": 3.02,
-   "3M": -8.74,
-   "1Y": -10.37
+   "as_of": "2026-12-09",
+   "1D": 1.32,
+   "1W": 1.63,
+   "1M": 1.94,
+   "3M": -5.97,
+   "1Y": -9.98
   },
   {
    "symbol": "PSP",
    "name": "Private equity",
-   "as_of": "2026-12-08",
-   "1D": -0.79,
-   "1W": 0.46,
-   "1M": 1.59,
-   "3M": 1.98,
-   "1Y": -14.61
+   "as_of": "2026-12-09",
+   "1D": 0.13,
+   "1W": 0.39,
+   "1M": 0.37,
+   "3M": 3.23,
+   "1Y": -14.35
   },
   {
    "symbol": "GURU",
    "name": "Hedge fund picks",
-   "as_of": "2026-12-08",
-   "1D": -0.43,
-   "1W": 0.21,
-   "1M": 4.3,
-   "3M": -1.27,
-   "1Y": -4.45
+   "as_of": "2026-12-09",
+   "1D": 1.45,
+   "1W": 0.55,
+   "1M": 4.44,
+   "3M": 0.65,
+   "1Y": -3.07
   }
  ],
  "sectors": [
   {
    "symbol": "XLK",
    "name": "Technology",
-   "as_of": "2026-12-08",
-   "1D": 1.03,
-   "1W": -1.63,
-   "1M": -1.66,
-   "3M": -10.22,
-   "1Y": 2.61
+   "as_of": "2026-12-09",
+   "1D": 0.77,
+   "1W": -0.04,
+   "1M": -2.15,
+   "3M": -8.92,
+   "1Y": 2.37
   },
   {
    "symbol": "XLC",
    "name": "Communication",
-   "as_of": "2026-12-08",
-   "1D": 1.25,
-   "1W": 2.78,
-   "1M": 8.15,
-   "3M": 5.93,
-   "1Y": -10.17
+   "as_of": "2026-12-09",
+   "1D": -0.44,
+   "1W": 2.61,
+   "1M": 7.42,
+   "3M": 4.31,
+   "1Y": -10.2
   },
   {
    "symbol": "XLY",
    "name": "Consumer discretionary",
-   "as_of": "2026-12-08",
-   "1D": -0.57,
-   "1W": -1.49,
-   "1M": 1.15,
-   "3M": 9.19,
-   "1Y": -8.1
+   "as_of": "2026-12-09",
+   "1D": -0.46,
+   "1W": -1.92,
+   "1M": 0.16,
+   "3M": 8.6,
+   "1Y": -7.43
   },
   {
    "symbol": "XLP",
    "name": "Consumer staples",
-   "as_of": "2026-12-08",
-   "1D": -0.95,
-   "1W": 3.6,
-   "1M": 3.6,
-   "3M": 16.23,
-   "1Y": 13.67
+   "as_of": "2026-12-09",
+   "1D": -0.7,
+   "1W": 1.6,
+   "1M": 4.26,
+   "3M": 14.84,
+   "1Y": 13.52
   },
   {
    "symbol": "XLE",
    "name": "Energy",
-   "as_of": "2026-12-08",
-   "1D": -0.17,
-   "1W": 1.31,
-   "1M": 3.17,
-   "3M": 1.27,
-   "1Y": 33.57
+   "as_of": "2026-12-09",
+   "1D": 0.2,
+   "1W": 0.62,
+   "1M": 5.13,
+   "3M": 1.45,
+   "1Y": 35.09
   },
   {
    "symbol": "XLF",
    "name": "Financials",
-   "as_of": "2026-12-08",
-   "1D": -0.23,
-   "1W": 1.16,
-   "1M": 0.1,
-   "3M": 3.89,
-   "1Y": -0.11
+   "as_of": "2026-12-09",
+   "1D": -0.36,
+   "1W": 0.14,
+   "1M": 0.63,
+   "3M": 3.3,
+   "1Y": -0.42
   },
   {
    "symbol": "XLV",
    "name": "Health care",
-   "as_of": "2026-12-08",
-   "1D": -0.58,
-   "1W": 4.37,
-   "1M": 1.65,
-   "3M": 16.3,
-   "1Y": 16.01
+   "as_of": "2026-12-09",
+   "1D": -0.75,
+   "1W": 1.89,
+   "1M": 1.31,
+   "3M": 15.51,
+   "1Y": 16.25
   },
   {
    "symbol": "XLI",
    "name": "Industrials",
-   "as_of": "2026-12-08",
-   "1D": -0.53,
-   "1W": 0.08,
-   "1M": 4.01,
-   "3M": 2.09,
-   "1Y": 2.34
+   "as_of": "2026-12-09",
+   "1D": 1.03,
+   "1W": 0.56,
+   "1M": 3.53,
+   "3M": 3.24,
+   "1Y": 3.28
   },
   {
    "symbol": "XLB",
    "name": "Materials",
-   "as_of": "2026-12-08",
-   "1D": -1.59,
-   "1W": 0.89,
-   "1M": -0.09,
-   "3M": 4.71,
-   "1Y": 11.28
+   "as_of": "2026-12-09",
+   "1D": 1.22,
+   "1W": 2.34,
+   "1M": 1.52,
+   "3M": 6.61,
+   "1Y": 14.08
   },
   {
    "symbol": "XLRE",
    "name": "Real estate",
-   "as_of": "2026-12-08",
-   "1D": -0.72,
-   "1W": 3.16,
-   "1M": 1.65,
-   "3M": 7.13,
-   "1Y": 4.53
+   "as_of": "2026-12-09",
+   "1D": 0.24,
+   "1W": 2.85,
+   "1M": 2.73,
+   "3M": 7.66,
+   "1Y": 5.16
   },
   {
    "symbol": "XLU",
    "name": "Utilities",
-   "as_of": "2026-12-08",
-   "1D": -1.44,
-   "1W": 1.6,
-   "1M": 2.85,
-   "3M": 7.32,
-   "1Y": -2.93
+   "as_of": "2026-12-09",
+   "1D": -0.05,
+   "1W": 0.16,
+   "1M": 3.55,
+   "3M": 7.71,
+   "1Y": -1.9
   }
  ],
  "yield_curve": [
   {
    "tenor": "1M",
    "id": "DGS1MO",
-   "value": 4.28,
-   "month_ago": 4.01,
-   "as_of": "2026-12-07"
+   "value": 4.29,
+   "month_ago": 4.03,
+   "as_of": "2026-12-08"
   },
   {
    "tenor": "3M",
    "id": "DGS3MO",
    "value": 4.37,
-   "month_ago": 4.21,
-   "as_of": "2026-12-07"
+   "month_ago": 4.17,
+   "as_of": "2026-12-08"
   },
   {
    "tenor": "6M",
    "id": "DGS6MO",
    "value": 4.54,
-   "month_ago": 4.25,
-   "as_of": "2026-12-07"
+   "month_ago": 4.19,
+   "as_of": "2026-12-08"
   },
   {
    "tenor": "1Y",
    "id": "DGS1",
-   "value": 4.68,
-   "month_ago": 4.39,
-   "as_of": "2026-12-07"
+   "value": 4.71,
+   "month_ago": 4.28,
+   "as_of": "2026-12-08"
   },
   {
    "tenor": "2Y",
    "id": "DGS2",
-   "value": 4.79,
-   "month_ago": 4.58,
-   "as_of": "2026-12-07"
+   "value": 4.83,
+   "month_ago": 4.46,
+   "as_of": "2026-12-08"
   },
   {
    "tenor": "3Y",
    "id": "DGS3",
-   "value": 4.78,
-   "month_ago": 4.64,
-   "as_of": "2026-12-07"
+   "value": 4.81,
+   "month_ago": 4.53,
+   "as_of": "2026-12-08"
   },
   {
    "tenor": "5Y",
    "id": "DGS5",
-   "value": 4.84,
-   "month_ago": 4.69,
-   "as_of": "2026-12-07"
+   "value": 4.85,
+   "month_ago": 4.59,
+   "as_of": "2026-12-08"
   },
   {
    "tenor": "7Y",
    "id": "DGS7",
-   "value": 4.91,
-   "month_ago": 4.77,
-   "as_of": "2026-12-07"
+   "value": 4.92,
+   "month_ago": 4.7,
+   "as_of": "2026-12-08"
   },
   {
    "tenor": "10Y",
    "id": "DGS10",
    "value": 5.01,
-   "month_ago": 4.9,
-   "as_of": "2026-12-07"
+   "month_ago": 4.84,
+   "as_of": "2026-12-08"
   },
   {
    "tenor": "20Y",
    "id": "DGS20",
-   "value": 5.41,
-   "month_ago": 5.3,
-   "as_of": "2026-12-07"
+   "value": 5.42,
+   "month_ago": 5.27,
+   "as_of": "2026-12-08"
   },
   {
    "tenor": "30Y",
    "id": "DGS30",
-   "value": 5.37,
-   "month_ago": 5.28,
-   "as_of": "2026-12-07"
+   "value": 5.38,
+   "month_ago": 5.25,
+   "as_of": "2026-12-08"
   }
  ],
  "volume": {
   "semis": [
    {
     "symbol": "NVDA",
-    "rvol": 0.59,
-    "change": -0.77
+    "rvol": 0.71,
+    "change": 2.28
    },
    {
     "symbol": "AVGO",
-    "rvol": 0.79,
-    "change": 0.59
+    "rvol": 1.24,
+    "change": 1.39
    },
    {
     "symbol": "AMD",
-    "rvol": 0.47,
-    "change": -2.27
+    "rvol": 0.6,
+    "change": 4.51
    },
    {
     "symbol": "MU",
-    "rvol": 0.7,
-    "change": -1.91
+    "rvol": 1.4,
+    "change": 11.11
    },
    {
     "symbol": "TSM",
-    "rvol": 0.78,
-    "change": -0.93
+    "rvol": 0.92,
+    "change": 1.12
    },
    {
     "symbol": "ASML",
-    "rvol": 0.74,
-    "change": -0.3
+    "rvol": 1.18,
+    "change": -1.53
    },
    {
     "symbol": "AMAT",
-    "rvol": 0.6,
-    "change": 1.38
+    "rvol": 0.69,
+    "change": 3.03
    },
    {
     "symbol": "LRCX",
-    "rvol": 0.68,
-    "change": -0.76
+    "rvol": 0.98,
+    "change": 1.46
    },
    {
     "symbol": "KLAC",
-    "rvol": 0.59,
-    "change": -0.34
+    "rvol": 0.66,
+    "change": 2.78
    },
    {
     "symbol": "INTC",
-    "rvol": 0.58,
-    "change": -0.52
+    "rvol": 0.75,
+    "change": 3.97
    },
    {
     "symbol": "ARM",
-    "rvol": 0.68,
-    "change": -0.27
+    "rvol": 0.61,
+    "change": 5.03
    },
    {
     "symbol": "QCOM",
-    "rvol": 0.5,
-    "change": 0.49
+    "rvol": 0.59,
+    "change": 2.72
    },
    {
     "symbol": "SMH",
-    "rvol": 0.55,
-    "change": -0.1
+    "rvol": 0.68,
+    "change": 3.04
    },
    {
     "symbol": "SOXX",
-    "rvol": 0.64,
-    "change": -0.69
+    "rvol": 0.66,
+    "change": 3.51
    }
   ],
-  "ndx_heavy_down": 1,
-  "ndx_heavy_up": 4,
+  "ndx_heavy_down": 2,
+  "ndx_heavy_up": 2,
   "ndx_top": [
    {
-    "symbol": "APP",
-    "rvol": 2.33,
-    "change": 11.4
-   },
-   {
-    "symbol": "CMCSA",
-    "rvol": 2.0,
-    "change": 8.55
-   },
-   {
-    "symbol": "FTNT",
-    "rvol": 1.92,
-    "change": 9.6
-   },
-   {
-    "symbol": "GILD",
-    "rvol": 1.81,
-    "change": -0.94
+    "symbol": "ADBE",
+    "rvol": 3.27,
+    "change": -5.66
    },
    {
     "symbol": "SNPS",
-    "rvol": 1.55,
-    "change": 4.98
+    "rvol": 2.66,
+    "change": 8.94
    },
    {
-    "symbol": "DDOG",
-    "rvol": 1.47,
-    "change": 8.15
+    "symbol": "CSX",
+    "rvol": 1.72,
+    "change": -2.13
    },
    {
-    "symbol": "CSCO",
-    "rvol": 1.46,
-    "change": 5.76
+    "symbol": "AEP",
+    "rvol": 1.65,
+    "change": 1.17
    },
    {
     "symbol": "CDNS",
-    "rvol": 1.34,
-    "change": 5.81
+    "rvol": 1.49,
+    "change": 1.59
    },
    {
-    "symbol": "DASH",
-    "rvol": 1.34,
-    "change": -3.63
+    "symbol": "MSTR",
+    "rvol": 1.47,
+    "change": 8.85
    },
    {
-    "symbol": "REGN",
-    "rvol": 1.27,
-    "change": 2.44
+    "symbol": "MU",
+    "rvol": 1.4,
+    "change": 11.11
    },
    {
-    "symbol": "AXON",
-    "rvol": 1.23,
-    "change": 4.46
+    "symbol": "XEL",
+    "rvol": 1.35,
+    "change": -0.61
    },
    {
-    "symbol": "TSLA",
-    "rvol": 1.21,
-    "change": -0.93
+    "symbol": "ABNB",
+    "rvol": 1.35,
+    "change": 2.06
+   },
+   {
+    "symbol": "TMUS",
+    "rvol": 1.31,
+    "change": -1.32
+   },
+   {
+    "symbol": "SPCX",
+    "rvol": 1.3,
+    "change": 2.11
+   },
+   {
+    "symbol": "MAR",
+    "rvol": 1.29,
+    "change": -1.33
    }
   ],
   "read": "Volume is mostly normal: no sign of forced buying or selling",
@@ -746,147 +746,121 @@
  "valuations": [
   {
    "symbol": "NVDA",
-   "forward_pe": 13.5,
+   "forward_pe": 13.8,
    "forward_label": "2027 Estimates",
-   "trailing_pe": 28.4,
-   "peg": 0.97
+   "trailing_pe": 29.1,
+   "peg": 0.99
   },
   {
    "symbol": "AVGO",
-   "forward_pe": 30.6,
+   "forward_pe": 31.0,
    "forward_label": "2026 Estimates",
-   "trailing_pe": 55.4,
+   "trailing_pe": 56.2,
    "peg": 0.0
   },
   {
    "symbol": "AMD",
-   "forward_pe": 60.5,
+   "forward_pe": 63.2,
    "forward_label": "2026 Estimates",
-   "trailing_pe": 128.1,
-   "peg": 4.03
+   "trailing_pe": 133.9,
+   "peg": 4.21
   },
   {
    "symbol": "MU",
-   "forward_pe": 3.8,
+   "forward_pe": 4.2,
    "forward_label": "2027 Estimates",
-   "trailing_pe": 8.9,
-   "peg": 0.12
+   "trailing_pe": 9.9,
+   "peg": 0.13
   },
   {
    "symbol": "TSM",
-   "forward_pe": 19.4,
+   "forward_pe": 19.6,
    "forward_label": "2026 Estimates",
-   "trailing_pe": 31.7,
-   "peg": 0.67
+   "trailing_pe": 32.0,
+   "peg": 0.68
   },
   {
    "symbol": "ASML",
-   "forward_pe": 28.7,
+   "forward_pe": 28.3,
    "forward_label": "2026 Estimates",
-   "trailing_pe": 47.6,
+   "trailing_pe": 46.9,
    "peg": 0.55
   },
   {
    "symbol": "AMAT",
-   "forward_pe": 16.6,
+   "forward_pe": 17.1,
    "forward_label": "2027 Estimates",
-   "trailing_pe": 24.5,
-   "peg": 0.61
+   "trailing_pe": 25.3,
+   "peg": 0.63
   },
   {
    "symbol": "LRCX",
-   "forward_pe": 19.6,
+   "forward_pe": 19.9,
    "forward_label": "2027 Estimates",
-   "trailing_pe": 32.5,
-   "peg": 0.7
+   "trailing_pe": 33.0,
+   "peg": 0.71
   },
   {
    "symbol": "KLAC",
-   "forward_pe": 24.4,
+   "forward_pe": 25.1,
    "forward_label": "2027 Estimates",
-   "trailing_pe": 37.1,
-   "peg": 1.14
+   "trailing_pe": 38.2,
+   "peg": 1.17
   },
   {
    "symbol": "INTC",
-   "forward_pe": 52.2,
+   "forward_pe": 54.3,
    "forward_label": "2026 Estimates",
-   "trailing_pe": -461.0,
-   "peg": 5.8
+   "trailing_pe": -479.6,
+   "peg": 6.03
   },
   {
    "symbol": "ARM",
-   "forward_pe": 136.9,
+   "forward_pe": 143.9,
    "forward_label": "2027 Estimates",
-   "trailing_pe": 178.3,
-   "peg": 4.39
+   "trailing_pe": 187.4,
+   "peg": 4.62
   },
   {
    "symbol": "QCOM",
-   "forward_pe": 23.2,
+   "forward_pe": 24.1,
    "forward_label": "2027 Estimates",
-   "trailing_pe": 20.3,
-   "peg": 1.83
+   "trailing_pe": 20.8,
+   "peg": 1.91
   },
   {
    "symbol": "MRVL",
-   "forward_pe": 46.0,
+   "forward_pe": 48.3,
    "forward_label": "2027 Estimates",
-   "trailing_pe": 67.9,
-   "peg": 4.18
+   "trailing_pe": 71.3,
+   "peg": 4.39
   },
   {
    "symbol": "TXN",
-   "forward_pe": 30.5,
+   "forward_pe": 31.4,
    "forward_label": "2026 Estimates",
-   "trailing_pe": 50.7,
-   "peg": 1.34
+   "trailing_pe": 52.2,
+   "peg": 1.39
   },
   {
    "symbol": "ADI",
-   "forward_pe": 19.8,
+   "forward_pe": 20.2,
    "forward_label": "2027 Estimates",
-   "trailing_pe": 25.9,
-   "peg": 0.79
+   "trailing_pe": 26.5,
+   "peg": 0.81
   }
  ],
  "warnings": [
-  "No data downloaded for ADI"
+  "No data downloaded for QQQ",
+  "QQQ vs equal-weight S&P (RSP): not enough data, left out of the score",
+  "QQQ vs small caps (IWM): not enough data, left out of the score",
+  "SMH vs QQQ: not enough data, left out of the score"
  ],
- "range_forecast": {
-  "session_date": "2026-12-09",
-  "label": "normal",
-  "pct": 1.87,
-  "pct_low": 1.19,
-  "pct_high": 3.09,
-  "points": 496.0,
-  "points_low": 317.0,
-  "points_high": 822.0,
-  "ref_price": 26552.75,
-  "inputs": {
-   "VIX": 21.83,
-   "VIX / VIX3M": 0.957,
-   "MOVE (bond volatility)": 93.5,
-   "VXN / VIX": 1.397,
-   "Yesterday's QQQ range %": 1.27,
-   "5-day average range %": 1.43,
-   "NQ overnight move %": -0.61,
-   "Asia average move %": -0.77
-  },
-  "asia_ready": true,
-  "opex_day": false,
-  "record": {
-   "oos_corr": 0.70598,
-   "oos_r2": 0.50716,
-   "naive_r2": 0.3249,
-   "band_hit": 0.77351,
-   "oos_days": 3753
-  }
- },
+ "range_forecast": null,
  "weekly_regime": {
   "label": "Mixed",
   "bucket": "middle third",
-  "score": 0.11,
+  "score": 0.12,
   "cutoffs": [
    -0.13,
    0.13
@@ -919,44 +893,44 @@
   ],
   "drivers": [
    {
-    "key": "term_premium_chg5",
-    "name": "10-year term premium, 1-week change (bp)",
-    "value": -6.0,
-    "unit": " bp",
-    "z": -0.95,
-    "effect": 0.95
-   },
-   {
-    "key": "real10_chg5",
-    "name": "10-year real yield, 1-week change (bp)",
-    "value": 11.0,
-    "unit": " bp",
-    "z": 0.92,
-    "effect": -0.92
-   },
-   {
     "key": "oil_r5",
     "name": "Crude oil, 1-week change",
-    "value": -4.77,
+    "value": -5.72,
     "unit": "%",
-    "z": -0.86,
-    "effect": 0.86
+    "z": -1.02,
+    "effect": 1.02
    },
    {
-    "key": "nfci_chg",
-    "name": "Financial conditions (Chicago Fed), weekly change",
-    "value": 0.013,
-    "unit": "",
-    "z": 0.39,
-    "effect": -0.39
+    "key": "term_premium_chg5",
+    "name": "10-year term premium, 1-week change (bp)",
+    "value": 3.18,
+    "unit": " bp",
+    "z": 0.5,
+    "effect": -0.5
+   },
+   {
+    "key": "dxy_r5",
+    "name": "Dollar index, 1-week change",
+    "value": -0.18,
+    "unit": "%",
+    "z": -0.21,
+    "effect": 0.21
    },
    {
     "key": "baa_spread_chg5",
     "name": "Corporate credit spread, 1-week change (bp)",
-    "value": -2.0,
+    "value": -1.0,
     "unit": " bp",
-    "z": -0.22,
-    "effect": 0.22
+    "z": -0.11,
+    "effect": 0.11
+   },
+   {
+    "key": "nfci_chg",
+    "name": "Financial conditions (Chicago Fed), weekly change",
+    "value": 0.001,
+    "unit": "",
+    "z": 0.06,
+    "effect": -0.06
    },
    {
     "key": "claims_4wk_chg",
@@ -967,17 +941,17 @@
     "effect": 0.06
    },
    {
-    "key": "dxy_r5",
-    "name": "Dollar index, 1-week change",
-    "value": 0.02,
-    "unit": "%",
-    "z": -0.02,
-    "effect": 0.02
+    "key": "real10_chg5",
+    "name": "10-year real yield, 1-week change (bp)",
+    "value": 0.0,
+    "unit": " bp",
+    "z": -0.01,
+    "effect": 0.01
    }
   ],
   "missing": [],
-  "nfci_level": -0.407,
-  "nfci_as_of": "2026-11-27",
+  "nfci_level": -0.422,
+  "nfci_as_of": "2026-12-04",
   "record": {
    "ic": 0.17457,
    "ic_t": 4.87246,
@@ -1022,7 +996,7 @@
     "unit": "$bn",
     "change": 0.0,
     "change_label": "1-month change",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "good": "Good for NQ when falling",
     "good_sign": -1
    },
@@ -1041,7 +1015,7 @@
     "value": 1.0,
     "unit": "bp",
     "change": null,
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "good_sign": -1,
     "good": "Above zero means banks are paying up for cash (funding strain)"
    }
@@ -1049,67 +1023,67 @@
   "conditions": [
    {
     "name": "Chicago Fed financial conditions",
-    "value": -0.407,
+    "value": -0.422,
     "unit": "",
-    "change": 0.013,
+    "change": 0.001,
     "change_unit": "",
     "change_label": "1-week change",
-    "as_of": "2026-11-27",
+    "as_of": "2026-12-04",
     "good": "Below zero = looser than average. Tightening was the best weekly warning in the backtest",
     "good_sign": -1
    },
    {
     "name": "St. Louis Fed stress index",
-    "value": -0.143,
+    "value": -0.452,
     "unit": "",
-    "change": -0.074,
+    "change": -0.31,
     "change_unit": "",
     "change_label": "1-week change",
-    "as_of": "2026-11-27",
+    "as_of": "2026-12-04",
     "good": "Zero = normal stress",
     "good_sign": -1
    },
    {
     "name": "Baa corporate spread over 10Y",
-    "value": 1.56,
+    "value": 1.55,
     "unit": "%",
-    "change": -2.0,
+    "change": -1.0,
     "change_unit": "bp",
     "change_label": "1-week change",
-    "as_of": "2026-12-07",
+    "as_of": "2026-12-08",
     "good": "Good for NQ when narrowing",
     "good_sign": -1
    },
    {
     "name": "10-year breakeven inflation",
-    "value": 2.13,
+    "value": 2.11,
     "unit": "%",
     "change": -5.0,
     "change_unit": "bp",
     "change_label": "1-week change",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "good": "Rising = more inflation priced",
     "good_sign": -1
    },
    {
     "name": "10-year term premium",
-    "value": 0.87,
+    "value": 0.9,
     "unit": "%",
-    "change": -6.0,
+    "change": 3.0,
     "change_unit": "bp",
     "change_label": "1-week change",
-    "as_of": "2026-11-27",
+    "as_of": "2026-12-04",
     "good": "Rising = bond buyers want more pay (deficits, supply)",
     "good_sign": -1
    },
    {
     "name": "10Y minus 3M",
-    "value": 0.64,
+    "value": 0.54,
     "unit": "%",
-    "change": -10.0,
+    "change": -20.0,
     "change_unit": "bp",
     "change_label": "1-week change",
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "good": "Curve shape",
     "good_sign": 0
    }
@@ -1120,135 +1094,135 @@
    "symbol": "^N225",
    "name": "Nikkei 225 (Japan)",
    "group": "Asia",
-   "last": 59354.99,
-   "change": -1.1,
-   "as_of": "2026-12-09",
+   "last": 59814.04,
+   "change": 0.77,
+   "as_of": "2026-12-10",
    "today": true
   },
   {
    "symbol": "^KS11",
    "name": "KOSPI (Korea)",
    "group": "Asia",
-   "last": 5260.88,
-   "change": -1.27,
-   "as_of": "2026-12-09",
+   "last": 5351.09,
+   "change": 1.71,
+   "as_of": "2026-12-10",
    "today": true
   },
   {
    "symbol": "^TWII",
    "name": "TAIEX (Taiwan)",
    "group": "Asia",
-   "last": 38633.29,
-   "change": -0.88,
-   "as_of": "2026-12-09",
+   "last": 38880.12,
+   "change": 0.64,
+   "as_of": "2026-12-10",
    "today": true
   },
   {
    "symbol": "^HSI",
    "name": "Hang Seng (Hong Kong)",
    "group": "Asia",
-   "last": 22443.29,
-   "change": -0.49,
-   "as_of": "2026-12-09",
+   "last": 22424.43,
+   "change": -0.08,
+   "as_of": "2026-12-10",
    "today": true
   },
   {
    "symbol": "000001.SS",
    "name": "Shanghai Composite",
    "group": "Asia",
-   "last": 3635.07,
-   "change": -0.12,
-   "as_of": "2026-12-09",
+   "last": 3652.71,
+   "change": 0.49,
+   "as_of": "2026-12-10",
    "today": true
   },
   {
    "symbol": "^GDAXI",
    "name": "DAX (Germany)",
    "group": "Europe",
-   "last": 25892.43,
-   "change": 0.52,
-   "as_of": "2026-12-09",
+   "last": 25780.81,
+   "change": -0.75,
+   "as_of": "2026-12-10",
    "today": true
   },
   {
    "symbol": "^STOXX50E",
    "name": "Euro Stoxx 50",
    "group": "Europe",
-   "last": 6186.15,
-   "change": 0.2,
-   "as_of": "2026-12-09",
+   "last": 6170.73,
+   "change": -0.64,
+   "as_of": "2026-12-10",
    "today": true
   },
   {
    "symbol": "^FTSE",
    "name": "FTSE 100 (UK)",
    "group": "Europe",
-   "last": 10972.83,
-   "change": 0.19,
-   "as_of": "2026-12-09",
+   "last": 10959.8,
+   "change": -0.17,
+   "as_of": "2026-12-10",
    "today": true
   },
   {
    "symbol": "JPY=X",
    "name": "USD/JPY",
    "group": "Currencies",
-   "last": 161.185,
-   "change": 0.53,
-   "as_of": "2026-12-09",
+   "last": 161.201,
+   "change": 0.29,
+   "as_of": "2026-12-10",
    "today": true
   },
   {
    "symbol": "CNY=X",
    "name": "USD/CNY",
    "group": "Currencies",
-   "last": 6.6627,
-   "change": -0.05,
-   "as_of": "2026-12-09",
+   "last": 6.6615,
+   "change": -0.19,
+   "as_of": "2026-12-10",
    "today": true
   },
   {
    "symbol": "EURUSD=X",
    "name": "EUR/USD",
    "group": "Currencies",
-   "last": 1.0884,
-   "change": 0.11,
-   "as_of": "2026-12-09",
+   "last": 1.0859,
+   "change": -0.07,
+   "as_of": "2026-12-10",
    "today": true
   },
   {
    "symbol": "GC=F",
    "name": "Gold",
    "group": "Commodities",
-   "last": 3802.3,
-   "change": 0.14,
-   "as_of": "2026-12-09",
+   "last": 3805.0,
+   "change": 0.08,
+   "as_of": "2026-12-10",
    "today": true
   },
   {
    "symbol": "HG=F",
    "name": "Copper",
    "group": "Commodities",
-   "last": 5.62,
-   "change": 2.23,
-   "as_of": "2026-12-09",
+   "last": 5.65,
+   "change": 1.21,
+   "as_of": "2026-12-10",
    "today": true
   },
   {
    "symbol": "CL=F",
    "name": "Crude oil",
    "group": "Commodities",
-   "last": 82.42,
-   "change": 0.16,
-   "as_of": "2026-12-09",
+   "last": 82.59,
+   "change": 0.71,
+   "as_of": "2026-12-10",
    "today": true
   },
   {
    "symbol": "BTC-USD",
    "name": "Bitcoin",
    "group": "Crypto",
-   "last": 49727.98,
-   "change": 5.14,
-   "as_of": "2026-12-09",
+   "last": 48395.3,
+   "change": -4.02,
+   "as_of": "2026-12-10",
    "today": true
   }
  ],
@@ -1283,12 +1257,12 @@
   ]
  },
  "sentiment": {
-  "score": 30.0,
+  "score": 29.0,
   "rating": "fear",
-  "previous_close": 31.0,
-  "previous_week": 43.0,
-  "previous_month": 32.0,
-  "as_of": "2026-12-09T12:46:05+00:00",
+  "previous_close": 29.0,
+  "previous_week": 42.0,
+  "previous_month": 37.0,
+  "as_of": "2026-12-10T12:56:17+00:00",
   "history": {
    "cutoffs": [
     38.11429,
@@ -1364,7 +1338,7 @@
     "key": "ten_year",
     "title": "The 10-year against his 5% line",
     "state": "bearish",
-    "evidence": "10-year 5.01% (Dec 7)",
+    "evidence": "10-year 5.01% (Dec 8)",
     "logic": "He treats 5% on the 10-year as the key threshold; above it, long-duration tech carries the most pressure.",
     "read": "Nov 30"
    },
@@ -1372,47 +1346,23 @@
     "key": "real_yield",
     "title": "Real yields",
     "state": "bearish",
-    "evidence": "10-year real yield 2.89%, -1 bp on the day (Dec 7)",
+    "evidence": "10-year real yield 2.88%, -1 bp on the day (Dec 8)",
     "logic": "A real yield around 2.7% and up is the valuation pressure he cites for NQ over ES.",
     "read": "Nov 30, Dec 1"
    },
    {
-    "key": "rates_vs_stocks",
-    "title": "Stocks versus the 2-year",
-    "state": "bearish",
-    "evidence": "QQQ +0.86% while 2-year note futures fell -0.05% (2-year yield up)",
-    "logic": "A rally while the 2-year yield rises is fragile and tends to fade.",
-    "read": "Nov 23, Nov 25"
-   },
-   {
-    "key": "leadership",
-    "title": "Leadership and breadth of the rally",
-    "state": "bearish",
-    "evidence": "QQQ +0.86%, SPY +0.45%, RSP +0.00%, IWM -0.35%",
-    "logic": "QQQ up while equal-weight and small caps lag is a narrow, cap-weighted rally he distrusts.",
-    "read": "Dec 2, Dec 3"
-   },
-   {
-    "key": "semis",
-    "title": "Semis, NQ's engine",
-    "state": "bearish",
-    "evidence": "SMH -0.10% vs QQQ +0.86% on the day; -9.47% vs -3.03% over 5 days",
-    "logic": "Semis lead NQ; semis momentum fading is his early reversal tell.",
-    "read": "Nov 30, Dec 3"
-   },
-   {
     "key": "breadth_volume",
     "title": "Breadth with volume",
-    "state": "bullish",
-    "evidence": "Nasdaq-100 52 up, 48 down; heavy-volume names 4 up, 1 down",
+    "state": "neutral",
+    "evidence": "Nasdaq-100 59 up, 42 down; heavy-volume names 2 up, 2 down",
     "logic": "Breadth only counts when volume backs it; holiday-volume rallies count for less.",
     "read": "Nov 30"
    },
    {
     "key": "credit",
     "title": "Credit and AI financing",
-    "state": "bearish",
-    "evidence": "High-yield spread 3.63%, +8 bp on the day (Dec 7)",
+    "state": "neutral",
+    "evidence": "High-yield spread 3.60%, -3 bp on the day (Dec 8)",
     "logic": "Credit is his system check: widening spreads or stress in AI-linked borrowers threaten AI capex.",
     "read": "Nov 23, Nov 25"
    },
@@ -1436,15 +1386,15 @@
     "key": "dollar",
     "title": "The dollar",
     "state": "neutral",
-    "evidence": "Dollar index +0.02% over 5 days",
+    "evidence": "Dollar index -0.18% over 5 days",
     "logic": "A strong dollar tightens global conditions and weighs on NQ.",
     "read": "Nov 23, Nov 30"
    },
    {
     "key": "asia",
     "title": "Asia's chip markets",
-    "state": "bearish",
-    "evidence": "Korea and Taiwan average -1.07% (today)",
+    "state": "bullish",
+    "evidence": "Korea and Taiwan average +1.18% (today)",
     "logic": "Korea and Taiwan are the chip supply chain; a split or a selloff there is part of his overnight read.",
     "read": "Nov 23"
    },
@@ -1452,7 +1402,7 @@
     "key": "sentiment",
     "title": "Sentiment and squeeze risk",
     "state": "neutral",
-    "evidence": "Fear & Greed 30 (fear)",
+    "evidence": "Fear & Greed 29 (fear)",
     "logic": "Extreme fear (around 20) means squeeze risk for shorts even in a bearish regime; extreme greed means complacency.",
     "read": "Nov 20"
    },
@@ -1460,18 +1410,18 @@
     "key": "catalyst",
     "title": "Today's main catalyst",
     "state": "watch",
-    "evidence": "FOMC rate decision and dot plot at 14:00 New York",
-    "logic": "He flagged hawkish-guidance risk for this meeting. A hike is about 95% priced, so the dots and statement decide the move.",
+    "evidence": "CPI, November at 08:30 New York",
+    "logic": "On Nov 11 a hot core CPI (0.3% vs 0.2% expected) kept him bearish.",
     "read": null
    }
   ],
   "tally": {
-   "bearish": 9,
+   "bearish": 4,
    "bullish": 1,
-   "neutral": 2,
+   "neutral": 4,
    "watch": 1
   },
   "lean": "bearish",
-  "session_date": "2026-12-09"
+  "session_date": "2026-12-10"
  }
 }
