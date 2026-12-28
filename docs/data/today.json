@@ -1,36 +1,36 @@
 {
- "generated_at_utc": "2026-12-25T12:23:41+00:00",
- "for_date": "2026-12-25",
+ "generated_at_utc": "2026-12-28T12:35:39+00:00",
+ "for_date": "2026-12-28",
  "demo": false,
- "score": 0.3,
+ "score": 0.05,
  "label": "Neutral",
- "agree": 3,
+ "agree": 2,
  "layers_scored": 5,
  "divergence": null,
- "summary": "Neutral (+0.30). Best layer for NQ: Inflation inputs (+0.60). Worst: Rotation (-0.01). 3 of 5 layers agree.",
+ "summary": "Neutral (+0.05). Best layer for NQ: Systemic risk (+0.56). Worst: Rates (-0.59). 2 of 5 layers agree.",
  "layers": [
   {
    "key": "rates",
    "name": "Rates",
    "question": "How hard are rates pulling on growth?",
    "weight": 1,
-   "score": 0.03,
+   "score": -0.59,
    "inputs": [
     {
      "name": "10Y note futures",
      "good": "rising (yields falling)",
-     "change": 0.0,
+     "change": 0.04,
      "unit": "%",
-     "z": -0.1,
-     "as_of": "2026-12-24"
+     "z": 0.0,
+     "as_of": "2026-12-28"
     },
     {
      "name": "2Y note futures",
      "good": "rising (yields falling)",
-     "change": 0.01,
+     "change": -0.13,
      "unit": "%",
-     "z": 0.1,
-     "as_of": "2026-12-24"
+     "z": -1.2,
+     "as_of": "2026-12-28"
     }
    ]
   },
@@ -39,23 +39,23 @@
    "name": "Inflation inputs",
    "question": "What's feeding inflation?",
    "weight": 1,
-   "score": 0.6,
+   "score": -0.48,
    "inputs": [
     {
      "name": "Crude oil",
      "good": "falling",
-     "change": -0.44,
+     "change": 0.14,
      "unit": "%",
-     "z": 0.1,
-     "as_of": "2026-12-24"
+     "z": -0.1,
+     "as_of": "2026-12-28"
     },
     {
      "name": "US dollar index",
      "good": "falling",
-     "change": -0.29,
+     "change": 0.37,
      "unit": "%",
-     "z": 1.1,
-     "as_of": "2026-12-24"
+     "z": -0.9,
+     "as_of": "2026-12-28"
     }
    ]
   },
@@ -64,15 +64,15 @@
    "name": "Systemic risk",
    "question": "Is the whole system breaking?",
    "weight": 1,
-   "score": 0.39,
+   "score": 0.56,
    "inputs": [
     {
      "name": "VIX",
      "good": "falling",
-     "change": -5.48,
+     "change": 16.4,
      "unit": "%",
-     "z": 0.4,
-     "as_of": "2026-12-24"
+     "z": -1.1,
+     "as_of": "2026-12-28"
     },
     {
      "name": "High-yield bonds (HYG)",
@@ -85,10 +85,10 @@
     {
      "name": "USD/JPY",
      "good": "steady or rising (no yen spike)",
-     "change": -0.01,
+     "change": 0.57,
      "unit": "%",
-     "z": -0.2,
-     "as_of": "2026-12-25"
+     "z": 1.9,
+     "as_of": "2026-12-28"
     }
    ]
   },
@@ -130,7 +130,7 @@
    "name": "Semis",
    "question": "Is NQ's engine healthy?",
    "weight": 2,
-   "score": 0.39,
+   "score": 0.41,
    "inputs": [
     {
      "name": "SMH vs QQQ",
@@ -151,9 +151,9 @@
     {
      "name": "Nasdaq-100 breadth",
      "good": "more stocks up than down",
-     "change": 28.48,
+     "change": 29.49,
      "unit": "pts",
-     "z": 1.6,
+     "z": 1.7,
      "as_of": "2026-12-24"
     }
    ]
@@ -162,8 +162,8 @@
  "breadth": {
   "date": "2026-12-24",
   "up": 62,
-  "down": 17,
-  "total": 79,
+  "down": 16,
+  "total": 78,
   "source": "fallback"
  },
  "semis": [
@@ -281,14 +281,12 @@
   }
  ],
  "nq": {
-  "last": 28272.5,
-  "last_time": "2026-12-24T13:00:00-05:00",
-  "prior_rth_date": "2026-12-23",
-  "prior_rth_high": 28165.75,
-  "prior_rth_low": 27701.0,
-  "prior_rth_close": 28143.5,
-  "overnight_high": 28257.25,
-  "overnight_low": 28057.75
+  "last": 27949.0,
+  "last_time": "2026-12-28T07:15:00-05:00",
+  "prior_rth_date": "2026-12-24",
+  "prior_rth_high": 28389.5,
+  "prior_rth_low": 28185.25,
+  "prior_rth_close": 28272.5
  },
  "factors": [
   {
@@ -745,18 +743,19 @@
  },
  "valuations": null,
  "warnings": [
-  "Breadth uses a partial Nasdaq-100 list (the online member list was unreachable)"
+  "Breadth uses a partial Nasdaq-100 list (the online member list was unreachable)",
+  "No data downloaded for MRVL"
  ],
  "range_forecast": {
-  "session_date": "2026-12-25",
+  "session_date": "2026-12-28",
   "label": "normal",
-  "pct": 1.07,
-  "pct_low": 0.69,
-  "pct_high": 1.78,
-  "points": 304.0,
-  "points_low": 194.0,
-  "points_high": 503.0,
-  "ref_price": 28272.5,
+  "pct": 1.12,
+  "pct_low": 0.71,
+  "pct_high": 1.85,
+  "points": 312.0,
+  "points_low": 199.0,
+  "points_high": 517.0,
+  "ref_price": 27949.0,
   "inputs": {
    "VIX": 14.82,
    "VIX / VIX3M": 0.792,
@@ -764,8 +763,8 @@
    "VXN / VIX": 1.359,
    "Yesterday's QQQ range %": 0.73,
    "5-day average range %": 1.39,
-   "NQ overnight move %": 0.46,
-   "Asia average move %": -0.27
+   "NQ overnight move %": -1.14,
+   "Asia average move %": -0.9
   },
   "asia_ready": true,
   "opex_day": false,
@@ -1014,64 +1013,64 @@
    "symbol": "^N225",
    "name": "Nikkei 225 (Japan)",
    "group": "Asia",
-   "last": 60245.04,
-   "change": -0.61,
-   "as_of": "2026-12-25",
+   "last": 59947.27,
+   "change": -0.49,
+   "as_of": "2026-12-28",
    "today": true
   },
   {
    "symbol": "^KS11",
    "name": "KOSPI (Korea)",
    "group": "Asia",
-   "last": 5246.43,
-   "change": 0.44,
-   "as_of": "2026-12-24",
-   "today": false
+   "last": 5139.09,
+   "change": -2.05,
+   "as_of": "2026-12-28",
+   "today": true
   },
   {
    "symbol": "^TWII",
    "name": "TAIEX (Taiwan)",
    "group": "Asia",
-   "last": 38040.02,
-   "change": 2.06,
-   "as_of": "2026-12-24",
-   "today": false
+   "last": 37870.34,
+   "change": -0.45,
+   "as_of": "2026-12-28",
+   "today": true
   },
   {
    "symbol": "^HSI",
    "name": "Hang Seng (Hong Kong)",
    "group": "Asia",
-   "last": 22697.41,
-   "change": 0.46,
-   "as_of": "2026-12-24",
-   "today": false
+   "last": 22383.55,
+   "change": -1.38,
+   "as_of": "2026-12-28",
+   "today": true
   },
   {
    "symbol": "000001.SS",
    "name": "Shanghai Composite",
    "group": "Asia",
-   "last": 3557.74,
-   "change": -0.73,
-   "as_of": "2026-12-25",
+   "last": 3553.67,
+   "change": -0.11,
+   "as_of": "2026-12-28",
    "today": true
   },
   {
    "symbol": "^GDAXI",
    "name": "DAX (Germany)",
    "group": "Europe",
-   "last": 26305.62,
-   "change": 1.41,
-   "as_of": "2026-12-23",
-   "today": false
+   "last": 26326.36,
+   "change": 0.08,
+   "as_of": "2026-12-28",
+   "today": true
   },
   {
    "symbol": "^STOXX50E",
    "name": "Euro Stoxx 50",
    "group": "Europe",
-   "last": 6257.19,
-   "change": 0.25,
-   "as_of": "2026-12-24",
-   "today": false
+   "last": 6252.6,
+   "change": 0.18,
+   "as_of": "2026-12-28",
+   "today": true
   },
   {
    "symbol": "^FTSE",
@@ -1086,63 +1085,63 @@
    "symbol": "JPY=X",
    "name": "USD/JPY",
    "group": "Currencies",
-   "last": 161.8,
-   "change": -0.01,
-   "as_of": "2026-12-25",
+   "last": 162.738,
+   "change": 0.57,
+   "as_of": "2026-12-28",
    "today": true
   },
   {
    "symbol": "CNY=X",
    "name": "USD/CNY",
    "group": "Currencies",
-   "last": 6.6702,
-   "change": -0.52,
-   "as_of": "2026-12-25",
+   "last": 6.6719,
+   "change": -0.5,
+   "as_of": "2026-12-28",
    "today": true
   },
   {
    "symbol": "EURUSD=X",
    "name": "EUR/USD",
    "group": "Currencies",
-   "last": 1.0716,
-   "change": 0.39,
-   "as_of": "2026-12-25",
+   "last": 1.0678,
+   "change": 0.03,
+   "as_of": "2026-12-28",
    "today": true
   },
   {
    "symbol": "GC=F",
    "name": "Gold",
    "group": "Commodities",
-   "last": 3646.7,
-   "change": 0.78,
-   "as_of": "2026-12-24",
-   "today": false
+   "last": 3606.3,
+   "change": -1.11,
+   "as_of": "2026-12-28",
+   "today": true
   },
   {
    "symbol": "HG=F",
    "name": "Copper",
    "group": "Commodities",
-   "last": 5.45,
-   "change": 0.81,
-   "as_of": "2026-12-24",
-   "today": false
+   "last": 5.47,
+   "change": 0.33,
+   "as_of": "2026-12-28",
+   "today": true
   },
   {
    "symbol": "CL=F",
    "name": "Crude oil",
    "group": "Commodities",
-   "last": 80.93,
-   "change": -0.44,
-   "as_of": "2026-12-24",
-   "today": false
+   "last": 81.04,
+   "change": 0.14,
+   "as_of": "2026-12-28",
+   "today": true
   },
   {
    "symbol": "BTC-USD",
    "name": "Bitcoin",
    "group": "Crypto",
-   "last": 50179.44,
-   "change": 2.02,
-   "as_of": "2026-12-25",
+   "last": 48129.06,
+   "change": -2.25,
+   "as_of": "2026-12-28",
    "today": true
   }
  ],
@@ -1179,10 +1178,10 @@
  "sentiment": {
   "score": 54.0,
   "rating": "neutral",
-  "previous_close": 49.0,
-  "previous_week": 37.0,
-  "previous_month": 11.0,
-  "as_of": "2026-12-24T23:59:55+00:00",
+  "previous_close": 54.0,
+  "previous_week": 43.0,
+  "previous_month": 29.0,
+  "as_of": "2026-12-28T12:17:01+00:00",
   "history": {
    "cutoffs": [
     38.11429,
@@ -1298,7 +1297,7 @@
     "key": "breadth_volume",
     "title": "Breadth with volume",
     "state": "neutral",
-    "evidence": "Nasdaq-100 62 up, 17 down; heavy-volume names 0 up, 0 down",
+    "evidence": "Nasdaq-100 62 up, 16 down; heavy-volume names 0 up, 0 down",
     "logic": "Breadth only counts when volume backs it; holiday-volume rallies count for less.",
     "read": "Nov 30"
    },
@@ -1337,8 +1336,8 @@
    {
     "key": "asia",
     "title": "Asia's chip markets",
-    "state": "bullish",
-    "evidence": "Korea and Taiwan average +1.25% (last session)",
+    "state": "bearish",
+    "evidence": "Korea and Taiwan average -1.25% (today)",
     "logic": "Korea and Taiwan are the chip supply chain; a split or a selloff there is part of his overnight read.",
     "read": "Nov 23"
    },
@@ -1351,21 +1350,21 @@
     "read": "Nov 20"
    },
    {
-    "key": "flows",
-    "title": "Flows and the calendar",
+    "key": "catalyst",
+    "title": "On today's calendar",
     "state": "watch",
-    "evidence": "Christmas: markets closed",
-    "logic": "He plans around options expiry and month-end rebalancing, and discounts moves when the bond market is shut.",
-    "read": "Nov 11, Nov 20, Nov 30"
+    "evidence": "Dallas Fed manufacturing survey, December at 10:30 New York",
+    "logic": "He listed the Dallas Fed survey in his Nov 30 read.",
+    "read": null
    }
   ],
   "tally": {
-   "bearish": 4,
-   "bullish": 3,
+   "bearish": 5,
+   "bullish": 2,
    "neutral": 5,
    "watch": 1
   },
-  "lean": "mixed",
-  "session_date": "2026-12-25"
+  "lean": "bearish",
+  "session_date": "2026-12-28"
  }
 }
